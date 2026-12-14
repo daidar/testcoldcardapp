@@ -3,154 +3,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>SOUND CLASH</title>
+<title>КОЛДЫ.КАРТЫ</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --bg:#0a0606; --bg2:#150a0a;
-  --panel:#141010; --panel2:#1d1414;
-  --red:#c41e3a; --red2:#e63450; --reddark:#6d1224;
-  --gold:#d4af37; --golddim:#8a7020;
-  --text:#ece6e6; --dim:#9a8f8f; --border:#2a1f1f;
-  --green:#4a8f5a;
+  --bg:#080505; --bg2:#120808;
+  --panel:#161010; --panel2:#211515;
+  --red:#c81e2d; --red2:#ef3342; --reddark:#6e1018;
+  --gold:#d6a93b; --golddim:#80621e;
+  --text:#f3ecec; --dim:#a69898; --border:#332222;
+  --green:#3d8b54;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);user-select:none;-webkit-user-select:none}
-body{background:radial-gradient(ellipse at top,#2a0808 0%,#0a0505 45%,#050303 100%)}
-.app{height:100%;display:flex;flex-direction:column}
-.topbar{
-  padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
-  display:flex;justify-content:space-between;align-items:center;
-  background:linear-gradient(180deg,#150c0c,#0c0808);
-  border-bottom:1px solid var(--border);flex-shrink:0;
+body{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(160,20,30,.25), transparent 55%),
+    linear-gradient(180deg,#120707 0%,#070404 100%);
 }
-.logo{font-weight:900;font-size:18px;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
-.logo span{color:var(--red2)}
-.wallet{display:flex;gap:6px}
-.pill{background:rgba(0,0,0,.6);border:1px solid var(--border);padding:4px 9px;border-radius:6px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:4px}
-.screen{flex:1;overflow-y:auto;padding:14px 14px 90px;display:none;flex-direction:column;gap:10px}
+.app{height:100%;display:flex;flex-direction:column}
+
+/* TOPBAR */
+.topbar{
+  padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(180deg,#190c0c,#0c0606);
+  border-bottom:1.5px solid var(--border);flex-shrink:0;z-index:20;
+}
+.logo{font-weight:900;font-size:17px;letter-spacing:1px;color:var(--text);text-transform:uppercase}
+.logo i{font-style:normal;color:var(--red2)}
+.wallet{display:flex;gap:5px}
+.pill{background:#090404;border:1px solid var(--border);padding:5px 8px;border-radius:7px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:4px}
+
+/* SCREENS */
+.screen{flex:1;overflow-y:auto;padding:12px 12px 96px;display:none;flex-direction:column;gap:10px}
 .screen.active{display:flex}
-h2{font-size:21px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;line-height:1.1}
-h2 .sub{display:block;font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.2px;text-transform:none;margin-top:3px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px}
+h2{font-size:22px;font-weight:900;letter-spacing:1px;text-transform:uppercase;line-height:1.1}
+h2 .sub{display:block;font-size:12px;color:var(--dim);font-weight:600;letter-spacing:0;text-transform:none;margin-top:3px}
+.section-title{font-size:12px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--red2);margin:6px 0 2px}
+.panel{background:var(--panel);border:1.5px solid var(--border);border-radius:12px;padding:13px}
 .panel.alt{background:var(--panel2)}
-.panel.red{background:linear-gradient(135deg,#2a0a0e,#1a0508);border-color:var(--reddark)}
+.panel.red{background:linear-gradient(135deg,#29090d,#170508);border-color:var(--reddark)}
 .row{display:flex;gap:8px;align-items:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.btn{border:1px solid var(--red);border-radius:8px;padding:11px 14px;font-weight:800;font-size:13px;cursor:pointer;color:var(--text);background:linear-gradient(135deg,#a01828,#6d1224);letter-spacing:.5px;text-transform:uppercase;transition:transform .1s,filter .1s}
-.btn:active{transform:scale(.97);filter:brightness(1.15)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{
+  border:1.5px solid var(--red);border-radius:10px;padding:13px 16px;font-weight:900;font-size:14px;
+  cursor:pointer;color:#fff;background:linear-gradient(135deg,#b31827,#680d16);
+  letter-spacing:.6px;text-transform:uppercase;transition:transform .12s,filter .12s;
+  box-shadow:0 4px 12px rgba(0,0,0,.5);
+}
+.btn:active{transform:scale(.96);filter:brightness(1.18)}
 .btn:disabled{opacity:.35;pointer-events:none}
-.btn.outline{background:transparent;border-color:var(--border)}
-.btn.gold{background:linear-gradient(135deg,#b89120,#6d5510);border-color:var(--gold);color:#fff}
-.btn.green{background:linear-gradient(135deg,#3d7549,#2a5232);border-color:var(--green)}
-.btn.small{padding:7px 10px;font-size:11px}
-.bar{height:8px;border-radius:4px;background:rgba(0,0,0,.5);overflow:hidden}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));transition:width .3s}
-.bar.gold>i{background:linear-gradient(90deg,var(--golddim),var(--gold))}
-.bar.green>i{background:linear-gradient(90deg,#2a5232,var(--green))}
+.btn.outline{background:#120909;border-color:var(--border);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#c29528,#6e5210);border-color:var(--gold);color:#fff}
+.btn.green{background:linear-gradient(135deg,#377a4a,#234f30);border-color:var(--green)}
+.btn.small{padding:8px 11px;font-size:12px;border-radius:8px}
+.bar{height:10px;border-radius:5px;background:#060303;overflow:hidden;border:1px solid #2b1b1b}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--reddark),var(--red2));transition:width .35s ease}
+.bar.gold>i{background:linear-gradient(90deg,#7a5a12,#e0b341)}
 
-.card{position:relative;aspect-ratio:3/4.2;background:linear-gradient(160deg,#1f1414,#0e0808);border:1.5px solid var(--border);border-radius:8px;padding:6px 4px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s;overflow:hidden}
-.card.rare{border-color:var(--red)}
-.card.epic{border-color:var(--gold)}
-.card.legendary{border-color:#ff8c00;box-shadow:inset 0 0 12px rgba(255,140,0,.2)}
-.card .cost{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#a01828,#6d1224);border:1px solid var(--red2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;z-index:2}
-.card .emoji{font-size:26px;text-align:center;margin:12px 0 3px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
-.card .cname{font-size:9px;font-weight:800;text-align:center;line-height:1.15;padding:0 2px;letter-spacing:.2px}
-.card .cclass{font-size:7px;color:var(--dim);text-align:center;text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
-.card .cstats{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:3px}
-.card .atk,.card .hp{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
-.card .atk{background:linear-gradient(135deg,#d4af37,#8a7020);border:1px solid #f0c850}
-.card .hp{background:linear-gradient(135deg,#c41e3a,#6d1224);border:1px solid #e63450}
-.card .hp.dmg{background:#500}
-.card .ctext{font-size:7.5px;color:var(--dim);text-align:center;line-height:1.15;padding:0 2px;margin-top:2px}
-.card .taunt{position:absolute;top:3px;right:3px;font-size:11px;color:var(--gold)}
-.card.playable{border-color:var(--gold);cursor:pointer}
-.card.playable:active{transform:translateY(-4px) scale(.96)}
-.card.disabled{opacity:.35}
-.card.board{aspect-ratio:auto;min-height:98px;padding:6px 3px}
-.card.board .emoji{font-size:22px;margin:8px 0 2px}
-.card.board .cname{font-size:8px}
-.card.board .cstats{padding-top:2px}
-.card.board .atk,.card.board .hp{width:16px;height:16px;font-size:10px}
-.card.board.attackable{border-color:var(--red2);cursor:pointer}
-.card.board.selected{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 0 0 2px var(--gold)}
-.card.board.rdy .atk{box-shadow:0 0 0 2px #f0c850}
-.card.board.target-valid{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);cursor:pointer}
+/* CARD GLOBAL */
+.card{
+  position:relative;aspect-ratio:3/4.3;border-radius:10px;padding:7px 5px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border:2px solid var(--border);overflow:hidden;
+  transition:transform .16s,box-shadow .16s,filter .16s;
+  box-shadow:0 4px 10px rgba(0,0,0,.65);
+}
+.card::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 45%,rgba(0,0,0,.35));
+}
+/* Архитипы карт — визуально разные */
+.card.arch-rapper{background:linear-gradient(160deg,#3b0d12,#160508);border-color:#9e202b}
+.card.arch-dj{background:linear-gradient(160deg,#29150e,#110806);border-color:#8c4a27}
+.card.arch-producer{background:linear-gradient(160deg,#2f240c,#120e04);border-color:#a07e25}
+.card.arch-hyperpop{background:linear-gradient(160deg,#350b24,#14050d);border-color:#9e275e}
+.card.arch-drill{background:linear-gradient(160deg,#17171f,#09090c);border-color:#4c4c68}
+.card.arch-singer{background:linear-gradient(160deg,#2b1719,#12090a);border-color:#8a5a5f}
+.card.rare{border-color:var(--red2);box-shadow:0 0 0 1px rgba(239,51,66,.35),0 4px 12px rgba(0,0,0,.7)}
+.card.epic{border-color:var(--gold);box-shadow:0 0 0 1px rgba(214,169,59,.4),0 4px 14px rgba(0,0,0,.75)}
+.card.legendary{border-color:#ff8a2b;box-shadow:0 0 14px rgba(255,138,43,.35),inset 0 0 14px rgba(255,138,43,.18)}
+.card .cost{
+  position:absolute;top:4px;left:4px;width:25px;height:25px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ff4858,#6e0c16);border:1.5px solid #ff7d88;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;z-index:3;
+  box-shadow:0 2px 6px rgba(0,0,0,.7);
+}
+.card .rar-tag{
+  position:absolute;top:6px;right:5px;font-size:8px;font-weight:900;padding:1px 4px;border-radius:3px;
+  background:rgba(0,0,0,.55);color:var(--gold);letter-spacing:.4px;text-transform:uppercase;z-index:3;
+}
+.card .emoji{font-size:32px;text-align:center;margin:14px 0 2px;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.8));z-index:2}
+.card .cname{font-size:10px;font-weight:900;text-align:center;line-height:1.15;padding:0 2px;letter-spacing:.2px;z-index:2}
+.card .cclass{font-size:8px;color:var(--dim);text-align:center;text-transform:uppercase;letter-spacing:.6px;margin-top:1px;z-index:2}
+.card .ctext{
+  font-size:8px;color:#d9cccc;text-align:center;line-height:1.18;padding:2px 3px;margin-top:2px;
+  background:rgba(0,0,0,.35);border-radius:4px;z-index:2;
+}
+.card .cstats{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;z-index:3}
+.card .atk,.card .hp{
+  width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.7);
+}
+.card .atk{background:radial-gradient(circle at 35% 35%,#ffd35c,#856212);border:1px solid #ffdf85}
+.card .hp{background:radial-gradient(circle at 35% 35%,#f04352,#751019);border:1px solid #ff7d88}
+.card .hp.dmg{background:#4d090f;color:#ff9aa2}
+.card .taunt{position:absolute;top:5px;right:5px;font-size:14px;z-index:4;filter:drop-shadow(0 1px 3px #000)}
+.card.playable{border-color:var(--gold);cursor:pointer;animation:pulsePlay 1.1s infinite}
+.card.playable:active{transform:translateY(-5px) scale(.96)}
+.card.disabled{opacity:.4;filter:grayscale(.4)}
+@keyframes pulsePlay{
+  0%,100%{box-shadow:0 0 0 1px rgba(214,169,59,.4),0 4px 10px rgba(0,0,0,.6)}
+  50%{box-shadow:0 0 12px rgba(214,169,59,.75),0 4px 10px rgba(0,0,0,.6)}
+}
 
-.hero-bar{display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(135deg,#1d1212,#0e0808);border:1px solid var(--border);border-radius:10px}
+/* BATTLEFIELD BOARD (КРУПНОЕ ПОЛЕ) */
+#battleField{
+  display:none;flex-direction:column;gap:6px;flex:1;min-height:0;
+}
+.hero-bar{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:linear-gradient(135deg,#1d1111,#0d0707);
+  border:2px solid var(--border);border-radius:12px;position:relative;
+  transition:border-color .2s,box-shadow .2s,transform .15s;
+}
 .hero-bar.enemy{border-color:var(--reddark)}
-.hero-bar.target-valid{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);cursor:pointer}
-.hero-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2a1010,#150808);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hero-bar.target-valid{
+  border-color:var(--gold);box-shadow:0 0 14px rgba(214,169,59,.55);cursor:pointer;
+  animation:pulseTarget .9s infinite;
+}
+@keyframes pulseTarget{0%,100%{box-shadow:0 0 8px rgba(214,169,59,.4)}50%{box-shadow:0 0 18px rgba(214,169,59,.85)}}
+.hero-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#331414,#120606);
+  border:2px solid var(--red);display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.7);
+}
 .hero-info{flex:1;min-width:0}
-.hero-name{font-weight:800;font-size:13px;letter-spacing:.3px}
-.hero-hp{font-size:10px;color:var(--dim);font-weight:700;display:flex;justify-content:space-between;margin-top:3px}
-.hero-stats{font-size:11px;color:var(--gold);font-weight:800;text-align:right}
-.mana{font-weight:900;color:var(--red2);font-size:14px}
-.board-row{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;min-height:102px;padding:4px 0}
-.board-slot{min-height:98px;border:1px dashed rgba(255,255,255,.05);border-radius:8px;display:flex}
-.board-slot .card{flex:1}
-.battle-log{font-size:10px;color:var(--dim);text-align:center;padding:4px;min-height:22px;font-weight:600}
-.hand{display:flex;gap:4px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.hero-name{font-weight:900;font-size:15px;letter-spacing:.3px}
+.hero-hp{font-size:11px;color:var(--dim);font-weight:800;display:flex;justify-content:space-between;margin-top:4px}
+.mana-badge{
+  background:#080303;border:1.5px solid var(--red);border-radius:10px;
+  padding:6px 9px;font-weight:900;font-size:14px;color:#ff6b78;text-align:center;min-width:54px;
+}
+.mana-badge b{color:#fff;font-size:15px}
+
+/* BOARD ROWS */
+.board-row{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
+  min-height:122px;padding:6px;border-radius:12px;
+  background:rgba(0,0,0,.35);border:1px dashed rgba(200,30,45,.25);
+}
+.board-slot{
+  min-height:110px;border-radius:8px;background:rgba(255,255,255,.02);
+  display:flex;position:relative;
+}
+.board-slot .card{flex:1;width:100%;min-height:110px;aspect-ratio:auto;padding:6px 4px}
+.board-slot .card .emoji{font-size:28px;margin:12px 0 2px}
+.board-slot .card .cname{font-size:9px}
+.board-slot .card .ctext{font-size:7px;padding:1px}
+.board-slot .card.attackable{border-color:var(--red2);cursor:pointer}
+.board-slot .card.selected{
+  border-color:var(--gold);transform:translateY(-6px) scale(1.04);
+  box-shadow:0 0 16px rgba(214,169,59,.75);z-index:5;
+}
+.board-slot .card.rdy .atk{box-shadow:0 0 0 2px #ffd35c,0 0 8px #ffd35c}
+.board-slot .card.target-valid{
+  border-color:var(--gold);cursor:pointer;animation:pulseTarget .9s infinite;
+}
+
+/* CENTER STRIP */
+.center-strip{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;
+  background:linear-gradient(90deg,transparent,rgba(60,10,14,.55),transparent);
+  border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);
+}
+.action-hint{font-size:12px;color:var(--gold);font-weight:800;text-align:center;letter-spacing:.3px}
+.battle-log{font-size:10.5px;color:var(--dim);text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* PLAYER HUD */
+.player-hud{
+  display:flex;gap:8px;align-items:stretch;
+}
+.player-hud .hero-bar{flex:1}
+.end-turn-btn{
+  min-width:108px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;text-transform:uppercase;padding:10px 12px;border-radius:12px;
+}
+
+/* HAND */
+.hand{
+  display:flex;gap:7px;overflow-x:auto;padding:8px 2px 6px;min-height:158px;align-items:flex-end;
+  scrollbar-width:none;
+}
 .hand::-webkit-scrollbar{display:none}
-.hand .card{flex-shrink:0;width:78px}
+.hand .card{
+  flex-shrink:0;width:102px;min-height:142px;aspect-ratio:auto;
+  animation:dealCard .28s cubic-bezier(.2,1.3,.5,1) both;
+}
+.hand .card .emoji{font-size:32px;margin:14px 0 3px}
+.hand .card .cname{font-size:11px}
+.hand .card .ctext{font-size:8.5px}
+@keyframes dealCard{from{transform:translateY(40px) scale(.8);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 
-.nav{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 6px);background:linear-gradient(180deg,#1a1010,#0e0808);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:repeat(5,1fr);padding:5px;z-index:50;box-shadow:0 -4px 20px rgba(0,0,0,.6)}
-.nav button{background:none;border:none;color:var(--dim);font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:6px 2px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nav button .ico{font-size:17px;line-height:1}
-.nav button.active{background:linear-gradient(135deg,#a01828,#6d1224);color:#fff}
+/* ANIMATIONS FOR BATTLE */
+@keyframes summonPop{
+  0%{transform:scale(.3) translateY(20px);opacity:0}
+  70%{transform:scale(1.1) translateY(-4px);opacity:1}
+  100%{transform:scale(1) translateY(0);opacity:1}
+}
+.anim-summon{animation:summonPop .32s cubic-bezier(.2,1.4,.4,1) both}
 
-.modal{position:fixed;inset:0;background:rgba(5,3,3,.92);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+@keyframes hitShake{
+  0%,100%{transform:translate(0,0)}
+  20%{transform:translate(-7px,3px) rotate(-3deg);filter:brightness(1.9)}
+  40%{transform:translate(7px,-3px) rotate(3deg);filter:brightness(1.5)}
+  60%{transform:translate(-5px,2px)}
+  80%{transform:translate(5px,-1px)}
+}
+.anim-hit{animation:hitShake .38s ease}
+
+@keyframes deathFade{
+  0%{transform:scale(1) rotate(0);opacity:1;filter:brightness(1.4)}
+  100%{transform:scale(.25) rotate(18deg);opacity:0;filter:grayscale(1)}
+}
+.anim-death{animation:deathFade .35s ease forwards}
+
+@keyframes lungeUp{
+  0%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-24px) scale(1.12);box-shadow:0 12px 22px rgba(200,30,45,.7)}
+  100%{transform:translateY(0) scale(1)}
+}
+@keyframes lungeDown{
+  0%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(24px) scale(1.12);box-shadow:0 12px 22px rgba(200,30,45,.7)}
+  100%{transform:translateY(0) scale(1)}
+}
+.anim-lunge-up{animation:lungeUp .28s ease;z-index:10}
+.anim-lunge-down{animation:lungeDown .28s ease;z-index:10}
+
+.float-dmg{
+  position:fixed;font-weight:900;font-size:28px;color:#ff3b4c;pointer-events:none;
+  text-shadow:0 2px 8px #000,0 0 12px rgba(255,40,60,.8);
+  animation:floatUp .85s cubic-bezier(.2,.8,.3,1) forwards;z-index:300;
+}
+.float-heal{
+  position:fixed;font-weight:900;font-size:26px;color:#4ce07c;pointer-events:none;
+  text-shadow:0 2px 8px #000;animation:floatUp .85s ease forwards;z-index:300;
+}
+@keyframes floatUp{
+  0%{opacity:1;transform:translate(-50%,0) scale(.7)}
+  35%{transform:translate(-50%,-22px) scale(1.28)}
+  100%{opacity:0;transform:translate(-50%,-62px) scale(1)}
+}
+
+/* TURN BANNER */
+.turn-banner{
+  position:fixed;top:42%;left:50%;transform:translate(-50%,-50%) scale(.7);
+  background:linear-gradient(135deg,rgba(180,24,38,.96),rgba(70,8,14,.96));
+  border:2px solid var(--gold);padding:12px 28px;border-radius:14px;
+  font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+  box-shadow:0 10px 34px rgba(0,0,0,.8);z-index:250;pointer-events:none;opacity:0;
+}
+.turn-banner.show{animation:bannerShow .95s ease forwards}
+@keyframes bannerShow{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}
+  20%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+  75%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.04)}
+}
+
+/* NAV */
+.nav{
+  position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 6px);
+  background:linear-gradient(180deg,#1c1010,#0b0606);border:1.5px solid var(--border);
+  border-radius:16px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:50;
+  box-shadow:0 -6px 24px rgba(0,0,0,.75);
+}
+.nav button{
+  background:none;border:none;color:var(--dim);font-size:10px;font-weight:900;text-transform:uppercase;
+  padding:7px 2px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.nav button .ico{font-size:19px;line-height:1}
+.nav button.active{background:linear-gradient(135deg,#a91625,#620b14);color:#fff}
+
+/* ENEMY PICK & SHOP */
+.enemy-pick{
+  display:flex;align-items:center;gap:12px;padding:13px;background:var(--panel2);
+  border:1.5px solid var(--border);border-radius:12px;cursor:pointer;transition:.12s;
+}
+.enemy-pick:active{transform:scale(.97);border-color:var(--red)}
+.enemy-pick .avatar{
+  font-size:30px;width:48px;height:48px;border-radius:50%;
+  background:radial-gradient(circle,#321212,#120606);border:2px solid var(--red);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+/* COLLECTION & CRAFT */
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.collection-grid .card{cursor:pointer;aspect-ratio:3/4.25}
+.owned-badge{
+  position:absolute;top:5px;right:5px;background:var(--gold);color:#140c00;
+  font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;z-index:4;
+}
+.craft-item{display:flex;align-items:center;gap:10px;padding:9px;background:var(--panel2);border:1.5px solid var(--border);border-radius:11px}
+.mini-card{width:66px;flex-shrink:0;aspect-ratio:3/4.2;position:relative;border-radius:8px;padding:5px;display:flex;flex-direction:column;border:1.5px solid var(--border)}
+.mini-card .cost{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--red);font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.mini-card .emoji{font-size:23px;text-align:center;margin:10px 0 2px}
+.mini-card .cname{font-size:8px;text-align:center;font-weight:800;line-height:1.1}
+.craft-info{flex:1;min-width:0}
+.craft-info .cname{font-size:13px;font-weight:900}
+.craft-info .cclass{font-size:10px;color:var(--dim);text-transform:uppercase}
+.craft-info .cstats{font-size:11px;color:var(--gold);font-weight:800;margin-top:2px}
+.craft-info .ctext{font-size:10px;color:var(--dim);margin-top:2px;line-height:1.25}
+
+/* QUESTS */
+.quest-item{display:flex;align-items:center;gap:10px;padding:10px;background:var(--panel2);border-radius:10px;border:1.5px solid var(--border)}
+.quest-item.done{border-color:var(--green);background:rgba(61,139,84,.15)}
+.quest-item.claimed{opacity:.5}
+.quest-icon{font-size:22px}
+.quest-info{flex:1;min-width:0}
+.quest-title{font-size:13px;font-weight:800}
+.quest-desc{font-size:11px;color:var(--dim)}
+.quest-reward{font-size:11px;color:var(--gold);font-weight:800;margin-top:1px}
+
+/* LOCKED MARKET */
+.locked-panel{
+  opacity:.65;position:relative;background:repeating-linear-gradient(45deg,#1d1010,#1d1010 10px,#140a0a 10px,#140a0a 20px);
+  border-radius:12px;padding:24px;border:1.5px solid var(--border);min-height:92px;
+}
+.locked-badge{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--red);color:#fff;padding:7px 16px;border-radius:6px;font-size:12px;font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;border:1.5px solid #fff5;
+}
+
+/* MODAL & TOAST */
+.modal{position:fixed;inset:0;background:rgba(4,2,2,.93);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:14px}
 .modal.show{display:flex}
-.modal-box{width:100%;max-width:400px;background:linear-gradient(180deg,#1a1010,#0e0808);border:1px solid var(--reddark);border-radius:14px;padding:16px;max-height:85vh;overflow-y:auto;animation:pop .25s ease}
-@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-box h3{font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
-.modal-box p{font-size:12px;color:var(--dim);margin-bottom:10px;line-height:1.4}
+.modal-box{width:100%;max-width:410px;background:linear-gradient(180deg,#1d1111,#0d0707);border:2px solid var(--reddark);border-radius:16px;padding:18px;max-height:86vh;overflow-y:auto;animation:pop .24s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h3{font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.modal-box p{font-size:13px;color:var(--dim);margin-bottom:10px;line-height:1.4}
+.pack-result{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 
-.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1a0a0e,#0e0508);border:1px solid var(--reddark);padding:9px 16px;border-radius:20px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;white-space:nowrap;max-width:90vw;text-overflow:ellipsis;overflow:hidden}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#220b0f,#0f0507);border:1.5px solid var(--red);padding:10px 18px;border-radius:24px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:400;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1}
 
-.quest-item{display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--panel2);border-radius:8px;border:1px solid var(--border)}
-.quest-item.done{border-color:var(--green);background:rgba(74,143,90,.12)}
-.quest-item.claimed{opacity:.5}
-.quest-icon{font-size:20px}
-.quest-info{flex:1;min-width:0}
-.quest-title{font-size:12px;font-weight:800}
-.quest-desc{font-size:10px;color:var(--dim);margin-top:1px}
-.quest-reward{font-size:11px;color:var(--gold);font-weight:800}
-.section-title{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--red2);margin:4px 0 2px}
-.locked-panel{opacity:.55;position:relative;background:repeating-linear-gradient(45deg,#1a0e0e,#1a0e0e 8px,#150a0a 8px,#150a0a 16px)}
-.locked-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--red);color:#fff;padding:5px 12px;border-radius:4px;font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;border:1px solid #fff3;z-index:2}
-
-.action-hint{text-align:center;font-size:11px;color:var(--gold);font-weight:700;min-height:18px;letter-spacing:.3px}
-.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.collection-grid .card{cursor:pointer}
-.owned-badge{position:absolute;top:3px;right:3px;background:var(--gold);color:#000;font-size:8px;font-weight:900;padding:1px 5px;border-radius:3px;z-index:2}
-.craft-item{display:flex;align-items:center;gap:10px;padding:8px;background:var(--panel2);border-radius:8px;border:1px solid var(--border)}
-.mini-card{width:58px;flex-shrink:0;aspect-ratio:3/4.2;position:relative;background:linear-gradient(160deg,#1f1414,#0e0808);border:1.5px solid var(--border);border-radius:6px;padding:4px;display:flex;flex-direction:column}
-.mini-card .cost{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--red);font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:900}
-.mini-card .emoji{font-size:20px;text-align:center;margin:8px 0 2px}
-.mini-card .cname{font-size:7px;text-align:center;font-weight:800;line-height:1.1}
-.craft-info{flex:1;min-width:0}
-.craft-info .cname{font-size:12px;font-weight:800}
-.craft-info .cclass{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
-.craft-info .cstats{font-size:10px;color:var(--gold);font-weight:700;margin-top:2px}
-.craft-info .ctext{font-size:9.5px;color:var(--dim);margin-top:2px;line-height:1.2}
-
-.mini-target{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--red2) 0%,var(--reddark) 70%);border:4px solid var(--red2);display:flex;align-items:center;justify-content:center;font-size:52px;cursor:pointer;transition:transform .08s;margin:10px auto}
-.mini-target:active{transform:scale(.92)}
-.mini-score{font-size:38px;font-weight:900;color:var(--gold);text-align:center}
-
-.pack-result{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.enemy-pick{display:flex;align-items:center;gap:10px;padding:10px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.12s}
-.enemy-pick:active{transform:scale(.97)}
-.enemy-pick .avatar{font-size:28px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2a1010,#150808);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* MINIGAME */
+.mini-target{width:164px;height:164px;border-radius:50%;background:radial-gradient(circle,#ef3342 0%,#6e1018 75%);border:5px solid #ff7d88;display:flex;align-items:center;justify-content:center;font-size:58px;cursor:pointer;transition:transform .07s;margin:12px auto;box-shadow:0 0 28px rgba(239,51,66,.5)}
+.mini-target:active{transform:scale(.9)}
+.mini-score{font-size:42px;font-weight:900;color:var(--gold);text-align:center}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="logo">SOUND <span>CLASH</span></div>
+    <div class="logo">КОЛДЫ<i>.</i>КАРТЫ</div>
     <div class="wallet">
       <div class="pill">🪙 <span id="topCoins">0</span></div>
       <div class="pill">💿 <span id="topRecords">0</span></div>
@@ -164,43 +375,43 @@ h2 .sub{display:block;font-size:11px;color:var(--dim);font-weight:600;letter-spa
     <div class="panel red">
       <div class="row" style="justify-content:space-between">
         <div>
-          <div style="font-weight:900;font-size:14px" id="playerName">Ты</div>
-          <div style="font-size:11px;color:var(--dim);margin-top:2px">Уровень <span id="homeLvl">1</span></div>
+          <div style="font-weight:900;font-size:16px" id="playerName">Ты</div>
+          <div style="font-size:12px;color:var(--dim);margin-top:2px">Уровень <span id="homeLvl">1</span></div>
         </div>
-        <div style="font-size:34px">🎤</div>
+        <div style="font-size:38px">🎤</div>
       </div>
       <div class="bar gold" style="margin-top:10px"><i id="xpBar" style="width:0%"></i></div>
-      <div style="font-size:10px;color:var(--dim);margin-top:4px;text-align:right" id="xpText">0 / 100 XP</div>
+      <div style="font-size:11px;color:var(--dim);margin-top:5px;text-align:right" id="xpText">0 / 100 XP</div>
     </div>
 
     <div class="grid3">
-      <div class="panel" style="text-align:center;padding:10px 6px">
-        <div style="font-size:22px">🏆</div>
-        <div style="font-weight:900;font-size:14px;margin-top:2px" id="statWins">0</div>
-        <div style="font-size:9px;color:var(--dim);text-transform:uppercase">Побед</div>
+      <div class="panel" style="text-align:center;padding:11px 6px">
+        <div style="font-size:24px">🏆</div>
+        <div style="font-weight:900;font-size:16px;margin-top:2px" id="statWins">0</div>
+        <div style="font-size:10px;color:var(--dim);text-transform:uppercase">Побед</div>
       </div>
-      <div class="panel" style="text-align:center;padding:10px 6px">
-        <div style="font-size:22px">🃏</div>
-        <div style="font-weight:900;font-size:14px;margin-top:2px" id="statCards">0</div>
-        <div style="font-size:9px;color:var(--dim);text-transform:uppercase">Карт</div>
+      <div class="panel" style="text-align:center;padding:11px 6px">
+        <div style="font-size:24px">🃏</div>
+        <div style="font-weight:900;font-size:16px;margin-top:2px" id="statCards">0</div>
+        <div style="font-size:10px;color:var(--dim);text-transform:uppercase">Карт</div>
       </div>
-      <div class="panel" style="text-align:center;padding:10px 6px">
-        <div style="font-size:22px">🔥</div>
-        <div style="font-weight:900;font-size:14px;margin-top:2px" id="statStreak">0</div>
-        <div style="font-size:9px;color:var(--dim);text-transform:uppercase">Серия</div>
+      <div class="panel" style="text-align:center;padding:11px 6px">
+        <div style="font-size:24px">🔥</div>
+        <div style="font-weight:900;font-size:16px;margin-top:2px" id="statStreak">0</div>
+        <div style="font-size:10px;color:var(--dim);text-transform:uppercase">Серия</div>
       </div>
     </div>
 
     <div class="section-title">Ежедневные квесты</div>
-    <div id="quests" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div id="quests" style="display:flex;flex-direction:column;gap:7px"></div>
 
     <div class="section-title">Мини-игра</div>
     <div class="panel alt">
       <div class="row">
-        <div style="font-size:28px">🥁</div>
+        <div style="font-size:30px">🥁</div>
         <div style="flex:1">
-          <div style="font-weight:800;font-size:13px">Tap the Beat</div>
-          <div style="font-size:10px;color:var(--dim)">10 секунд — тапай как можно быстрее</div>
+          <div style="font-weight:900;font-size:14px">Tap the Beat</div>
+          <div style="font-size:11px;color:var(--dim)">10 секунд — тапай как можно быстрее</div>
         </div>
         <button class="btn small green" onclick="openMiniGame()">Играть</button>
       </div>
@@ -214,66 +425,78 @@ h2 .sub{display:block;font-size:11px;color:var(--dim);font-weight:600;letter-spa
   <section class="screen" id="screen-battle">
     <div id="battleLobby">
       <h2>Выбор противника <span class="sub">Бой с ботом</span></h2>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+      <div style="display:flex;flex-direction:column;gap:9px;margin-top:6px">
         <div class="enemy-pick" onclick="startBattle('easy')">
           <div class="avatar">🎧</div>
           <div style="flex:1">
-            <div style="font-weight:800;font-size:14px">DJ Blackout (лёгкий)</div>
-            <div style="font-size:10px;color:var(--dim)">20 HP · слабая колода · +20 🪙</div>
+            <div style="font-weight:900;font-size:15px">DJ Blackout (лёгкий)</div>
+            <div style="font-size:11px;color:var(--dim)">20 HP · слабая колода · +20 🪙</div>
           </div>
-          <div style="font-size:20px">▶️</div>
+          <div style="font-size:22px">▶️</div>
         </div>
         <div class="enemy-pick" onclick="startBattle('medium')">
           <div class="avatar">🎤</div>
           <div style="flex:1">
-            <div style="font-weight:800;font-size:14px">MC Reaper (средний)</div>
-            <div style="font-size:10px;color:var(--dim)">30 HP · сбалансированная колода · +35 🪙</div>
+            <div style="font-weight:900;font-size:15px">MC Reaper (средний)</div>
+            <div style="font-size:11px;color:var(--dim)">30 HP · сбалансированная колода · +35 🪙</div>
           </div>
-          <div style="font-size:20px">▶️</div>
+          <div style="font-size:22px">▶️</div>
         </div>
         <div class="enemy-pick" onclick="startBattle('hard')">
           <div class="avatar">👑</div>
           <div style="flex:1">
-            <div style="font-weight:800;font-size:14px">The Producer (сложный)</div>
-            <div style="font-size:10px;color:var(--dim)">40 HP · сильная колода · +60 🪙</div>
+            <div style="font-weight:900;font-size:15px">The Producer (сложный)</div>
+            <div style="font-size:11px;color:var(--dim)">40 HP · сильная колода · +60 🪙</div>
           </div>
-          <div style="font-size:20px">▶️</div>
+          <div style="font-size:22px">▶️</div>
         </div>
       </div>
     </div>
 
-    <div id="battleField" style="display:none;flex-direction:column;gap:6px;flex:1">
-      <div class="hero-bar enemy" id="enemyHero">
+    <div id="battleField">
+      <!-- ENEMY HERO -->
+      <div class="hero-bar enemy" id="enemyHero" onclick="targetEnemyHero()">
         <div class="hero-avatar" id="enemyAvatar">🎧</div>
         <div class="hero-info">
           <div class="hero-name" id="enemyName">DJ Blackout</div>
           <div class="hero-hp"><span>HP</span><span id="enemyHpText">30/30</span></div>
-          <div class="bar" style="margin-top:2px"><i id="enemyHpBar" style="width:100%"></i></div>
-          <div style="font-size:9px;color:var(--dim);margin-top:3px">Мана: <b id="enemyMana" style="color:var(--red2)">0/0</b> · Рука: <b id="enemyHandCount">0</b> · Колода: <b id="enemyDeckCount">0</b></div>
+          <div class="bar" style="margin-top:3px"><i id="enemyHpBar" style="width:100%"></i></div>
+          <div style="font-size:10px;color:var(--dim);margin-top:3px">Колода: <b id="enemyDeckCount">0</b> · Рука: <b id="enemyHandCount">0</b></div>
         </div>
+        <div class="mana-badge">⚡ <b id="enemyMana">0/0</b></div>
       </div>
 
+      <!-- ENEMY BOARD -->
       <div class="board-row" id="enemyBoard"></div>
-      <div class="action-hint" id="hint">Твой ход</div>
-      <div class="battle-log" id="log"></div>
+
+      <!-- CENTER -->
+      <div class="center-strip">
+        <div class="action-hint" id="hint">Твой ход</div>
+        <div class="battle-log" id="log"></div>
+      </div>
+
+      <!-- PLAYER BOARD -->
       <div class="board-row" id="playerBoard"></div>
 
-      <div class="hero-bar" id="playerHero">
-        <div class="hero-avatar">🎤</div>
-        <div class="hero-info">
-          <div class="hero-name" id="playerBattleName">Ты</div>
-          <div class="hero-hp"><span>HP</span><span id="playerHpText">30/30</span></div>
-          <div class="bar" style="margin-top:2px"><i id="playerHpBar" style="width:100%"></i></div>
-          <div style="font-size:9px;color:var(--dim);margin-top:3px">Колода: <b id="playerDeckCount">0</b> · Сброс: <b id="playerDiscard">0</b></div>
+      <!-- PLAYER HUD -->
+      <div class="player-hud">
+        <div class="hero-bar" id="playerHero">
+          <div class="hero-avatar">🎤</div>
+          <div class="hero-info">
+            <div class="hero-name" id="playerBattleName">Ты</div>
+            <div class="hero-hp"><span>HP</span><span id="playerHpText">30/30</span></div>
+            <div class="bar" style="margin-top:3px"><i id="playerHpBar" style="width:100%"></i></div>
+          </div>
+          <div class="mana-badge">⚡ <b id="playerMana">0/0</b></div>
         </div>
-        <div class="mana" id="playerMana">0/0</div>
+        <button class="btn end-turn-btn" id="endTurnBtn" onclick="endTurn()">Ход</button>
       </div>
 
+      <!-- HAND -->
       <div class="hand" id="hand"></div>
 
-      <div class="row" style="gap:8px">
-        <button class="btn outline" style="flex:1" onclick="fleeBattle()">Сдаться</button>
-        <button class="btn" style="flex:2" id="endTurnBtn" onclick="endTurn()">Завершить ход</button>
+      <div class="row" style="gap:8px;padding-bottom:2px">
+        <button class="btn outline small" style="flex:1" onclick="fleeBattle()">Сдаться</button>
       </div>
     </div>
   </section>
@@ -295,18 +518,15 @@ h2 .sub{display:block;font-size:11px;color:var(--dim);font-weight:600;letter-spa
     <div class="panel red">
       <div class="row" style="justify-content:space-between">
         <div>
-          <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px">Записи</div>
-          <div style="font-size:22px;font-weight:900;color:var(--gold)">💿 <span id="craftRecords">0</span></div>
+          <div style="font-size:11px;color:var(--dim);text-transform:uppercase">Записи</div>
+          <div style="font-size:25px;font-weight:900;color:var(--gold)">💿 <span id="craftRecords">0</span></div>
         </div>
-        <div style="text-align:right;font-size:10px;color:var(--dim);line-height:1.5">
-          common: 1 💿<br>
-          rare: 3 💿<br>
-          epic: 8 💿<br>
-          legendary: 20 💿
+        <div style="text-align:right;font-size:11px;color:var(--dim);line-height:1.55">
+          Обычная: 1 💿 · Редкая: 3 💿<br>Эпик: 8 💿 · Легенда: 20 💿
         </div>
       </div>
     </div>
-    <div id="craftList" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div id="craftList" style="display:flex;flex-direction:column;gap:7px"></div>
   </section>
 
   <!-- SHOP -->
@@ -319,10 +539,10 @@ h2 .sub{display:block;font-size:11px;color:var(--dim);font-weight:600;letter-spa
     <div id="shopBoosts" style="display:flex;flex-direction:column;gap:8px"></div>
 
     <div class="section-title">Рынок игроков</div>
-    <div class="locked-panel" style="border-radius:10px;padding:20px;border:1px solid var(--border);min-height:88px">
+    <div class="locked-panel">
       <div class="locked-badge">СКОРО</div>
     </div>
-    <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:4px">Здесь можно будет продавать и покупать карты у других игроков</div>
+    <div style="font-size:11px;color:var(--dim);text-align:center;margin-top:4px">Здесь можно будет продавать и покупать карты у других игроков</div>
   </section>
 
   <nav class="nav">
@@ -334,57 +554,63 @@ h2 .sub{display:block;font-size:11px;color:var(--dim);font-weight:600;letter-spa
   </nav>
 </div>
 
-<div class="modal" id="modal">
-  <div class="modal-box" id="modalBox"></div>
-</div>
-
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
+<div class="turn-banner" id="turnBanner">ТВОЙ ХОД</div>
 
 <script>
-/* ================== КАРТЫ ================== */
+/* ================== КАРТЫ (28 + токен) — у всех есть описание и свой архетип ================== */
 const CARDS = {
-  // ---- MINIONS ----
-  lil_static:   {id:'lil_static',   name:'Lil Static',       cls:'Rapper',    emoji:'🎤', type:'minion', rarity:'common',    cost:1, atk:1, hp:2, text:''},
-  dj_vesper:    {id:'dj_vesper',    name:'DJ Vesper',        cls:'DJ',        emoji:'🎧', type:'minion', rarity:'common',    cost:2, atk:2, hp:3, text:''},
-  mc_crimson:   {id:'mc_crimson',   name:'MC Crimson',       cls:'Rapper',    emoji:'🔥', type:'minion', rarity:'common',    cost:2, atk:3, hp:2, text:''},
-  trap_garden:  {id:'trap_garden',  name:'Trap Garden',      cls:'Producer',  emoji:'🌿', type:'minion', rarity:'common',    cost:3, atk:2, hp:4, taunt:true, text:'Провокация'},
-  x_sable:      {id:'x_sable',      name:'0xSable',          cls:'Hyperpop',  emoji:'⚡', type:'minion', rarity:'rare',      cost:3, atk:4, hp:1, charge:true, text:'Рывок'},
-  neon_ghost:   {id:'neon_ghost',   name:'Neon Ghost',       cls:'Singer',    emoji:'👻', type:'minion', rarity:'common',    cost:2, atk:1, hp:3, battlecry:{type:'selfHp', val:2}, text:'+2 HP себе'},
-  beat_shaman:  {id:'beat_shaman',  name:'Beat Shaman',      cls:'DJ',        emoji:'🥁', type:'minion', rarity:'common',    cost:3, atk:3, hp:2, battlecry:{type:'selfAtk', val:1}, text:'+1 атака себе'},
-  void_choir:   {id:'void_choir',   name:'Void Choir',       cls:'Singer',    emoji:'🎶', type:'minion', rarity:'rare',      cost:4, atk:3, hp:5, battlecry:{type:'draw', val:1}, text:'Взять 1 карту'},
-  nyx_killah:   {id:'nyx_killah',   name:'Nyx Killah',       cls:'Drill',     emoji:'🗡️', type:'minion', rarity:'common',    cost:4, atk:5, hp:3, text:''},
-  crimson_echo: {id:'crimson_echo', name:'Crimson Echo',     cls:'Drill',     emoji:'💉', type:'minion', rarity:'rare',      cost:4, atk:3, hp:3, battlecry:{type:'dmgRandomEnemy', val:2}, text:'2 урона случайному врагу'},
-  bass_prophet: {id:'bass_prophet', name:'Bass Prophet',     cls:'DJ',        emoji:'🔊', type:'minion', rarity:'rare',      cost:5, atk:4, hp:6, taunt:true, text:'Провокация'},
-  phantom_verse:{id:'phantom_verse',name:'Phantom Verse',    cls:'Rapper',    emoji:'👤', type:'minion', rarity:'epic',      cost:5, atk:6, hp:4, text:''},
-  reverb_reaper:{id:'reverb_reaper',name:'Reverb Reaper',    cls:'Producer',  emoji:'🔁', type:'minion', rarity:'rare',      cost:5, atk:4, hp:4, deathrattle:{type:'dmgRandomEnemy', val:2}, text:'Предсмертный: 2 урона случайному врагу'},
-  static_saint: {id:'static_saint', name:'Static Saint',     cls:'Singer',    emoji:'✨', type:'minion', rarity:'epic',      cost:6, atk:5, hp:7, battlecry:{type:'buffAllFriendly', val:1}, text:'Всем своим +1/+1'},
-  sable_dancer: {id:'sable_dancer', name:'Sable Dancer',     cls:'Hyperpop',  emoji:'💃', type:'minion', rarity:'epic',      cost:6, atk:7, hp:5, charge:true, text:'Рывок'},
-  aurora_bass:  {id:'aurora_bass',  name:'Aurora Bassline',  cls:'DJ',        emoji:'🌌', type:'minion', rarity:'legendary', cost:6, atk:6, hp:6, battlecry:{type:'gainMana', val:2}, text:'+2 маны в этот ход'},
-  reaper_808:   {id:'reaper_808',   name:'808 Reaper',       cls:'Producer',  emoji:'💀', type:'minion', rarity:'epic',      cost:7, atk:8, hp:6, text:''},
-  vox_prince:   {id:'vox_prince',   name:'Vox Prince',       cls:'Rapper',    emoji:'👑', type:'minion', rarity:'legendary', cost:7, atk:7, hp:7, taunt:true, text:'Провокация'},
-  cloud_wraith: {id:'cloud_wraith', name:'Cloud Wraith',     cls:'Hyperpop',  emoji:'☁️', type:'minion', rarity:'rare',      cost:3, atk:2, hp:5, deathrattle:{type:'summon', val:'token_ghost'}, text:'Предсмертный: призвать 1/1'},
-  midnight_mendax:{id:'midnight_mendax',name:'Midnight Mendax',cls:'Rapper', emoji:'🌙', type:'minion', rarity:'legendary', cost:8, atk:9, hp:9, battlecry:{type:'aoeEnemy', val:2}, text:'2 урона всем врагам'},
+  // RAPPER
+  lil_static:   {id:'lil_static',   name:'Lil Static',       cls:'Rapper',   arch:'rapper',   emoji:'🎤', type:'minion', rarity:'common',    cost:1, atk:1, hp:2, text:'Дёшевый читка-пресс: разгоняет ранний темп.'},
+  mc_crimson:   {id:'mc_crimson',   name:'MC Crimson',       cls:'Rapper',   arch:'rapper',   emoji:'🔥', type:'minion', rarity:'common',    cost:2, atk:3, hp:2, text:'Агрессивный панчер: много урона, мало здоровья.'},
+  nyx_killah:   {id:'nyx_killah',   name:'Nyx Killah',       cls:'Drill',    arch:'drill',    emoji:'🗡️', type:'minion', rarity:'common',    cost:4, atk:5, hp:3, text:'Тяжёлый дрилл-бит: давит статусом на столе.'},
+  phantom_verse:{id:'phantom_verse',name:'Phantom Verse',    cls:'Rapper',   arch:'rapper',   emoji:'👤', type:'minion', rarity:'epic',      cost:5, atk:6, hp:4, text:'Мистический куплет: сильный середняк без штрафов.'},
+  vox_prince:   {id:'vox_prince',   name:'Vox Prince',       cls:'Rapper',   arch:'rapper',   emoji:'👑', type:'minion', rarity:'legendary', cost:7, atk:7, hp:7, taunt:true, text:'Провокация. Принц сцены держит удар вместо тебя.'},
+  midnight_mendax:{id:'midnight_mendax',name:'Midnight Mendax',cls:'Rapper', arch:'rapper',   emoji:'🌙', type:'minion', rarity:'legendary', cost:8, atk:9, hp:9, battlecry:{type:'aoeEnemy', val:2}, text:'Крик при входе: 2 урона всем врагам на столе.'},
 
-  // ---- TOKENS (не в коллекции) ----
-  token_ghost:  {id:'token_ghost',  name:'Ghost',            cls:'Token',     emoji:'👻', type:'minion', rarity:'common',    cost:0, atk:1, hp:1, text:'', token:true},
+  // DJ
+  dj_vesper:    {id:'dj_vesper',    name:'DJ Vesper',        cls:'DJ',       arch:'dj',       emoji:'🎧', type:'minion', rarity:'common',    cost:2, atk:2, hp:3, text:'Ровный бит: надёжная оборона на раннюю игру.'},
+  beat_shaman:  {id:'beat_shaman',  name:'Beat Shaman',      cls:'DJ',       arch:'dj',       emoji:'🥁', type:'minion', rarity:'common',    cost:3, atk:3, hp:2, battlecry:{type:'selfAtk', val:1}, text:'При входе получает +1 к атаке (становится 4/2).'},
+  bass_prophet: {id:'bass_prophet', name:'Bass Prophet',     cls:'DJ',       arch:'dj',       emoji:'🔊', type:'minion', rarity:'rare',      cost:5, atk:4, hp:6, taunt:true, text:'Провокация. Громкий сабвуфер защищает союзников.'},
+  aurora_bass:  {id:'aurora_bass',  name:'Aurora Bassline',  cls:'DJ',       arch:'dj',       emoji:'🌌', type:'minion', rarity:'legendary', cost:6, atk:6, hp:6, battlecry:{type:'gainMana', val:2}, text:'При входе даёт +2 маны в этот же ход для комбо.'},
 
-  // ---- SPELLS ----
-  bass_drop:    {id:'bass_drop',    name:'Bass Drop',        cls:'DJ',        emoji:'💥', type:'spell',  rarity:'common',    cost:2, target:'enemy', dmg:3, text:'3 урона врагу'},
-  distortion:   {id:'distortion',   name:'Distortion',       cls:'Producer',  emoji:'🌀', type:'spell',  rarity:'common',    cost:3, target:'self',  draw:2, text:'Взять 2 карты'},
-  crimson_fog:  {id:'crimson_fog',  name:'Crimson Fog',      cls:'Singer',    emoji:'🌫️', type:'spell',  rarity:'rare',      cost:4, target:'all_enemy_minions', dmg:2, text:'2 урона всем врагам-существам'},
-  hook_shield:  {id:'hook_shield',  name:'Hook Shield',      cls:'Rapper',    emoji:'🛡️', type:'spell',  rarity:'common',    cost:1, target:'friendly', buffHp:3, taunt:true, text:'+0/+3 и Провокация'},
-  drop_verse:   {id:'drop_verse',   name:'Drop the Verse',   cls:'Rapper',    emoji:'📢', type:'spell',  rarity:'rare',      cost:5, target:'enemy', dmg:5, text:'5 урона врагу'},
-  encore:       {id:'encore',       name:'Encore',           cls:'Singer',    emoji:'🎵', type:'spell',  rarity:'common',    cost:2, target:'friendly', buffAtk:2, buffHp:1, text:'Существу +2/+1'},
-  mosh_pit:     {id:'mosh_pit',     name:'Mosh Pit',         cls:'Drill',     emoji:'🤘', type:'spell',  rarity:'rare',      cost:4, target:'all_minions', dmg:3, text:'3 урона всем существам'},
-  chorus_heal:  {id:'chorus_heal',  name:'Chorus Heal',      cls:'Singer',    emoji:'💚', type:'spell',  rarity:'common',    cost:2, target:'self',  heal:6, text:'+6 HP герою'}
+  // PRODUCER
+  trap_garden:  {id:'trap_garden',  name:'Trap Garden',      cls:'Producer', arch:'producer', emoji:'🌿', type:'minion', rarity:'common',    cost:3, atk:2, hp:4, taunt:true, text:'Провокация. Разрастается и закрывает собой союзников.'},
+  reverb_reaper:{id:'reverb_reaper',name:'Reverb Reaper',    cls:'Producer', arch:'producer', emoji:'🔁', type:'minion', rarity:'rare',      cost:5, atk:4, hp:4, deathrattle:{type:'dmgRandomEnemy', val:2}, text:'Предсмертный эхо-удар: 2 урона случайному врагу.'},
+  reaper_808:   {id:'reaper_808',   name:'808 Reaper',       cls:'Producer', arch:'producer', emoji:'💀', type:'minion', rarity:'epic',      cost:7, atk:8, hp:6, text:'Тяжёлый 808-бас: финишер с огромной атакой.'},
+
+  // HYPERPOP
+  x_sable:      {id:'x_sable',      name:'0xSable',          cls:'Hyperpop', arch:'hyperpop', emoji:'⚡', type:'minion', rarity:'rare',      cost:3, atk:4, hp:1, charge:true, text:'Рывок. Атакует сразу в тот же ход, но хрупкий.'},
+  sable_dancer: {id:'sable_dancer', name:'Sable Dancer',     cls:'Hyperpop', arch:'hyperpop', emoji:'💃', type:'minion', rarity:'epic',      cost:6, atk:7, hp:5, charge:true, text:'Рывок. Врывается на стол и сразу бьёт на 7.'},
+  cloud_wraith: {id:'cloud_wraith', name:'Cloud Wraith',     cls:'Hyperpop', arch:'hyperpop', emoji:'☁️', type:'minion', rarity:'rare',      cost:3, atk:2, hp:5, deathrattle:{type:'summon', val:'token_ghost'}, text:'Предсмертный: призывает призрака 1/1 на своё место.'},
+
+  // SINGER
+  neon_ghost:   {id:'neon_ghost',   name:'Neon Ghost',       cls:'Singer',   arch:'singer',   emoji:'👻', type:'minion', rarity:'common',    cost:2, atk:1, hp:3, battlecry:{type:'selfHp', val:2}, text:'При входе получает +2 HP (становится 1/5).'},
+  void_choir:   {id:'void_choir',   name:'Void Choir',       cls:'Singer',   arch:'singer',   emoji:'🎶', type:'minion', rarity:'rare',      cost:4, atk:3, hp:5, battlecry:{type:'draw', val:1}, text:'При входе берёт 1 карту из колоды.'},
+  static_saint: {id:'static_saint', name:'Static Saint',     cls:'Singer',   arch:'singer',   emoji:'✨', type:'minion', rarity:'epic',      cost:6, atk:5, hp:7, battlecry:{type:'buffAllFriendly', val:1}, text:'При входе даёт всем своим существам +1/+1.'},
+  crimson_echo: {id:'crimson_echo', name:'Crimson Echo',     cls:'Drill',    arch:'drill',    emoji:'💉', type:'minion', rarity:'rare',      cost:4, atk:3, hp:3, battlecry:{type:'dmgRandomEnemy', val:2}, text:'При входе наносит 2 урона случайному врагу.'},
+
+  // TOKEN
+  token_ghost:  {id:'token_ghost',  name:'Ghost',            cls:'Token',    arch:'drill',    emoji:'👻', type:'minion', rarity:'common',    cost:0, atk:1, hp:1, text:'Призван из Cloud Wraith.', token:true},
+
+  // SPELLS
+  bass_drop:    {id:'bass_drop',    name:'Bass Drop',        cls:'DJ',       arch:'dj',       emoji:'💥', type:'spell',  rarity:'common',    cost:2, target:'enemy', dmg:3, text:'Заклинание: 3 урона врагу или его существу.'},
+  distortion:   {id:'distortion',   name:'Distortion',       cls:'Producer', arch:'producer', emoji:'🌀', type:'spell',  rarity:'common',    cost:3, target:'self',  draw:2, text:'Заклинание: сразу берёт 2 карты из колоды.'},
+  crimson_fog:  {id:'crimson_fog',  name:'Crimson Fog',      cls:'Singer',   arch:'singer',   emoji:'🌫️', type:'spell',  rarity:'rare',      cost:4, target:'all_enemy_minions', dmg:2, text:'Заклинание: 2 урона всем врагам на столе.'},
+  hook_shield:  {id:'hook_shield',  name:'Hook Shield',      cls:'Rapper',   arch:'rapper',   emoji:'🛡️', type:'spell',  rarity:'common',    cost:1, target:'friendly', buffHp:3, taunt:true, text:'Заклинание: существу +0/+3 и Провокация.'},
+  drop_verse:   {id:'drop_verse',   name:'Drop the Verse',   cls:'Rapper',   arch:'rapper',   emoji:'📢', type:'spell',  rarity:'rare',      cost:5, target:'enemy', dmg:5, text:'Заклинание: мощный панч на 5 урона цели.'},
+  encore:       {id:'encore',       name:'Encore',           cls:'Singer',   arch:'singer',   emoji:'🎵', type:'spell',  rarity:'common',    cost:2, target:'friendly', buffAtk:2, buffHp:1, text:'Заклинание: существу +2/+1 (бафф на сцену).'},
+  mosh_pit:     {id:'mosh_pit',     name:'Mosh Pit',         cls:'Drill',    arch:'drill',    emoji:'🤘', type:'spell',  rarity:'rare',      cost:4, target:'all_minions', dmg:3, text:'Заклинание: 3 урона ВСЕМ существам на столе.'},
+  chorus_heal:  {id:'chorus_heal',  name:'Chorus Heal',      cls:'Singer',   arch:'singer',   emoji:'💚', type:'spell',  rarity:'common',    cost:2, target:'self',  heal:6, text:'Заклинание: восстанавливает 6 HP твоему герою.'}
 };
 
 const RARITY_CRAFT = { common:1, rare:3, epic:8, legendary:20 };
 const RARITY_WEIGHT = { common:60, rare:25, epic:12, legendary:3 };
-
+const RARITY_LABEL = { common:'C', rare:'R', epic:'E', legendary:'L' };
 const PLAYER_CARDS = Object.values(CARDS).filter(c => !c.token).map(c => c.id);
 
-/* ================== СОСТОЯНИЕ ================== */
+/* ================== STATE ================== */
 let G = loadG() || {
   coins: 120, records: 3, gems: 1,
   xp: 0, level: 1, wins: 0, losses: 0, streak: 0,
@@ -397,14 +623,12 @@ let G = loadG() || {
   lastQuestDay: '',
   quests: { win:0, playMinions:0, dealDmg:0, miniGame:0 },
   claimed: { win:false, playMinions:false, dealDmg:false, miniGame:false },
-  dailyClaim: '',
   boostXpMult: 0
 };
-let B = null; // battle state
+let B = null;
 
-function loadG(){ try{ return JSON.parse(localStorage.getItem('soundClashSave')); }catch(e){ return null; } }
-function saveG(){ try{ localStorage.setItem('soundClashSave', JSON.stringify(G)); }catch(e){} }
-
+function loadG(){ try{ return JSON.parse(localStorage.getItem('kolodyKartySave')); }catch(e){ return null; } }
+function saveG(){ try{ localStorage.setItem('kolodyKartySave', JSON.stringify(G)); }catch(e){} }
 function today(){ return new Date().toISOString().slice(0,10); }
 function checkDailyReset(){
   if(G.lastQuestDay !== today()){
@@ -415,7 +639,7 @@ function checkDailyReset(){
   }
 }
 
-/* ================== НАВИГАЦИЯ ================== */
+/* ================== UI / NAV ================== */
 function go(tab){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen-'+tab).classList.add('active');
@@ -438,6 +662,43 @@ function toast(msg){
   clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 1800);
 }
 function vibrate(type='light'){ try{ window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(type); }catch(e){} }
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+/* ================== CARD HTML HELPER ================== */
+function cardClass(c){
+  let cls = 'card arch-' + (c.arch || 'rapper');
+  if(c.rarity === 'rare' || c.rarity === 'epic' || c.rarity === 'legendary') cls += ' ' + c.rarity;
+  return cls;
+}
+function cardInnerHTML(c){
+  const rarityTag = c.rarity === 'legendary' ? 'L' : c.rarity === 'epic' ? 'E' : c.rarity === 'rare' ? 'R' : '';
+  return `
+    <div class="cost">${c.cost}</div>
+    ${rarityTag ? `<div class="rar-tag">${rarityTag}</div>` : ''}
+    ${c.taunt && !rarityTag ? '<div class="taunt">🛡️</div>' : ''}
+    <div class="emoji">${c.emoji}</div>
+    <div>
+      <div class="cname">${c.name}</div>
+      <div class="cclass">${c.cls}</div>
+      ${c.type === 'spell' ? `<div class="ctext">${c.text || ''}</div>` : ''}
+    </div>
+    ${c.type === 'minion'
+      ? `<div class="cstats"><div class="atk">${c.atk}</div><div class="hp">${c.hp}</div></div>`
+      : `<div class="cstats"><div style="font-size:9px;color:var(--gold);font-weight:800">✨ Заклинание</div></div>`}
+  `;
+}
+function boardCardHTML(m){
+  const c = CARDS[m.cardId];
+  return `
+    <div class="cost">${c.cost}</div>
+    ${m.taunt ? '<div class="taunt">🛡️</div>' : ''}
+    <div class="emoji">${c.emoji}</div>
+    <div>
+      <div class="cname">${c.name}</div>
+    </div>
+    <div class="cstats"><div class="atk">${m.atk}</div><div class="hp ${m.hp < m.maxHp ? 'dmg' : ''}">${m.hp}</div></div>
+  `;
+}
 
 /* ================== HOME ================== */
 function renderHome(){
@@ -451,12 +712,11 @@ function renderHome(){
   document.getElementById('statCards').textContent = Object.values(G.collection).reduce((a,b) => a+b, 0);
   document.getElementById('statStreak').textContent = G.streak;
 
-  // Квесты
   const questDefs = [
-    {id:'win',         icon:'⚔️', title:'Победи в бою',         desc:'Одержи 1 победу',              goal:1,  reward:{coins:40}},
-    {id:'playMinions', icon:'🃏', title:'Разыграй существ',     desc:'Разыграй 8 существ',            goal:8,  reward:{coins:30}},
-    {id:'dealDmg',     icon:'💥', title:'Нанеси урон',          desc:'Нанеси 50 урона',               goal:50, reward:{records:3}},
-    {id:'miniGame',    icon:'🥁', title:'Играй в мини-игру',    desc:'Сыграй в Tap the Beat',         goal:1,  reward:{coins:20}},
+    {id:'win',         icon:'⚔️', title:'Победи в бою',      desc:'Одержи 1 победу',       goal:1,  reward:{coins:40}},
+    {id:'playMinions', icon:'🃏', title:'Разыграй существ',  desc:'Разыграй 8 существ',     goal:8,  reward:{coins:30}},
+    {id:'dealDmg',     icon:'💥', title:'Нанеси урон',       desc:'Нанеси 50 урона',        goal:50, reward:{records:3}},
+    {id:'miniGame',    icon:'🥁', title:'Играй в мини-игру', desc:'Сыграй в Tap the Beat',  goal:1,  reward:{coins:20}},
   ];
   const qEl = document.getElementById('quests');
   qEl.innerHTML = '';
@@ -481,8 +741,8 @@ function renderHome(){
 }
 function claimQuest(id){
   const questDefs = {
-    win: {reward:{coins:40}}, playMinions: {reward:{coins:30}},
-    dealDmg: {reward:{records:3}}, miniGame: {reward:{coins:20}}
+    win:{reward:{coins:40}}, playMinions:{reward:{coins:30}},
+    dealDmg:{reward:{records:3}}, miniGame:{reward:{coins:20}}
   };
   if(G.claimed[id]) return;
   const r = questDefs[id].reward;
@@ -499,7 +759,8 @@ let collFilter = 'all';
 function renderCollection(filter){
   if(filter) collFilter = filter;
   document.querySelectorAll('#screen-collection .btn.small').forEach(b => b.classList.remove('gold'));
-  document.getElementById('filter' + collFilter[0].toUpperCase() + collFilter.slice(1))?.classList.add('gold');
+  const btnMap = {all:'filterAll', owned:'filterOwned', missing:'filterMissing'};
+  document.getElementById(btnMap[collFilter])?.classList.add('gold');
   const ownedCount = Object.keys(G.collection).filter(k => G.collection[k] > 0).length;
   document.getElementById('collSub').textContent = `${ownedCount} / ${PLAYER_CARDS.length} карт`;
   const grid = document.getElementById('collGrid');
@@ -510,16 +771,8 @@ function renderCollection(filter){
     if(collFilter === 'owned' && owned === 0) return;
     if(collFilter === 'missing' && owned > 0) return;
     const el = document.createElement('div');
-    el.className = 'card ' + c.rarity + (owned === 0 ? ' disabled' : '');
-    el.innerHTML = `
-      ${owned > 0 ? `<div class="owned-badge">×${owned}</div>` : ''}
-      <div class="cost">${c.cost}</div>
-      ${c.taunt ? '<div class="taunt">🛡️</div>' : ''}
-      <div class="emoji">${c.emoji}</div>
-      <div class="cname">${c.name}</div>
-      <div class="cclass">${c.cls}</div>
-      ${c.type === 'minion' ? `<div class="cstats"><div class="atk">${c.atk}</div><div class="hp">${c.hp}</div></div>` : `<div class="ctext">${c.text || ''}</div>`}
-    `;
+    el.className = cardClass(c) + (owned === 0 ? ' disabled' : '');
+    el.innerHTML = cardInnerHTML(c) + (owned > 0 ? `<div class="owned-badge">×${owned}</div>` : '');
     el.onclick = () => openCardModal(id, owned);
     grid.appendChild(el);
   });
@@ -531,21 +784,21 @@ function openCardModal(id, owned){
   let html = `
     <h3>${c.name}</h3>
     <p>${c.cls} · ${rarityText}</p>
-    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
-      <div style="font-size:44px">${c.emoji}</div>
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+      <div style="font-size:48px">${c.emoji}</div>
       <div>
-        <div style="font-size:11px;color:var(--dim)">Стоимость: <b style="color:var(--text)">${c.cost}</b></div>
-        ${c.type==='minion' ? `<div style="font-size:11px;color:var(--dim)">Атака: <b style="color:var(--gold)">${c.atk}</b> · HP: <b style="color:var(--red2)">${c.hp}</b></div>` : ''}
-        <div style="font-size:11px;color:var(--dim)">В коллекции: <b style="color:var(--text)">×${owned}</b></div>
+        <div style="font-size:12px;color:var(--dim)">Мана: <b style="color:var(--text)">${c.cost}</b></div>
+        ${c.type==='minion' ? `<div style="font-size:12px;color:var(--dim)">Атака: <b style="color:var(--gold)">${c.atk}</b> · HP: <b style="color:var(--red2)">${c.hp}</b></div>` : ''}
+        <div style="font-size:12px;color:var(--dim)">В коллекции: <b style="color:var(--text)">×${owned}</b></div>
       </div>
     </div>
-    <p style="color:var(--text)">${c.text || 'Без особых эффектов'}</p>
-    <div style="font-size:11px;color:var(--dim);margin-bottom:10px">Крафт: ${craftCost} 💿</div>
+    <p style="color:var(--text);font-size:13px">${c.text || 'Без особых эффектов'}</p>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:12px">Крафт: ${craftCost} 💿</div>
   `;
   if(owned === 0){
     html += `<button class="btn gold" style="width:100%" onclick="craftCard('${id}')">⚒️ Скрафтить за ${craftCost} 💿</button>`;
   } else {
-    html += `<div style="font-size:11px;color:var(--green);text-align:center">✓ Есть в коллекции</div>`;
+    html += `<div style="font-size:12px;color:var(--green);text-align:center;font-weight:800">✓ Есть в коллекции</div>`;
   }
   html += `<button class="btn outline" style="width:100%;margin-top:8px" onclick="closeModal()">Закрыть</button>`;
   document.getElementById('modalBox').innerHTML = html;
@@ -557,7 +810,6 @@ function craftCard(id){
   if(G.records < cost){ toast(`Нужно ${cost} 💿`); return; }
   G.records -= cost;
   G.collection[id] = (G.collection[id] || 0) + 1;
-  if(!G.quests.craft) G.quests.craft = 0;
   saveG(); closeModal(); renderCollection(collFilter); updateTop();
   toast(`Скрафчено: ${c.name}`);
 }
@@ -568,10 +820,7 @@ function renderCraft(){
   document.getElementById('craftRecords').textContent = G.records;
   const list = document.getElementById('craftList');
   list.innerHTML = '';
-  const sorted = [...PLAYER_CARDS].sort((a,b) => {
-    const ra = RARITY_CRAFT[CARDS[a].rarity], rb = RARITY_CRAFT[CARDS[b].rarity];
-    return ra - rb;
-  });
+  const sorted = [...PLAYER_CARDS].sort((a,b) => RARITY_CRAFT[CARDS[a].rarity] - RARITY_CRAFT[CARDS[b].rarity]);
   sorted.forEach(id => {
     const c = CARDS[id];
     const owned = G.collection[id] || 0;
@@ -580,13 +829,13 @@ function renderCraft(){
     const el = document.createElement('div');
     el.className = 'craft-item';
     el.innerHTML = `
-      <div class="mini-card ${c.rarity}">
+      <div class="mini-card arch-${c.arch}" style="background:inherit">
         <div class="cost">${c.cost}</div>
         <div class="emoji">${c.emoji}</div>
         <div class="cname">${c.name}</div>
       </div>
       <div class="craft-info">
-        <div class="cname">${c.name} ${owned>0?`<span style="color:var(--gold);font-size:10px">×${owned}</span>`:''}</div>
+        <div class="cname">${c.name} ${owned>0?`<span style="color:var(--gold);font-size:11px">×${owned}</span>`:''}</div>
         <div class="cclass">${c.cls} · ${c.rarity}</div>
         <div class="cstats">${c.type==='minion'?`⚔️ ${c.atk} · ❤️ ${c.hp} · `:''}⚡ ${c.cost} маны</div>
         <div class="ctext">${c.text || ''}</div>
@@ -618,10 +867,10 @@ function renderShop(){
     const el = document.createElement('div');
     el.className = 'enemy-pick';
     el.innerHTML = `
-      <div class="avatar" style="font-size:24px">${p.emoji}</div>
+      <div class="avatar" style="font-size:25px">${p.emoji}</div>
       <div style="flex:1">
-        <div style="font-weight:800;font-size:13px">${p.title}</div>
-        <div style="font-size:10px;color:var(--dim)">${p.desc}</div>
+        <div style="font-weight:900;font-size:14px">${p.title}</div>
+        <div style="font-size:11px;color:var(--dim)">${p.desc}</div>
       </div>
       <button class="btn small gold" ${G.coins < p.price ? 'disabled' : ''} onclick="buyPack('${p.id}')">${p.price} 🪙</button>
     `;
@@ -638,17 +887,14 @@ function renderShop(){
   boosts.forEach(b => {
     const el = document.createElement('div');
     el.className = 'enemy-pick';
-    let btn;
-    if(b.special){
-      btn = `<button class="btn small outline" ${G.records < 5 ? 'disabled' : ''} onclick="buyBoost('${b.id}')">Обменять</button>`;
-    } else {
-      btn = `<button class="btn small gold" ${G.coins < b.price ? 'disabled' : ''} onclick="buyBoost('${b.id}')">${b.price} 🪙</button>`;
-    }
+    const btn = b.special
+      ? `<button class="btn small outline" ${G.records < 5 ? 'disabled' : ''} onclick="buyBoost('${b.id}')">Обменять</button>`
+      : `<button class="btn small gold" ${G.coins < b.price ? 'disabled' : ''} onclick="buyBoost('${b.id}')">${b.price} 🪙</button>`;
     el.innerHTML = `
-      <div class="avatar" style="font-size:22px">${b.emoji}</div>
+      <div class="avatar" style="font-size:23px">${b.emoji}</div>
       <div style="flex:1">
-        <div style="font-weight:800;font-size:13px">${b.title}</div>
-        <div style="font-size:10px;color:var(--dim)">${b.desc}</div>
+        <div style="font-weight:900;font-size:14px">${b.title}</div>
+        <div style="font-size:11px;color:var(--dim)">${b.desc}</div>
       </div>
       ${btn}
     `;
@@ -663,7 +909,7 @@ function buyPack(id){
   const cards = [];
   for(let i = 0; i < count; i++){
     const r = rollRarity();
-    const pool = PLAYER_CARDS.filter(id => CARDS[id].rarity === r);
+    const pool = PLAYER_CARDS.filter(cid => CARDS[cid].rarity === r);
     const picked = pool[Math.floor(Math.random() * pool.length)];
     cards.push(picked);
     G.collection[picked] = (G.collection[picked] || 0) + 1;
@@ -672,8 +918,7 @@ function buyPack(id){
   showPackResult(cards);
 }
 function rollRarity(){
-  const total = 100;
-  let r = Math.random() * total;
+  let r = Math.random() * 100;
   if(r < RARITY_WEIGHT.common) return 'common';
   r -= RARITY_WEIGHT.common;
   if(r < RARITY_WEIGHT.rare) return 'rare';
@@ -684,13 +929,7 @@ function rollRarity(){
 function showPackResult(ids){
   const cardsHTML = ids.map(id => {
     const c = CARDS[id];
-    return `<div class="card ${c.rarity}">
-      <div class="cost">${c.cost}</div>
-      <div class="emoji">${c.emoji}</div>
-      <div class="cname">${c.name}</div>
-      <div class="cclass">${c.cls}</div>
-      ${c.type==='minion' ? `<div class="cstats"><div class="atk">${c.atk}</div><div class="hp">${c.hp}</div></div>` : `<div class="ctext">${c.text||''}</div>`}
-    </div>`;
+    return `<div class="${cardClass(c)}" style="aspect-ratio:3/4.2">${cardInnerHTML(c)}</div>`;
   }).join('');
   document.getElementById('modalBox').innerHTML = `
     <h3>📦 Пак открыт!</h3>
@@ -703,21 +942,18 @@ function showPackResult(ids){
 function buyBoost(id){
   if(id === 'xp_boost'){
     if(G.coins < 80){ toast('Не хватает монет'); return; }
-    G.coins -= 80; G.boostXpMult = 3;
-    toast('XP ×2 на 3 боя');
+    G.coins -= 80; G.boostXpMult = 3; toast('XP ×2 на 3 боя');
   } else if(id === 'extra_records'){
     if(G.coins < 60){ toast('Не хватает монет'); return; }
-    G.coins -= 60; G.records += 5;
-    toast('+5 записей');
+    G.coins -= 60; G.records += 5; toast('+5 записей');
   } else if(id === 'gem_convert'){
     if(G.records < 5){ toast('Нужно 5 💿'); return; }
-    G.records -= 5; G.gems += 1;
-    toast('+1 кристалл');
+    G.records -= 5; G.gems += 1; toast('+1 кристалл');
   }
   saveG(); updateTop(); renderShop();
 }
 
-/* ================== МИНИ-ИГРА ================== */
+/* ================== MINIGAME ================== */
 let mini = null;
 function openMiniGame(){
   mini = { taps:0, time:10, timer:null };
@@ -736,7 +972,7 @@ function renderMiniGame(){
     <p>Тапай по кругу как можно быстрее. Осталось: <b id="miniTime" style="color:var(--gold)">${mini.time}</b> сек</p>
     <div class="mini-score" id="miniScore">0</div>
     <div class="mini-target" id="miniTarget">🥁</div>
-    <div style="font-size:10px;color:var(--dim);text-align:center">+1 монета за каждый тап</div>
+    <div style="font-size:11px;color:var(--dim);text-align:center">+1 монета за каждый тап</div>
   `;
   document.getElementById('miniTarget').onclick = () => {
     mini.taps++;
@@ -748,19 +984,19 @@ function endMiniGame(){
   clearInterval(mini.timer);
   const reward = mini.taps;
   G.coins += reward;
-  G.quests.miniGame = Math.max(G.quests.miniGame || 0, 1);
+  G.quests.miniGame = 1;
   saveG(); updateTop();
   document.getElementById('modalBox').innerHTML = `
     <h3>⏰ Время!</h3>
-    <div style="text-align:center;font-size:48px;font-weight:900;color:var(--gold);margin:16px 0">${mini.taps}</div>
+    <div style="text-align:center;font-size:52px;font-weight:900;color:var(--gold);margin:14px 0">${mini.taps}</div>
     <p style="text-align:center">Тапов сделано</p>
-    <p style="text-align:center;font-size:14px;color:var(--text)">Награда: <b style="color:var(--gold)">+${reward} 🪙</b></p>
+    <p style="text-align:center;font-size:15px;color:var(--text)">Награда: <b style="color:var(--gold)">+${reward} 🪙</b></p>
     <button class="btn" style="width:100%;margin-top:12px" onclick="closeModal(); go('home')">Забрать</button>
   `;
   mini = null;
 }
 
-/* ================== БОЙ ================== */
+/* ================== BATTLE LOGIC & FIXED DECKS ================== */
 function showLobby(){
   document.getElementById('battleLobby').style.display = 'block';
   document.getElementById('battleField').style.display = 'none';
@@ -781,63 +1017,68 @@ function buildPlayerDeck(){
   }
   return deck;
 }
+
+/* ИСПРАВЛЕНО: без бесконечного цикла */
 function buildEnemyDeck(difficulty){
-  const pool = PLAYER_CARDS.filter(id => {
+  const targetSize = difficulty === 'easy' ? 18 : difficulty === 'medium' ? 22 : 24;
+  const maxCopies = difficulty === 'easy' ? 3 : 2;
+
+  let pool = PLAYER_CARDS.filter(id => {
     const c = CARDS[id];
     if(difficulty === 'easy') return c.rarity === 'common' && c.cost <= 4;
     if(difficulty === 'medium') return (c.rarity === 'common' || c.rarity === 'rare') && c.cost <= 6;
     return true;
   });
+
+  if(pool.length === 0) pool = [...PLAYER_CARDS];
+
   const deck = [];
-  while(deck.length < 30){
+  let safety = 0;
+  while(deck.length < targetSize && safety < 500){
+    safety++;
     const id = pool[Math.floor(Math.random() * pool.length)];
     const c = CARDS[id];
+    const max = c.rarity === 'legendary' ? 1 : maxCopies;
     const count = deck.filter(x => x === id).length;
-    const max = c.rarity === 'legendary' ? 1 : 2;
     if(count >= max) continue;
     deck.push(id);
   }
   return deck;
 }
+
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 
 function startBattle(difficulty){
   const diffData = {
-    easy:   {name:'DJ Blackout', avatar:'🎧', hp:20, reward:20},
-    medium: {name:'MC Reaper',   avatar:'🎤', hp:30, reward:35},
-    hard:   {name:'The Producer',avatar:'👑', hp:40, reward:60},
+    easy:   {name:'DJ Blackout',  avatar:'🎧', hp:20, reward:20},
+    medium: {name:'MC Reaper',    avatar:'🎤', hp:30, reward:35},
+    hard:   {name:'The Producer', avatar:'👑', hp:40, reward:60},
   }[difficulty];
+
   const playerDeck = buildPlayerDeck();
   if(playerDeck.length < 10){ toast('Слишком мало карт в коллекции'); return; }
+
   B = {
     difficulty,
     reward: diffData.reward,
-    player: {
-      hp: 30, maxHp: 30, mana: 0, maxMana: 0,
-      deck: shuffle([...playerDeck]), hand: [], board: [], fatigue: 0
-    },
-    enemy: {
-      hp: diffData.hp, maxHp: diffData.hp, mana: 0, maxMana: 0,
-      deck: shuffle(buildEnemyDeck(difficulty)), hand: [], board: [], fatigue: 0,
-      name: diffData.name, avatar: diffData.avatar
-    },
+    busy: false,
+    player: { hp:30, maxHp:30, mana:0, maxMana:0, deck:shuffle([...playerDeck]), hand:[], board:[], fatigue:0 },
+    enemy:  { hp:diffData.hp, maxHp:diffData.hp, mana:0, maxMana:0, deck:shuffle(buildEnemyDeck(difficulty)), hand:[], board:[], fatigue:0, name:diffData.name, avatar:diffData.avatar },
     turn: 'player', turnNum: 0,
     selectedAttacker: null, targeting: null,
     log: ['Бой начался!']
   };
+
   drawCards('player', 3);
   drawCards('enemy', 3);
   showField();
   startTurn('player');
 }
 
-function uid(){ return Date.now() + Math.random(); }
-function createMinion(cardId, side){
+function uid(){ return Date.now() + Math.floor(Math.random()*100000); }
+function createMinion(cardId){
   const c = CARDS[cardId];
-  return {
-    uid: uid(), cardId, atk: c.atk, hp: c.hp, maxHp: c.hp,
-    canAttack: !!c.charge, taunt: !!c.taunt, justPlayed: true
-  };
+  return { uid: uid(), cardId, atk:c.atk, hp:c.hp, maxHp:c.hp, canAttack:!!c.charge, taunt:!!c.taunt, isNew:true };
 }
 function drawCards(side, n){
   for(let i = 0; i < n; i++){
@@ -845,7 +1086,7 @@ function drawCards(side, n){
     if(p.deck.length === 0){
       p.fatigue++;
       p.hp -= p.fatigue;
-      logMsg(`${side === 'player' ? 'Ты' : 'Враг'} получил ${p.fatigue} урона от истощения`);
+      logMsg(`${side==='player'?'Ты':'Враг'} получил ${p.fatigue} урона от истощения`);
       continue;
     }
     if(p.hand.length < 10) p.hand.push(p.deck.pop());
@@ -854,6 +1095,14 @@ function drawCards(side, n){
 function logMsg(msg){
   B.log.push(msg);
   if(B.log.length > 20) B.log.shift();
+}
+
+function showTurnBanner(text){
+  const el = document.getElementById('turnBanner');
+  el.textContent = text;
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
 }
 
 function startTurn(side){
@@ -865,30 +1114,33 @@ function startTurn(side){
   drawCards(side, 1);
   B.selectedAttacker = null;
   B.targeting = null;
+  B.busy = false;
+
   if(side === 'enemy'){
     logMsg('— Ход врага —');
+    showTurnBanner('ХОД ВРАГА');
     renderBattle();
-    setTimeout(enemyTurn, 700);
+    setTimeout(enemyTurn, 750);
   } else {
     logMsg('— Твой ход —');
+    showTurnBanner('ТВОЙ ХОД');
     renderBattle();
   }
 }
 
 function endTurn(){
-  if(!B || B.turn !== 'player') return;
+  if(!B || B.turn !== 'player' || B.busy) return;
   B.selectedAttacker = null;
   B.targeting = null;
   B.turn = 'enemy';
   startTurn('enemy');
 }
 
-function enemyTurn(){
+async function enemyTurn(){
   if(!B || B.turn !== 'enemy') return;
   const e = B.enemy;
-  // Разыгрываем карты
   let guard = 0;
-  while(guard++ < 20){
+  while(guard++ < 15){
     const playable = e.hand.filter(id => {
       const c = CARDS[id];
       if(c.cost > e.mana) return false;
@@ -897,54 +1149,63 @@ function enemyTurn(){
       return true;
     });
     if(playable.length === 0) break;
-    // Приоритет: существа с высоким костом, потом спеллы
-    playable.sort((a, b) => CARDS[b].cost - CARDS[a].cost);
-    const cardId = playable[0];
-    playEnemyCard(cardId);
+    playable.sort((a,b) => CARDS[b].cost - CARDS[a].cost);
+    await playEnemyCardAnimated(playable[0]);
+    if(!B || B.player.hp <= 0){ loseBattle(); return; }
+    await sleep(380);
   }
-  // Атакуем
-  setTimeout(() => {
-    const attackers = [...e.board].filter(m => m.canAttack && m.atk > 0);
-    attackLoop(attackers, 0);
-  }, 400);
-}
 
-function attackLoop(attackers, idx){
-  if(!B || B.turn !== 'enemy') return;
-  if(idx >= attackers.length){ endEnemyTurn(); return; }
-  const m = attackers[idx];
-  if(!m.canAttack || m.hp <= 0 || m.atk <= 0){ attackLoop(attackers, idx + 1); return; }
-  // Проверка taunt у игрока
-  const playerTaunts = B.player.board.filter(x => x.taunt);
-  let target = null;
-  if(playerTaunts.length > 0){
-    target = playerTaunts.reduce((a,b) => a.hp < b.hp ? a : b);
-  } else {
-    // Умный выбор: если можем убить существо игрока без потери своего - делаем
-    const goodTrades = B.player.board.filter(x => x.hp <= m.atk && x.atk < m.hp);
-    if(goodTrades.length > 0){
-      target = goodTrades.sort((a,b) => b.atk - a.atk)[0];
+  const attackers = [...e.board].filter(m => m.canAttack && m.atk > 0);
+  for(const m of attackers){
+    if(!B || B.turn !== 'enemy') return;
+    if(!m.canAttack || m.hp <= 0 || m.atk <= 0) continue;
+
+    const playerTaunts = B.player.board.filter(x => x.taunt);
+    let target = null;
+    if(playerTaunts.length > 0){
+      target = playerTaunts.reduce((a,b) => a.hp < b.hp ? a : b);
     } else {
-      target = 'hero';
+      const goodTrades = B.player.board.filter(x => x.hp <= m.atk && x.atk < m.hp);
+      if(goodTrades.length > 0) target = goodTrades.sort((a,b) => b.atk - a.atk)[0];
+      else target = 'hero';
     }
-  }
-  if(target === 'hero'){
-    B.player.hp -= m.atk;
-    logMsg(`💥 ${CARDS[m.cardId].name} бьёт тебя на ${m.atk}`);
+
+    // Анимация выпада
+    const mEl = document.querySelector(`#enemyBoard [data-uid="${m.uid}"]`);
+    if(mEl){
+      mEl.classList.add('anim-lunge-down');
+      await sleep(160);
+    }
+
+    if(target === 'hero'){
+      spawnFloat('playerHero', '-' + m.atk, 'dmg');
+      const heroEl = document.getElementById('playerHero');
+      heroEl.classList.add('anim-hit');
+      B.player.hp -= m.atk;
+      logMsg(`💥 ${CARDS[m.cardId].name} бьёт тебя на ${m.atk}`);
+      vibrate('heavy');
+      await sleep(280);
+      heroEl.classList.remove('anim-hit');
+    } else {
+      const tEl = document.querySelector(`#playerBoard [data-uid="${target.uid}"]`);
+      if(tEl){
+        spawnFloatEl(tEl, '-' + m.atk, 'dmg');
+        tEl.classList.add('anim-hit');
+      }
+      const dmgBack = target.atk;
+      target.hp -= m.atk;
+      m.hp -= dmgBack;
+      logMsg(`⚔️ ${CARDS[m.cardId].name} ↔ ${CARDS[target.cardId].name}`);
+      await sleep(280);
+      if(tEl) tEl.classList.remove('anim-hit');
+    }
     m.canAttack = false;
-    vibrate('heavy');
-  } else {
-    const dmgToMin = m.atk;
-    const dmgBack = target.atk;
-    target.hp -= dmgToMin;
-    m.hp -= dmgBack;
-    logMsg(`⚔️ ${CARDS[m.cardId].name} ↔ ${CARDS[target.cardId].name}`);
-    m.canAttack = false;
+    await animateDeathsAndRender();
+    if(!B) return;
+    if(B.player.hp <= 0){ loseBattle(); return; }
+    await sleep(220);
   }
-  checkDeaths();
-  renderBattle();
-  if(B.player.hp <= 0){ loseBattle(); return; }
-  setTimeout(() => attackLoop(attackers, idx + 1), 500);
+  if(B && B.turn === 'enemy') endEnemyTurn();
 }
 
 function endEnemyTurn(){
@@ -953,7 +1214,8 @@ function endEnemyTurn(){
   startTurn('player');
 }
 
-function playEnemyCard(cardId){
+async function playEnemyCardAnimated(cardId){
+  if(!B) return;
   const c = CARDS[cardId];
   const e = B.enemy;
   if(e.mana < c.cost) return;
@@ -963,24 +1225,26 @@ function playEnemyCard(cardId){
 
   if(c.type === 'minion'){
     if(e.board.length >= 5) return;
-    const m = createMinion(cardId, 'enemy');
+    const m = createMinion(cardId);
     e.board.push(m);
     logMsg(`Враг разыграл ${c.name}`);
     applyBattlecry(c, 'enemy', m);
+    renderBattle();
+    const newEl = document.querySelector(`#enemyBoard [data-uid="${m.uid}"]`);
+    if(newEl) newEl.classList.add('anim-summon');
   } else {
     logMsg(`Враг разыграл ${c.name}`);
     applyEnemySpell(c);
+    renderBattle();
   }
-  checkDeaths();
-  renderBattle();
-  if(B.player.hp <= 0){ loseBattle(); }
+  await animateDeathsAndRender();
 }
 
 function applyEnemySpell(c){
   const p = B.player;
   if(c.dmg && c.target === 'enemy'){
-    // Враг бьёт игрока
     p.hp -= c.dmg;
+    spawnFloat('playerHero', '-' + c.dmg, 'dmg');
     logMsg(`💥 ${c.name} наносит ${c.dmg} урона тебе`);
   } else if(c.target === 'all_enemy_minions'){
     p.board.forEach(m => { m.hp -= c.dmg || 0; });
@@ -999,16 +1263,36 @@ function applyEnemySpell(c){
 }
 
 function checkDeaths(){
-  ['player', 'enemy'].forEach(side => {
+  let died = false;
+  ['player','enemy'].forEach(side => {
     const p = B[side];
     const dead = p.board.filter(m => m.hp <= 0);
     dead.forEach(m => {
+      died = true;
       const c = CARDS[m.cardId];
       if(c.deathrattle) applyDeathrattle(c, side, m);
       logMsg(`${c.name} погибает`);
     });
     p.board = p.board.filter(m => m.hp > 0);
   });
+  return died;
+}
+
+async function animateDeathsAndRender(){
+  if(!B) return;
+  // Сначала подсветим умершие карты на DOM
+  ['player','enemy'].forEach(side => {
+    const p = B[side];
+    p.board.filter(m => m.hp <= 0).forEach(m => {
+      const el = document.querySelector(`#${side}Board [data-uid="${m.uid}"]`);
+      if(el) el.classList.add('anim-death');
+    });
+  });
+  if(B.player.board.some(m => m.hp <= 0) || B.enemy.board.some(m => m.hp <= 0)){
+    await sleep(300);
+  }
+  checkDeaths();
+  renderBattle();
 }
 
 function applyDeathrattle(c, side, minion){
@@ -1022,11 +1306,12 @@ function applyDeathrattle(c, side, minion){
       logMsg(`💀 ${c.name}: ${dr.val} урона ${CARDS[t.cardId].name}`);
     } else {
       opp.hp -= dr.val;
+      spawnFloat(opponentSide + 'Hero', '-' + dr.val, 'dmg');
       logMsg(`💀 ${c.name}: ${dr.val} урона герою`);
     }
   } else if(dr.type === 'summon'){
     if(B[side].board.length < 5){
-      const m = createMinion(dr.val, side);
+      const m = createMinion(dr.val);
       m.canAttack = false;
       B[side].board.push(m);
       logMsg(`💀 ${c.name}: призван призрак`);
@@ -1056,9 +1341,26 @@ function applyBattlecry(c, side, minion){
   else if(bc.type === 'aoeEnemy'){ opp.board.forEach(m => m.hp -= bc.val); }
 }
 
-/* ================== ИГРОК: РАЗЫГРЫШ КАРТ ================== */
-function playHandCard(handIdx){
-  if(!B || B.turn !== 'player') return;
+/* ================== FLOATING NUMBERS ================== */
+function spawnFloat(elOrId, text, kind='dmg'){
+  let el = typeof elOrId === 'string' ? document.getElementById(elOrId) : elOrId;
+  if(!el) return;
+  const r = el.getBoundingClientRect();
+  const f = document.createElement('div');
+  f.className = kind === 'heal' ? 'float-heal' : 'float-dmg';
+  f.textContent = text;
+  f.style.left = (r.left + r.width/2) + 'px';
+  f.style.top = (r.top + r.height/2 - 10) + 'px';
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 850);
+}
+function spawnFloatEl(el, text, kind='dmg'){
+  spawnFloat(el, text, kind);
+}
+
+/* ================== PLAYER ACTIONS ================== */
+async function playHandCard(handIdx){
+  if(!B || B.turn !== 'player' || B.busy) return;
   const cardId = B.player.hand[handIdx];
   const c = CARDS[cardId];
   if(B.player.mana < c.cost){ toast('Не хватает маны'); return; }
@@ -1066,26 +1368,25 @@ function playHandCard(handIdx){
 
   if(c.type === 'spell'){
     if(c.target === 'self'){
-      // Разыгрываем сразу
       B.player.mana -= c.cost;
       B.player.hand.splice(handIdx, 1);
       logMsg(`Ты разыграл ${c.name}`);
+      if(c.heal) spawnFloat('playerHero', '+' + c.heal, 'heal');
       applyPlayerSpell(c, null, null);
-      checkDeaths();
+      await animateDeathsAndRender();
       if(B.enemy.hp <= 0){ winBattle(); return; }
       renderBattle();
       return;
     }
-    // Нужен выбор цели
     B.targeting = { handIdx, cardId, targetType: c.target };
     B.selectedAttacker = null;
     renderBattle();
     return;
   }
-  // Существо
+
   B.player.mana -= c.cost;
   B.player.hand.splice(handIdx, 1);
-  const m = createMinion(cardId, 'player');
+  const m = createMinion(cardId);
   B.player.board.push(m);
   logMsg(`Ты разыграл ${c.name}`);
   applyBattlecry(c, 'player', m);
@@ -1094,7 +1395,10 @@ function playHandCard(handIdx){
   }
   G.quests.playMinions = (G.quests.playMinions || 0) + 1;
   saveG();
-  checkDeaths();
+  renderBattle();
+  const newEl = document.querySelector(`#playerBoard [data-uid="${m.uid}"]`);
+  if(newEl) newEl.classList.add('anim-summon');
+  await animateDeathsAndRender();
   if(B.enemy.hp <= 0){ winBattle(); return; }
   renderBattle();
 }
@@ -1105,14 +1409,21 @@ function applyPlayerSpell(c, targetType, targetRef){
     if(targetType === 'enemy'){
       if(targetRef === 'hero'){
         e.hp -= c.dmg;
+        spawnFloat('enemyHero', '-' + c.dmg, 'dmg');
         G.quests.dealDmg = (G.quests.dealDmg || 0) + c.dmg;
         logMsg(`💥 ${c.name}: ${c.dmg} урона врагу`);
       } else {
         targetRef.hp -= c.dmg;
+        const tEl = document.querySelector(`#enemyBoard [data-uid="${targetRef.uid}"]`);
+        if(tEl){ spawnFloatEl(tEl, '-' + c.dmg, 'dmg'); tEl.classList.add('anim-hit'); }
         G.quests.dealDmg = (G.quests.dealDmg || 0) + c.dmg;
       }
     } else if(targetType === 'all_enemy_minions'){
-      e.board.forEach(m => m.hp -= c.dmg);
+      e.board.forEach(m => {
+        m.hp -= c.dmg;
+        const el = document.querySelector(`#enemyBoard [data-uid="${m.uid}"]`);
+        if(el){ spawnFloatEl(el, '-' + c.dmg, 'dmg'); el.classList.add('anim-hit'); }
+      });
       G.quests.dealDmg = (G.quests.dealDmg || 0) + c.dmg * e.board.length;
     } else if(targetType === 'all_minions'){
       e.board.forEach(m => m.hp -= c.dmg);
@@ -1131,10 +1442,9 @@ function applyPlayerSpell(c, targetType, targetRef){
   saveG();
 }
 
-/* ================== ВЫБОР ЦЕЛИ / АТАКА ================== */
-function selectAttacker(uid){
-  if(!B || B.turn !== 'player') return;
-  const m = B.player.board.find(x => x.uid === uid);
+function selectAttacker(uidVal){
+  if(!B || B.turn !== 'player' || B.busy) return;
+  const m = B.player.board.find(x => x.uid === uidVal);
   if(!m || !m.canAttack || m.atk <= 0) return;
   if(B.selectedAttacker && B.selectedAttacker.uid === m.uid){
     B.selectedAttacker = null;
@@ -1145,45 +1455,46 @@ function selectAttacker(uid){
   renderBattle();
 }
 
-function targetEnemyMinion(uid){
-  if(!B) return;
-  // Атака существа
+async function targetEnemyMinion(uidVal){
+  if(!B || B.busy) return;
   if(B.selectedAttacker){
     const attacker = B.selectedAttacker;
-    const target = B.enemy.board.find(x => x.uid === uid);
+    const target = B.enemy.board.find(x => x.uid === uidVal);
     if(!target) return;
-    // Проверка taunt
     const enemyTaunts = B.enemy.board.filter(x => x.taunt);
     if(enemyTaunts.length > 0 && !target.taunt){ toast('Сначала атакуй провокатора'); return; }
-    resolveAttack(attacker, target);
-    B.selectedAttacker = null;
-    checkDeaths();
-    if(B.enemy.hp <= 0){ winBattle(); return; }
-    renderBattle();
+    await resolvePlayerAttack(attacker, target);
     return;
   }
-  // Заклинание по цели
   if(B.targeting && B.targeting.targetType === 'enemy'){
     const c = CARDS[B.targeting.cardId];
-    const t = B.enemy.board.find(x => x.uid === uid);
+    const t = B.enemy.board.find(x => x.uid === uidVal);
     if(!t) return;
     B.player.mana -= c.cost;
     B.player.hand.splice(B.targeting.handIdx, 1);
     logMsg(`Ты разыграл ${c.name}`);
     applyPlayerSpell(c, 'enemy', t);
     B.targeting = null;
-    checkDeaths();
-    if(B.enemy.hp <= 0){ winBattle(); return; }
+    await animateDeathsAndRender();
+    if(B && B.enemy.hp <= 0){ winBattle(); return; }
     renderBattle();
   }
 }
 
-function targetEnemyHero(){
-  if(!B) return;
+async function targetEnemyHero(){
+  if(!B || B.busy) return;
   if(B.selectedAttacker){
     const attacker = B.selectedAttacker;
     const enemyTaunts = B.enemy.board.filter(x => x.taunt);
     if(enemyTaunts.length > 0){ toast('Сначала убей провокатора'); return; }
+    B.busy = true;
+    const mEl = document.querySelector(`#playerBoard [data-uid="${attacker.uid}"]`);
+    if(mEl){
+      mEl.classList.add('anim-lunge-up');
+      await sleep(160);
+    }
+    spawnFloat('enemyHero', '-' + attacker.atk, 'dmg');
+    document.getElementById('enemyHero').classList.add('anim-hit');
     B.enemy.hp -= attacker.atk;
     attacker.canAttack = false;
     G.quests.dealDmg = (G.quests.dealDmg || 0) + attacker.atk;
@@ -1191,6 +1502,9 @@ function targetEnemyHero(){
     B.selectedAttacker = null;
     vibrate('medium');
     saveG();
+    await sleep(280);
+    document.getElementById('enemyHero').classList.remove('anim-hit');
+    B.busy = false;
     if(B.enemy.hp <= 0){ winBattle(); return; }
     renderBattle();
     return;
@@ -1202,17 +1516,18 @@ function targetEnemyHero(){
     logMsg(`Ты разыграл ${c.name}`);
     applyPlayerSpell(c, 'enemy', 'hero');
     B.targeting = null;
-    checkDeaths();
-    if(B.enemy.hp <= 0){ winBattle(); return; }
+    await sleep(250);
+    await animateDeathsAndRender();
+    if(B && B.enemy.hp <= 0){ winBattle(); return; }
     renderBattle();
   }
 }
 
-function targetFriendlyMinion(uid){
-  if(!B) return;
+function targetFriendlyMinion(uidVal){
+  if(!B || B.busy) return;
   if(B.targeting && B.targeting.targetType === 'friendly'){
     const c = CARDS[B.targeting.cardId];
-    const t = B.player.board.find(x => x.uid === uid);
+    const t = B.player.board.find(x => x.uid === uidVal);
     if(!t) return;
     B.player.mana -= c.cost;
     B.player.hand.splice(B.targeting.handIdx, 1);
@@ -1224,25 +1539,38 @@ function targetFriendlyMinion(uid){
   }
 }
 
-function resolveAttack(attacker, target){
-  const aAtk = attacker.atk;
+async function resolvePlayerAttack(attacker, target){
+  B.busy = true;
+  const aEl = document.querySelector(`#playerBoard [data-uid="${attacker.uid}"]`);
+  const tEl = document.querySelector(`#enemyBoard [data-uid="${target.uid}"]`);
+  if(aEl){ aEl.classList.add('anim-lunge-up'); await sleep(160); }
+  if(tEl){
+    spawnFloatEl(tEl, '-' + attacker.atk, 'dmg');
+    tEl.classList.add('anim-hit');
+  }
   const tAtk = target.atk;
-  target.hp -= aAtk;
+  target.hp -= attacker.atk;
   attacker.hp -= tAtk;
   attacker.canAttack = false;
-  G.quests.dealDmg = (G.quests.dealDmg || 0) + aAtk;
+  G.quests.dealDmg = (G.quests.dealDmg || 0) + attacker.atk;
   logMsg(`⚔️ ${CARDS[attacker.cardId].name} ↔ ${CARDS[target.cardId].name}`);
   vibrate('medium');
   saveG();
+  await sleep(280);
+  if(tEl) tEl.classList.remove('anim-hit');
+  B.selectedAttacker = null;
+  B.busy = false;
+  await animateDeathsAndRender();
+  if(B && B.enemy.hp <= 0){ winBattle(); return; }
+  if(B) renderBattle();
 }
 
-/* ================== РЕНДЕР БОЯ ================== */
+/* ================== RENDER BATTLE ================== */
 function renderBattle(){
   if(!B){ showLobby(); return; }
   showField();
   const e = B.enemy, p = B.player;
 
-  // Enemy hero
   document.getElementById('enemyAvatar').textContent = e.avatar;
   document.getElementById('enemyName').textContent = e.name;
   document.getElementById('enemyHpText').textContent = `${Math.max(0, e.hp)}/${e.maxHp}`;
@@ -1250,15 +1578,15 @@ function renderBattle(){
   document.getElementById('enemyMana').textContent = `${e.mana}/${e.maxMana}`;
   document.getElementById('enemyHandCount').textContent = e.hand.length;
   document.getElementById('enemyDeckCount').textContent = e.deck.length;
-  document.getElementById('enemyHero').classList.toggle('target-valid', !!B.targeting && B.targeting.targetType === 'enemy' || (B.selectedAttacker && e.board.filter(x=>x.taunt).length === 0));
 
-  // Player hero
+  const canHitHero = !!B.selectedAttacker && e.board.filter(x => x.taunt).length === 0;
+  const spellOnHero = !!B.targeting && B.targeting.targetType === 'enemy';
+  document.getElementById('enemyHero').classList.toggle('target-valid', canHitHero || spellOnHero);
+
   document.getElementById('playerBattleName').textContent = 'Ты';
   document.getElementById('playerHpText').textContent = `${Math.max(0, p.hp)}/${p.maxHp}`;
   document.getElementById('playerHpBar').style.width = Math.max(0, p.hp/p.maxHp*100) + '%';
   document.getElementById('playerMana').textContent = `${p.mana}/${p.maxMana}`;
-  document.getElementById('playerDeckCount').textContent = p.deck.length;
-  document.getElementById('playerDiscard').textContent = '0';
 
   // Enemy board
   const eBoard = document.getElementById('enemyBoard');
@@ -1269,15 +1597,14 @@ function renderBattle(){
     const m = e.board[i];
     if(m){
       const c = CARDS[m.cardId];
-      const isTarget = (B.selectedAttacker && (m.taunt || e.board.filter(x=>x.taunt).length === 0)) || (B.targeting && B.targeting.targetType === 'enemy');
-      slot.innerHTML = `
-        <div class="card board ${c.rarity} ${m.taunt?'':''} ${isTarget?'target-valid':''}" onclick="targetEnemyMinion(${m.uid})">
-          ${m.taunt ? '<div class="taunt">🛡️</div>' : ''}
-          <div class="emoji">${c.emoji}</div>
-          <div class="cname">${c.name}</div>
-          <div class="cstats"><div class="atk">${m.atk}</div><div class="hp ${m.hp < m.maxHp?'dmg':''}">${m.hp}</div></div>
-        </div>
-      `;
+      const enemyHasTaunt = e.board.some(x => x.taunt);
+      const validTarget = (B.selectedAttacker && (!enemyHasTaunt || m.taunt)) || (B.targeting && B.targeting.targetType === 'enemy');
+      const el = document.createElement('div');
+      el.className = cardClass(c) + ' board' + (validTarget ? ' target-valid' : '');
+      el.dataset.uid = m.uid;
+      el.innerHTML = boardCardHTML(m);
+      if(validTarget) el.onclick = () => targetEnemyMinion(m.uid);
+      slot.appendChild(el);
     }
     eBoard.appendChild(slot);
   }
@@ -1294,41 +1621,30 @@ function renderBattle(){
       const sel = B.selectedAttacker && B.selectedAttacker.uid === m.uid;
       const rdy = m.canAttack && m.atk > 0 && !sel;
       const friendlyTarget = B.targeting && B.targeting.targetType === 'friendly';
-      slot.innerHTML = `
-        <div class="card board ${c.rarity} ${sel?'selected':''} ${rdy?'rdy':''} ${friendlyTarget?'target-valid':''}" onclick="${friendlyTarget ? `targetFriendlyMinion(${m.uid})` : `selectAttacker(${m.uid})`}">
-          ${m.taunt ? '<div class="taunt">🛡️</div>' : ''}
-          <div class="emoji">${c.emoji}</div>
-          <div class="cname">${c.name}</div>
-          <div class="cstats"><div class="atk">${m.atk}</div><div class="hp ${m.hp < m.maxHp?'dmg':''}">${m.hp}</div></div>
-        </div>
-      `;
+      const el = document.createElement('div');
+      el.className = cardClass(c) + ' board' + (sel?' selected':'') + (rdy?' rdy':'') + (friendlyTarget?' target-valid':'');
+      el.dataset.uid = m.uid;
+      el.innerHTML = boardCardHTML(m);
+      el.onclick = friendlyTarget ? () => targetFriendlyMinion(m.uid) : () => selectAttacker(m.uid);
+      slot.appendChild(el);
     }
     pBoard.appendChild(slot);
   }
 
-  // Log
-  document.getElementById('log').textContent = B.log.slice(-2).join(' · ');
+  document.getElementById('log').textContent = B.log.slice(-1)[0] || '';
 
   // Hand
   const handEl = document.getElementById('hand');
   handEl.innerHTML = '';
   p.hand.forEach((cardId, idx) => {
     const c = CARDS[cardId];
-    const canPlay = B.turn === 'player' && p.mana >= c.cost && (c.type !== 'minion' || p.board.length < 5);
+    const canPlay = B.turn === 'player' && !B.busy && p.mana >= c.cost && (c.type !== 'minion' || p.board.length < 5);
     const isSelected = B.targeting && B.targeting.handIdx === idx;
     const el = document.createElement('div');
-    el.className = `card ${c.rarity} ${canPlay?'playable':'disabled'} ${isSelected?'selected':''}`;
-    el.innerHTML = `
-      <div class="cost">${c.cost}</div>
-      ${c.taunt ? '<div class="taunt">🛡️</div>' : ''}
-      <div class="emoji">${c.emoji}</div>
-      <div class="cname">${c.name}</div>
-      <div class="cclass">${c.cls}</div>
-      ${c.type === 'minion'
-        ? `<div class="cstats"><div class="atk">${c.atk}</div><div class="hp">${c.hp}</div></div>`
-        : `<div class="ctext">${c.text||''}</div>`}
-    `;
-    if(canPlay && B.turn === 'player') el.onclick = () => playHandCard(idx);
+    el.className = cardClass(c) + (canPlay ? ' playable' : ' disabled');
+    if(isSelected) el.classList.add('selected');
+    el.innerHTML = cardInnerHTML(c);
+    if(canPlay) el.onclick = () => playHandCard(idx);
     handEl.appendChild(el);
   });
 
@@ -1336,17 +1652,19 @@ function renderBattle(){
   const hint = document.getElementById('hint');
   if(B.turn !== 'player') hint.textContent = 'Ход противника...';
   else if(B.targeting){
-    hint.textContent = B.targeting.targetType === 'friendly' ? 'Выбери своё существо' : 'Выбери цель';
+    hint.textContent = B.targeting.targetType === 'friendly' ? 'Выбери своё существо для баффа' : 'Выбери цель заклинания';
   } else if(B.selectedAttacker){
-    hint.textContent = `Атака: ${CARDS[B.selectedAttacker.cardId].name}. Выбери цель`;
+    hint.textContent = `Атака: ${CARDS[B.selectedAttacker.cardId].name} — выбери цель`;
   } else {
-    hint.textContent = 'Твой ход. Разыграй карту или атакуй';
+    hint.textContent = 'Твой ход: разыграй карту или атакуй';
   }
 
-  document.getElementById('endTurnBtn').disabled = B.turn !== 'player';
+  const btn = document.getElementById('endTurnBtn');
+  btn.disabled = B.turn !== 'player' || B.busy;
+  btn.textContent = B.turn === 'player' ? 'Завершить' : 'Ждём...';
 }
 
-/* ================== ПОБЕДА / ПОРАЖЕНИЕ ================== */
+/* ================== WIN / LOSE ================== */
 function winBattle(){
   const reward = B.reward;
   G.wins++;
@@ -1355,7 +1673,6 @@ function winBattle(){
   let xpGain = 25;
   if(G.boostXpMult > 0){ xpGain *= 2; G.boostXpMult--; }
   G.xp += xpGain;
-  // Квесты
   G.quests.win = 1;
   saveG();
   const leveledUp = checkLevelUp();
@@ -1364,8 +1681,8 @@ function winBattle(){
   document.getElementById('modalBox').innerHTML = `
     <h3>🏆 Победа!</h3>
     <p>Ты победил противника.</p>
-    <div style="text-align:center;font-size:14px;color:var(--gold);font-weight:800;margin:10px 0">${summary}</div>
-    ${leveledUp ? '<div style="text-align:center;font-size:11px;color:var(--dim)">Награда за уровень: +20 🪙, +1 💎</div>' : ''}
+    <div style="text-align:center;font-size:16px;color:var(--gold);font-weight:900;margin:12px 0">${summary}</div>
+    ${leveledUp ? '<div style="text-align:center;font-size:12px;color:var(--dim)">Награда за уровень: +20 🪙, +1 💎</div>' : ''}
     <button class="btn" style="width:100%;margin-top:12px" onclick="closeModal(); go('battle')">Ещё бой</button>
     <button class="btn outline" style="width:100%;margin-top:6px" onclick="closeModal(); go('home')">В лагерь</button>
   `;
@@ -1384,7 +1701,7 @@ function loseBattle(){
   document.getElementById('modalBox').innerHTML = `
     <h3>💀 Поражение</h3>
     <p>Ты проиграл этот бой. Но получил немного опыта.</p>
-    <div style="text-align:center;font-size:14px;color:var(--gold);font-weight:800;margin:10px 0">+5 🪙 · +5 XP</div>
+    <div style="text-align:center;font-size:15px;color:var(--gold);font-weight:900;margin:12px 0">+5 🪙 · +5 XP</div>
     <button class="btn" style="width:100%;margin-top:12px" onclick="closeModal(); go('battle')">Попробовать снова</button>
     <button class="btn outline" style="width:100%;margin-top:6px" onclick="closeModal(); go('home')">В лагерь</button>
   `;
@@ -1398,7 +1715,7 @@ function fleeBattle(){
   G.streak = 0;
   saveG();
   B = null;
-  toast('Ты сбежал');
+  toast('Ты сдался');
   renderBattle();
   showLobby();
 }
@@ -1416,7 +1733,7 @@ function checkLevelUp(){
   return leveled;
 }
 
-/* ================== СТАРТ ================== */
+/* ================== TELEGRAM INIT & START ================== */
 try{
   const tg = window.Telegram?.WebApp;
   if(tg){
@@ -1424,7 +1741,6 @@ try{
     const u = tg.initDataUnsafe?.user;
     if(u?.first_name){
       document.getElementById('playerName').textContent = u.first_name;
-      document.getElementById('playerBattleName').textContent = u.first_name;
     }
   }
 }catch(e){}
