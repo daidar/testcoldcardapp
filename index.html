@@ -19,16 +19,9 @@ body{background:radial-gradient(circle at 50% 0%,rgba(170,20,34,.32),transparent
 .app{height:100dvh;display:flex;flex-direction:column;position:relative}
 
 /* SPLASH */
-#splashScreen{
-  position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 35%,#3a0a10 0%,#120405 55%,#050202 100%);
-  transition:opacity .5s,visibility .5s;padding:24px;text-align:center;
-}
+#splashScreen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#3a0a10 0%,#120405 55%,#050202 100%);transition:opacity .5s,visibility .5s;padding:24px;text-align:center}
 #splashScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.splash-logo{
-  font-size:46px;font-weight:900;letter-spacing:3px;color:#fff;text-transform:uppercase;
-  text-shadow:0 0 30px rgba(239,51,66,.8),0 6px 20px #000;animation:splashPulse 2s ease-in-out infinite;
-}
+.splash-logo{font-size:46px;font-weight:900;letter-spacing:3px;color:#fff;text-transform:uppercase;text-shadow:0 0 30px rgba(239,51,66,.8),0 6px 20px #000;animation:splashPulse 2s ease-in-out infinite}
 .splash-logo span{color:var(--red2)}
 .splash-sub{font-size:13px;letter-spacing:2.5px;color:var(--goldlight);margin-top:8px;text-transform:uppercase;font-weight:800}
 @keyframes splashPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.04);filter:brightness(1.2)}}
@@ -51,6 +44,7 @@ body{background:radial-gradient(circle at 50% 0%,rgba(170,20,34,.32),transparent
 
 /* SCREENS */
 .screen{flex:1;overflow-y:auto;padding:12px 12px 92px;display:none;flex-direction:column;gap:10px}
+.screen > *{flex-shrink:0}
 .screen.active{display:flex;animation:screenIn .26s ease both}
 @keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 body.in-battle .topbar, body.in-battle .nav{display:none}
@@ -66,8 +60,16 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;letter-s
 .panel.red{background:linear-gradient(135deg,#2e090e,#160508);border-color:var(--reddark)}
 .row{display:flex;gap:8px;align-items:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 > *{min-width:0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.btn{border:1.5px solid var(--red);border-radius:10px;padding:11px 14px;font-weight:900;font-size:13.5px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#b31827,#650c15);letter-spacing:.5px;text-transform:uppercase;transition:transform .12s,filter .12s;box-shadow:0 4px 12px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.btn{
+  border:1.5px solid var(--red);border-radius:10px;padding:12px 14px;font-weight:900;font-size:13.5px;
+  cursor:pointer;color:#fff;background:linear-gradient(135deg,#b31827,#650c15);
+  letter-spacing:.5px;text-transform:uppercase;transition:transform .12s,filter .12s;
+  box-shadow:0 4px 12px rgba(0,0,0,.6);position:relative;overflow:hidden;
+  flex-shrink:0;min-height:44px;line-height:1.2;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
 .btn::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .5s}
 .btn:active{transform:scale(.96);filter:brightness(1.18)}
 .btn:active::after{transform:translateX(120%)}
@@ -77,7 +79,7 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;letter-s
 .btn.green{background:linear-gradient(135deg,#3a8250,#245434);border-color:var(--green)}
 .btn.violet{background:linear-gradient(135deg,#6340d6,#3b227e);border-color:var(--violet)}
 .btn.danger{background:linear-gradient(135deg,#e02c3d,#7a0d18);border-color:#ff5968}
-.btn.small{padding:7px 10px;font-size:11.5px;border-radius:7px}
+.btn.small{padding:8px 10px;font-size:11.5px;border-radius:7px;min-height:34px}
 .bar{height:10px;border-radius:5px;background:#050202;overflow:hidden;border:1px solid #2d1c1c}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--reddark),var(--red2));transition:width .45s cubic-bezier(.2,.8,.3,1)}
 .bar.gold>i{background:linear-gradient(90deg,#7a5a12,#e5b744)}
@@ -143,6 +145,7 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;letter-s
 
 /* BATTLE */
 #battleLobby{padding:12px 12px 92px;overflow-y:auto;flex:1}
+#battleLobby > *{flex-shrink:0}
 #battleField{
   display:none;flex-direction:column;justify-content:space-between;
   height:100dvh;width:100%;overflow:hidden;
@@ -186,17 +189,13 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;letter-s
 .b-hint{font-size:10.5px;font-weight:800;color:var(--goldlight);text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b-log{font-size:9.5px;color:var(--dim);max-width:36%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log-btn{background:#1a0b0d;border:1px solid var(--border);color:var(--goldlight);border-radius:7px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:800}
-.b-bottom{display:flex;flex-direction:column;flex-shrink:0;background:linear-gradient(0deg,rgba(18,6,8,.97),rgba(9,3,4,.78));border-top:1.5px solid var(--border);padding:3px 5px 3px}
+.b-bottom{display:flex;flex-direction:column;flex-shrink:0;background:linear-gradient(0deg,rgba(18,6,8,.97),rgba(9,3,4,.78));border-top:1.5px solid var(--border);padding:3px 5px 5px}
 .b-player-bar{display:flex;align-items:center;gap:7px;padding-bottom:2px}
 .b-player-bar .b-avatar{border-color:var(--gold);width:32px;height:32px;font-size:17px}
 .b-player-bar .b-name{font-size:12px}
 .b-player-bar .b-mana{border-color:var(--gold);color:var(--goldlight)}
-.end-turn-btn{padding:7px 10px;font-size:11.5px;font-weight:900;text-transform:uppercase;border-radius:9px;min-width:78px;text-align:center}
-.row-pick{display:flex;gap:5px;align-items:center;justify-content:center;padding:2px 0}
-.row-pick button{font-size:9.5px;padding:3px 10px;border-radius:6px;font-weight:900;text-transform:uppercase;border:1px solid var(--border);background:#130909;color:var(--dim);cursor:pointer}
-.row-pick button.active{background:linear-gradient(135deg,#b31827,#650c15);color:#fff;border-color:var(--red)}
-.row-pick span{font-size:9px;color:var(--dim);font-weight:700}
-.b-hand{display:flex;align-items:flex-end;gap:7px;height:138px;padding:12px 8px 2px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;justify-content:flex-start;touch-action:pan-x}
+.end-turn-btn{padding:7px 10px;font-size:11.5px;font-weight:900;text-transform:uppercase;border-radius:9px;min-width:78px;text-align:center;min-height:36px}
+.b-hand{display:flex;align-items:flex-end;gap:7px;height:148px;padding:16px 8px 4px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;justify-content:flex-start;touch-action:pan-x}
 .b-hand::-webkit-scrollbar{display:none}
 .b-hand .card{width:88px;height:124px;flex-shrink:0;aspect-ratio:auto;padding:4px 3px 3px;transition:transform .18s,box-shadow .18s;animation:dealCard .34s cubic-bezier(.2,1.3,.5,1) both;touch-action:none}
 .b-hand .card .card-art{height:40%}
@@ -233,8 +232,59 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;letter-s
 .turn-banner.show{animation:bannerShow 1.05s ease forwards}
 @keyframes bannerShow{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
 
+/* SPELL CAST ANIMATION */
+.spell-cast-layer{position:fixed;inset:0;pointer-events:none;z-index:320;overflow:hidden}
+.spell-cast-card{
+  position:absolute;left:50%;top:44%;width:120px;height:170px;aspect-ratio:auto;
+  transform:translate(-50%,-50%) scale(.25) translateY(150px) rotate(-18deg);
+  opacity:0;filter:brightness(2.4);border-radius:14px;padding:8px 6px;
+  transition:transform .28s cubic-bezier(.16,1.35,.4,1),opacity .16s,filter .28s;
+  box-shadow:0 0 54px rgba(160,90,255,.95),0 20px 44px rgba(0,0,0,.95);
+}
+.spell-cast-card.fly{
+  transform:translate(-50%,-50%) scale(1.42) translateY(0) rotate(0deg);
+  opacity:1;filter:brightness(1.15);
+}
+.spell-cast-card.burst{
+  transition:transform .24s ease-out,opacity .24s ease-out,filter .24s;
+  transform:translate(-50%,-50%) scale(1.95) rotate(7deg);
+  opacity:0;filter:brightness(2.6) blur(2px);
+}
+.spell-flash{
+  position:absolute;left:50%;top:44%;width:40px;height:40px;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.2);opacity:0;
+  background:radial-gradient(circle,#fff 0%,#c9a6ff 35%,rgba(140,80,255,0) 70%);
+}
+.spell-flash.go{animation:spellFlash .5s ease-out forwards}
+@keyframes spellFlash{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(9)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(15)}
+}
+.spell-ring{
+  position:absolute;left:50%;top:44%;width:100px;height:100px;border-radius:50%;
+  border:3px solid #d1b3ff;box-shadow:0 0 24px #9b6bff,inset 0 0 18px #9b6bff;
+  transform:translate(-50%,-50%) scale(.3);opacity:1;
+  animation:spellRing .62s ease-out forwards;
+}
+@keyframes spellRing{
+  0%{transform:translate(-50%,-50%) scale(.3);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(3.8);opacity:0}
+}
+.spark{
+  position:absolute;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle,#fff,#ffb703 45%,#ef3342 100%);
+  box-shadow:0 0 10px #ffd166,0 0 18px #ef3342;
+  animation:sparkFly .68s cubic-bezier(.15,.75,.3,1) forwards;
+}
+@keyframes sparkFly{
+  0%{transform:translate(-50%,-50%) scale(1.35);opacity:1}
+  70%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.15);opacity:0}
+}
+
 /* DRAG GHOST */
-.drag-ghost{position:fixed;z-index:999;width:96px;height:134px;pointer-events:none;transform:translate(-50%,-105%) scale(1.08) rotate(-4deg);filter:drop-shadow(0 14px 22px rgba(0,0,0,.95));opacity:.95;aspect-ratio:auto;transition:transform .08s}
+.drag-ghost{position:fixed;z-index:999;width:96px;height:134px;pointer-events:none;transform:translate(-50%,-108%) scale(1.08) rotate(-4deg);filter:drop-shadow(0 14px 22px rgba(0,0,0,.95));opacity:.95;aspect-ratio:auto;transition:transform .08s}
 .drag-ghost .card-art{height:42%}
 
 /* NAV */
@@ -282,11 +332,7 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;letter-s
 .toast.show{opacity:1}
 
 /* END SCREEN */
-#endScreen{
-  position:fixed;inset:0;z-index:900;display:none;flex-direction:column;align-items:center;justify-content:center;
-  padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(60,10,14,.98),rgba(7,3,3,.99));
-  overflow:hidden;
-}
+#endScreen{position:fixed;inset:0;z-index:900;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(60,10,14,.98),rgba(7,3,3,.99));overflow:hidden}
 #endScreen.show{display:flex;animation:endFade .35s ease both}
 @keyframes endFade{from{opacity:0}to{opacity:1}}
 .end-rays{position:absolute;width:140vmax;height:140vmax;background:repeating-conic-gradient(from 0deg,rgba(214,169,59,.12) 0deg 10deg,transparent 10deg 20deg);animation:spinRays 14s linear infinite;pointer-events:none}
@@ -453,7 +499,7 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;letter-s
     </div>
 
     <div id="battleField">
-      <div class="b-top" id="enemyHero" onclick="targetEnemyHero()">
+      <div class="b-top" id="enemyHero" onclick="heroClick()">
         <div class="b-avatar" id="enemyAvatar">🎧</div>
         <div class="b-info">
           <div class="b-name" id="enemyName">ДИДЖЕЙ БЛЭКАУТ</div>
@@ -487,11 +533,6 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;letter-s
           </div>
           <div class="b-mana">⚡<b id="playerMana">0/0</b></div>
           <button class="btn end-turn-btn" id="endTurnBtn" onclick="endTurn()">Ход</button>
-        </div>
-        <div class="row-pick">
-          <span>Линия:</span>
-          <button id="pickFront" class="active" onclick="setPlaceRow('front')">Перед</button>
-          <button id="pickBack" onclick="setPlaceRow('back')">Зад</button>
         </div>
         <div class="b-hand" id="hand"></div>
       </div>
@@ -668,7 +709,7 @@ const SFX = {
     else if(name === 'attack'){ this.noise(.12, .16); this.tone(520, .12, 'sawtooth', .08, 0, 140); }
     else if(name === 'hit'){ this.noise(.15, .2); this.tone(110, .16, 'square', .12, 0, 55); }
     else if(name === 'cleave'){ this.noise(.12, .14); this.noise(.12, .14, .09); this.noise(.14, .18, .18); this.tone(600, .25, 'sawtooth', .07, 0, 120); }
-    else if(name === 'spell'){ this.tone(300, .25, 'sine', .09, 0, 1100); this.tone(900, .18, 'triangle', .06, .12, 1500); }
+    else if(name === 'spell'){ this.tone(300, .28, 'sine', .09, 0, 1200); this.tone(900, .22, 'triangle', .07, .12, 1700); this.noise(.14, .08, .22); }
     else if(name === 'heal'){ this.tone(520, .14, 'sine', .09); this.tone(660, .16, 'sine', .09, .1); this.tone(784, .18, 'sine', .08, .2); }
     else if(name === 'coin'){ this.tone(980, .07, 'square', .07); this.tone(1320, .1, 'square', .07, .06); }
     else if(name === 'error'){ this.tone(160, .16, 'sawtooth', .1, 0, 110); }
@@ -686,7 +727,6 @@ function toggleSound(){
 
 /* ================== 20 РУССКИХ АРТИСТОВ + СИНГЛЫ ================== */
 const BASE_CARDS = {
-  // 20 СУЩЕСТВ (имена на русском заглавными, статы 2-3 цифры)
   vhs_kid:   {id:'vhs_kid', name:'ВХС КИД', cls:'ПРОДЮСЕР', arch:'producer', emoji:'📼', type:'minion', rarity:'common', cost:1, atk:15, hp:20, text:'Быстрый сэмпл-старт: дёшево давит.', bio:'Молодой продюсер, режет лупы на кассетах. Никто не знает его лица, но бит узнают с первой секунды.'},
   ssshhh:    {id:'ssshhh', name:'ШШШИИТТ!', cls:'ДРИЛЛ', arch:'drill', emoji:'🕷️', type:'minion', rarity:'common', cost:2, atk:20, hp:25, battlecry:{type:'selfAtk', val:15}, text:'При входе +15 к атаке (становится 35/25).', bio:'Дерзкий дрилл-дуэт с окраин. Резкий шёпот поверх тяжёлого 808.'},
   madk1d:    {id:'madk1d', name:'МАДКИД', cls:'ГИПЕРПОП', arch:'hyperpop', emoji:'🧪', type:'minion', rarity:'common', cost:2, atk:20, hp:30, battlecry:{type:'draw', val:1}, text:'При входе берёт 1 карту.', bio:'Экспериментатор гиперпопа, смешивает писклявые синты с трэпом.'},
@@ -708,7 +748,6 @@ const BASE_CARDS = {
   pharaoh:   {id:'pharaoh', name:'ФАРАОН', cls:'РЭПЕР', arch:'rapper', emoji:'👑', type:'minion', rarity:'legendary', cost:7, atk:80, hp:100, taunt:true, text:'Провокация. Тяжёлая стена.', bio:'Один из столпов новой школы. Мрачный, загадочный и влиятельный.'},
   dark_prince:{id:'dark_prince', name:'ТЁМНЫЙ ПРИНЦ', cls:'ФОНК', arch:'phonk', emoji:'🖤', type:'minion', rarity:'legendary', cost:8, atk:120, hp:120, taunt:true, cleave:true, battlecry:{type:'aoeEnemy', val:30}, text:'Провокация. При входе 30 урона всем врагам. Бьёт по ряду ×3.', bio:'Король фонка и тёмной эстетики. Его появление — как удар молнии.'},
 
-  // СИНГЛЫ (заклинания)
   hook_shield:{id:'hook_shield', name:'ХУК-ЩИТ', cls:'СИНГЛ', arch:'spell', emoji:'🛡️', type:'spell', rarity:'common', cost:1, target:'friendly', buffHp:35, taunt:true, text:'Существу +0/+35 и Провокация.', bio:'Звуковой щит из басового хука.'},
   bass_drop: {id:'bass_drop', name:'БАС-ДРОП', cls:'СИНГЛ', arch:'spell', emoji:'💥', type:'spell', rarity:'common', cost:2, target:'enemy', dmg:35, text:'35 урона врагу или существу.', bio:'Резкий дроп, сносящий всё на пути.'},
   encore:    {id:'encore', name:'НА БИС', cls:'СИНГЛ', arch:'spell', emoji:'🎵', type:'spell', rarity:'common', cost:2, target:'friendly', buffAtk:20, buffHp:15, text:'Существу +20/+15.', bio:'Выход на бис — артист становится сильнее.'},
@@ -768,8 +807,8 @@ let dragState = null;
 let suppressClickUntil = 0;
 let lastStoryBranch = null;
 
-function loadG(){ try{ return JSON.parse(localStorage.getItem('coldcardSave3')); }catch(e){ return null; } }
-function saveG(){ try{ localStorage.setItem('coldcardSave3', JSON.stringify(G)); }catch(e){} }
+function loadG(){ try{ return JSON.parse(localStorage.getItem('coldcardSave4')); }catch(e){ return null; } }
+function saveG(){ try{ localStorage.setItem('coldcardSave4', JSON.stringify(G)); }catch(e){} }
 function today(){ return new Date().toISOString().slice(0,10); }
 function checkDailyReset(){
   if(G.lastQuestDay !== today()){
@@ -1151,13 +1190,6 @@ function startStoryBattle(branchId, idx){
 }
 
 /* ================== BATTLE ================== */
-let placeRow = 'front';
-function setPlaceRow(r){
-  placeRow = r;
-  document.getElementById('pickFront').classList.toggle('active', r === 'front');
-  document.getElementById('pickBack').classList.toggle('active', r === 'back');
-  SFX.play('click');
-}
 function showLobby(){
   document.body.classList.remove('in-battle');
   document.getElementById('battleLobby').style.display = 'block';
@@ -1165,6 +1197,9 @@ function showLobby(){
 }
 function showField(){
   document.body.classList.add('in-battle');
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const bs = document.getElementById('screen-battle');
+  if(bs) bs.classList.add('active');
   document.getElementById('battleLobby').style.display = 'none';
   document.getElementById('battleField').style.display = 'flex';
 }
@@ -1227,7 +1262,6 @@ function startBattle(difficulty, custom = null){
   };
   drawCards('player', 4);
   drawCards('enemy', 4);
-  setPlaceRow('front');
   showField();
   renderBattle();
   SFX.play('open');
@@ -1418,7 +1452,7 @@ async function playEnemyCardAnimated(cardId){
     vibrate('medium');
   } else {
     logMsg(`Враг разыграл ${c.name}`);
-    SFX.play('spell');
+    await playSpellCast(cardId);
     applyEnemySpell(c);
     renderBattle();
     vibrate('medium');
@@ -1555,16 +1589,82 @@ function shakeField(){
   setTimeout(() => bf.classList.remove('screen-shake'), 360);
 }
 
+/* SPELL CAST EPIC ANIMATION */
+async function playSpellCast(cardId){
+  const c = CARDS[cardId]; if(!c) return;
+  const layer = document.createElement('div');
+  layer.className = 'spell-cast-layer';
+  document.body.appendChild(layer);
+
+  const flash = document.createElement('div');
+  flash.className = 'spell-flash';
+  layer.appendChild(flash);
+
+  const cardEl = document.createElement('div');
+  cardEl.className = cardClass(c) + ' spell-cast-card';
+  cardEl.innerHTML = cardInnerHTML(c);
+  layer.appendChild(cardEl);
+
+  void cardEl.offsetWidth;
+  cardEl.classList.add('fly');
+  SFX.play('spell');
+  shakeField();
+  vibrate('medium');
+  await sleep(260);
+
+  cardEl.classList.remove('fly');
+  cardEl.classList.add('burst');
+  flash.classList.add('go');
+  shakeField();
+
+  for(let r = 0; r < 2; r++){
+    const ring = document.createElement('div');
+    ring.className = 'spell-ring';
+    ring.style.animationDelay = (r * 0.08) + 's';
+    layer.appendChild(ring);
+    setTimeout(() => ring.remove(), 800 + r * 80);
+  }
+
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight * 0.44;
+  for(let i = 0; i < 24; i++){
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 70 + Math.random() * 165;
+    const spark = document.createElement('div');
+    spark.className = 'spark';
+    spark.style.left = cx + 'px';
+    spark.style.top = cy + 'px';
+    spark.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    spark.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+    if(i % 3 === 0) spark.style.background = 'radial-gradient(circle,#fff,#ef3342 70%)';
+    else if(i % 3 === 1) spark.style.background = 'radial-gradient(circle,#fff,#ffd166 70%)';
+    else spark.style.background = 'radial-gradient(circle,#fff,#9b6bff 70%)';
+    layer.appendChild(spark);
+    setTimeout(() => spark.remove(), 720);
+  }
+
+  setTimeout(() => layer.remove(), 950);
+  await sleep(420);
+}
+
 /* PLAYER ACTIONS */
 async function playHandCard(handIdx, forcedRow=null){
-  if(!B || B.turn !== 'player' || B.busy || Date.now() < suppressClickUntil) return;
+  if(!B || B.turn !== 'player' || B.busy) return;
   const cardId = B.player.hand[handIdx];
   const c = CARDS[cardId]; if(!c) return;
   if(B.player.mana < c.cost){ SFX.play('error'); toast('Не хватает маны'); return; }
   if(c.type === 'minion'){
-    let row = forcedRow || placeRow;
+    let row = forcedRow;
     if(c.taunt) row = 'front';
-    if(B.player[row].length >= 3){ SFX.play('error'); toast(row==='front'?'Передняя линия заполнена':'Задняя линия заполнена'); return; }
+    if(!row){
+      if(B.player.front.length < 3) row = 'front';
+      else if(B.player.back.length < 3) row = 'back';
+    }
+    if(!row){ SFX.play('error'); toast('Оба ряда заполнены'); return; }
+    if(B.player[row].length >= 3){
+      if(row === 'front' && B.player.back.length < 3 && !c.taunt) row = 'back';
+      else { SFX.play('error'); toast(row==='front'?'Передняя линия заполнена':'Задняя линия заполнена'); return; }
+    }
     B.busy = true;
     B.player.mana -= c.cost;
     B.player.hand.splice(handIdx, 1);
@@ -1594,13 +1694,12 @@ async function playHandCard(handIdx, forcedRow=null){
     B.player.mana -= c.cost;
     B.player.hand.splice(handIdx, 1);
     logMsg(`Ты разыграл ${c.name}`);
-    SFX.play(c.heal ? 'heal' : 'spell');
     renderBattle();
-    await sleep(220);
-    if(c.heal) spawnFloat('playerHero', '+' + c.heal, 'heal');
+    await playSpellCast(cardId);
+    if(c.heal){ spawnFloat('playerHero', '+' + c.heal, 'heal'); SFX.play('heal'); }
     applyPlayerSpell(c, null, null);
     vibrate('medium');
-    await sleep(300);
+    await sleep(280);
     await animateDeathsAndRender();
     B.busy = false;
     if(B && B.enemy.hp <= 0){ winBattle(); return; }
@@ -1656,7 +1755,7 @@ function applyPlayerSpell(c, targetType, targetRef){
 }
 
 function selectAttacker(uidVal){
-  if(!B || B.turn !== 'player' || B.busy || Date.now() < suppressClickUntil) return;
+  if(!B || B.turn !== 'player' || B.busy) return;
   const m = allBoard('player').find(x => x.uid === uidVal);
   if(!m || !m.canAttack || m.atk <= 0){ SFX.play('error'); return; }
   if(B.selectedAttacker && B.selectedAttacker.uid === m.uid) B.selectedAttacker = null;
@@ -1683,7 +1782,7 @@ function canTargetEnemyMinion(m){
 }
 
 async function targetEnemyMinion(uidVal){
-  if(!B || B.busy || Date.now() < suppressClickUntil) return;
+  if(!B || B.busy) return;
   if(B.selectedAttacker){
     const attacker = B.selectedAttacker;
     const target = allBoard('enemy').find(x => x.uid === uidVal);
@@ -1700,12 +1799,11 @@ async function targetEnemyMinion(uidVal){
     B.player.mana -= c.cost;
     B.player.hand.splice(B.targeting.handIdx, 1);
     logMsg(`Ты разыграл ${c.name}`);
-    SFX.play('spell');
     renderBattle();
-    await sleep(220);
+    await playSpellCast(c.id);
     applyPlayerSpell(c, 'enemy', t);
     B.targeting = null; vibrate('medium');
-    await sleep(360);
+    await sleep(260);
     await animateDeathsAndRender();
     B.busy = false;
     if(B && B.enemy.hp <= 0){ winBattle(); return; }
@@ -1720,8 +1818,10 @@ function canHitEnemyHero(){
   return false;
 }
 
+function heroClick(){ if(Date.now() < suppressClickUntil) return; targetEnemyHero(); }
+
 async function targetEnemyHero(){
-  if(!B || B.busy || Date.now() < suppressClickUntil) return;
+  if(!B || B.busy) return;
   if(!canHitEnemyHero()){
     if(B.selectedAttacker || B.targeting){ SFX.play('error'); toast('Передняя линия защищает героя'); }
     return;
@@ -1763,12 +1863,11 @@ async function targetEnemyHero(){
     B.player.mana -= c.cost;
     B.player.hand.splice(B.targeting.handIdx, 1);
     logMsg(`Ты разыграл ${c.name}`);
-    SFX.play('spell');
     renderBattle();
-    await sleep(220);
+    await playSpellCast(c.id);
     applyPlayerSpell(c, 'enemy', 'hero');
     B.targeting = null; vibrate('medium');
-    await sleep(360);
+    await sleep(260);
     await animateDeathsAndRender();
     B.busy = false;
     if(B && B.enemy.hp <= 0){ winBattle(); return; }
@@ -1777,7 +1876,7 @@ async function targetEnemyHero(){
 }
 
 function targetFriendlyMinion(uidVal){
-  if(!B || B.busy || Date.now() < suppressClickUntil) return;
+  if(!B || B.busy) return;
   if(B.targeting && B.targeting.targetType === 'friendly'){
     const c = CARDS[B.targeting.cardId];
     const t = allBoard('player').find(x => x.uid === uidVal);
@@ -1785,7 +1884,7 @@ function targetFriendlyMinion(uidVal){
     B.player.mana -= c.cost;
     B.player.hand.splice(B.targeting.handIdx, 1);
     logMsg(`Ты разыграл ${c.name}`);
-    SFX.play('spell');
+    playSpellCast(c.id);
     applyPlayerSpell(c, 'friendly', t);
     B.targeting = null; checkDeaths(); renderBattle();
   }
@@ -1860,7 +1959,7 @@ function renderBattle(){
         cardEl.className = cardClass(c) + (validTarget ? ' target-valid' : '');
         cardEl.dataset.uid = m.uid;
         cardEl.innerHTML = boardCardHTML(m);
-        if(validTarget) cardEl.onclick = () => targetEnemyMinion(m.uid);
+        if(validTarget) cardEl.onclick = () => { if(Date.now() < suppressClickUntil) return; targetEnemyMinion(m.uid); };
         slot.appendChild(cardEl);
       }
       el.appendChild(slot);
@@ -1884,7 +1983,9 @@ function renderBattle(){
         cardEl.className = cardClass(c) + (sel?' selected':'') + (rdy?' rdy':'') + (friendlyTarget?' target-valid':'');
         cardEl.dataset.uid = m.uid;
         cardEl.innerHTML = boardCardHTML(m);
-        cardEl.onclick = friendlyTarget ? () => targetFriendlyMinion(m.uid) : () => selectAttacker(m.uid);
+        cardEl.onclick = friendlyTarget
+          ? () => { if(Date.now() < suppressClickUntil) return; targetFriendlyMinion(m.uid); }
+          : () => { if(Date.now() < suppressClickUntil) return; selectAttacker(m.uid); };
         cardEl.onpointerdown = (ev) => startBoardDrag(ev, m.uid);
         slot.appendChild(cardEl);
       }
@@ -1900,14 +2001,15 @@ function renderBattle(){
     const c = CARDS[cardId]; if(!c) return;
     let canPlay = B.turn === 'player' && !B.busy && p.mana >= c.cost;
     if(canPlay && c.type === 'minion'){
-      let row = c.taunt ? 'front' : placeRow;
-      if(p[row].length >= 3) canPlay = false;
+      const canFront = p.front.length < 3;
+      const canBack = p.back.length < 3;
+      if(c.taunt ? !canFront : (!canFront && !canBack)) canPlay = false;
     }
     const isSelected = B.targeting && B.targeting.handIdx === idx;
     const el = document.createElement('div');
     el.className = cardClass(c) + (canPlay ? ' playable' : ' disabled') + (isSelected ? ' selected' : '');
     el.innerHTML = cardInnerHTML(c);
-    if(canPlay) el.onclick = () => playHandCard(idx);
+    if(canPlay) el.onclick = () => { if(Date.now() < suppressClickUntil) return; playHandCard(idx); };
     el.onpointerdown = (ev) => startHandDrag(ev, idx);
     handEl.appendChild(el);
   });
@@ -1916,7 +2018,7 @@ function renderBattle(){
   if(B.turn !== 'player') hint.textContent = 'Ход противника...';
   else if(B.targeting) hint.textContent = B.targeting.targetType === 'friendly' ? 'Выбери своё существо' : 'Выбери цель заклинания';
   else if(B.selectedAttacker) hint.textContent = `Атака: ${CARDS[B.selectedAttacker.cardId].name} — выбери цель`;
-  else hint.textContent = 'Твой ход: разыграй карту или перетащи её';
+  else hint.textContent = 'Твой ход: перетащи карту в нужный ряд или нажми';
 
   const btn = document.getElementById('endTurnBtn');
   btn.disabled = B.turn !== 'player' || B.busy;
@@ -1943,7 +2045,7 @@ function startDragCandidate(ev, info){
   };
   dragState.timer = setTimeout(() => {
     if(dragState && !dragState.dragging) beginDragVisual();
-  }, 110);
+  }, 90);
   const move = (e) => onDragMove(e);
   const up = (e) => onDragUp(e, move, up, cancel);
   const cancel = () => { cleanupDrag(); };
@@ -1955,7 +2057,7 @@ function beginDragVisual(){
   if(!dragState || dragState.dragging) return;
   if(!B || B.busy) return;
   dragState.dragging = true;
-  suppressClickUntil = Date.now() + 350;
+  suppressClickUntil = Date.now() + 500;
   const c = CARDS[dragState.cardId];
   const ghost = document.createElement('div');
   ghost.className = cardClass(c) + ' drag-ghost';
@@ -1965,7 +2067,6 @@ function beginDragVisual(){
   document.body.appendChild(ghost);
   dragState.ghost = ghost;
   SFX.play('click');
-  // Подсветка зон
   if(dragState.type === 'hand' && c.type === 'minion'){
     document.getElementById('playerFront').classList.add('drop-valid');
     document.getElementById('playerBack').classList.add('drop-valid');
@@ -1981,9 +2082,9 @@ function onDragMove(e){
   dragState.lastX = e.clientX; dragState.lastY = e.clientY;
   if(!dragState.dragging){
     if(Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)){
-      cleanupDrag(); return; // горизонтальный скролл руки
+      cleanupDrag(); return;
     }
-    if(Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){
+    if(Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)){
       clearTimeout(dragState.timer);
       beginDragVisual();
     }
@@ -1994,7 +2095,6 @@ function onDragMove(e){
     dragState.ghost.style.left = e.clientX + 'px';
     dragState.ghost.style.top = e.clientY + 'px';
   }
-  // hover зон
   document.querySelectorAll('.drop-hover').forEach(el => el.classList.remove('drop-hover'));
   if(dragState.ghost) dragState.ghost.style.display = 'none';
   const under = document.elementFromPoint(e.clientX, e.clientY);
@@ -2010,7 +2110,7 @@ function onDragUp(e, move, up, cancel){
   clearTimeout(dragState.timer);
   if(!dragState.dragging){ cleanupDrag(); return; }
   e.preventDefault();
-  suppressClickUntil = Date.now() + 250;
+  suppressClickUntil = Date.now() + 350;
   const {cardId, type, idx, uid} = dragState;
   if(dragState.ghost) dragState.ghost.style.display = 'none';
   const under = document.elementFromPoint(e.clientX, e.clientY);
@@ -2023,9 +2123,9 @@ function onDragUp(e, move, up, cancel){
   const enemyHeroEl = under.closest('#enemyHero');
   const playerFrontEl = under.closest('#playerFront');
   const playerBackEl = under.closest('#playerBack');
+  const friendlyCardEl = under.closest('#playerFront [data-uid], #playerBack [data-uid]');
 
   if(type === 'board'){
-    // атака картой с поля
     if(enemyCardEl){
       const targetUid = Number(enemyCardEl.dataset.uid);
       B.selectedAttacker = allBoard('player').find(x => x.uid === uid) || null;
@@ -2042,19 +2142,29 @@ function onDragUp(e, move, up, cancel){
       let row = null;
       if(playerFrontEl) row = 'front';
       else if(playerBackEl) row = 'back';
-      else if(under.closest('.b-bottom')) row = placeRow;
-      if(row) playHandCard(idx, row);
+      else if(under.closest('.b-bottom') || under.closest('#battleField')) row = null; // авто
+      if(playerFrontEl || playerBackEl || under.closest('.b-bottom') || under.closest('#battleField')){
+        playHandCard(idx, row);
+      }
       return;
     }
-    // заклинание
     if(c.target === 'self'){
       playHandCard(idx);
-    } else if(enemyCardEl){
-      B.targeting = {handIdx:idx, cardId, targetType:c.target};
-      targetEnemyMinion(Number(enemyCardEl.dataset.uid));
-    } else if(enemyHeroEl || enemyZoneEl){
-      B.targeting = {handIdx:idx, cardId, targetType:c.target};
-      targetEnemyHero();
+    } else if(c.target === 'friendly'){
+      if(friendlyCardEl){
+        B.targeting = {handIdx:idx, cardId, targetType:c.target};
+        targetFriendlyMinion(Number(friendlyCardEl.dataset.uid));
+      }
+    } else if(c.target === 'enemy'){
+      if(enemyCardEl){
+        B.targeting = {handIdx:idx, cardId, targetType:c.target};
+        targetEnemyMinion(Number(enemyCardEl.dataset.uid));
+      } else if(enemyHeroEl || enemyZoneEl){
+        B.targeting = {handIdx:idx, cardId, targetType:c.target};
+        targetEnemyHero();
+      }
+    } else {
+      playHandCard(idx);
     }
   }
 }
@@ -2110,8 +2220,8 @@ function winBattle(){
   updateTop();
   showEndScreen(true, subText, summary, [
     {label: isStory ? '📖 К сюжету' : '⚔️ Ещё бой', cls:'', onClick:()=>{
-      go(isStory ? 'story' : 'battle');
-      if(isStory && branchId) setTimeout(()=>openStoryBranch(branchId), 60);
+      if(isStory){ go('story'); if(branchId) setTimeout(()=>openStoryBranch(branchId), 80); }
+      else go('battle');
     }},
     {label: '🏠 В лагерь', cls:'outline', onClick:()=>go('home')}
   ]);
@@ -2126,12 +2236,10 @@ function loseBattle(){
   SFX.play('lose'); vibrate('heavy');
   updateTop();
   showEndScreen(false, 'Противник оказался сильнее в этот раз.', '+10 🪙 · +10 XP', [
-    {label: '⚔️ Попробовать снова', cls:'', onClick:()=>{
-      go('battle');
-    }},
+    {label: '⚔️ Попробовать снова', cls:'', onClick:()=>{ go('battle'); }},
     {label: wasStory ? '📖 К сюжету' : '🏠 В лагерь', cls:'outline', onClick:()=>{
       go(wasStory ? 'story' : 'home');
-      if(wasStory && branchId) setTimeout(()=>openStoryBranch(branchId), 60);
+      if(wasStory && branchId) setTimeout(()=>openStoryBranch(branchId), 80);
     }}
   ]);
 }
@@ -2144,7 +2252,7 @@ function fleeBattle(){
   SFX.play('lose');
   toast('Ты сдался');
   go(wasStory ? 'story' : 'battle');
-  if(wasStory && branchId) setTimeout(()=>openStoryBranch(branchId), 60);
+  if(wasStory && branchId) setTimeout(()=>openStoryBranch(branchId), 80);
 }
 function checkLevelUp(){
   let leveled = false;
@@ -2645,8 +2753,7 @@ function spinRoulette(color){
   if(rouletteSpinning) return;
   if(G.coins < currentBet){ SFX.play('error'); toast('Не хватает монет'); return; }
   G.coins -= currentBet; saveG(); updateTop(); renderCasino();
-  rouletteSpinning = true;
-  SFX.play('spin');
+  rouletteSpinning = true; SFX.play('spin');
   document.getElementById('rouletteRes').textContent = 'Крутим...';
   const r = Math.random();
   const resultColor = r < 0.47 ? 'red' : r < 0.94 ? 'black' : 'green';
@@ -2932,11 +3039,12 @@ function deleteCustomCard(id){
   delete CUSTOM_CARDS[id]; saveCustomCards(); rebuildCards();
   renderAdminModal(); toast('Карта удалена');
 }
-function adminAddCurrency(){
+function addCurrencyAdmin(){
   G.coins += 1000; G.records += 1000; G.gems += 100;
   SFX.play('coin'); saveG(); updateTop(); renderHome(); renderShopMain(); renderShopDecor(); renderCasino();
   toast('+1000 🪙 · +1000 💿 · +100 💎');
 }
+function adminAddCurrency(){ addCurrencyAdmin(); }
 
 /* ================== INIT & FRIEND LINK PARSE ================== */
 rebuildCards();
@@ -2959,7 +3067,6 @@ if(G.adminUnlocked) document.getElementById('adminFab').classList.add('show');
 if(!G.profile.ownedDecor) G.profile.ownedDecor = [];
 if(!G.profile.activeDecor) G.profile.activeDecor = {};
 
-// Проверка ссылки-приглашения ?friend=CODE или start_param friend_CODE
 (function checkInvite(){
   let friendCode = null;
   try{
