@@ -19,7 +19,6 @@
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);user-select:none;-webkit-user-select:none}
 body{background:linear-gradient(180deg,#69ccff 0%,#bfeaff 32%,#eef9ff 65%,#ffffff 100%)}
 .app{height:100dvh;display:flex;flex-direction:column;position:relative}
-/* SPLASH */
 #splashScreen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#38b6ff 0%,#0b63b8 55%,#04264e 100%);transition:opacity .55s,visibility .55s;padding:24px;text-align:center;overflow:hidden}
 #splashScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
 #splashCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -35,14 +34,12 @@ body{background:linear-gradient(180deg,#69ccff 0%,#bfeaff 32%,#eef9ff 65%,#fffff
 .splash-bar{width:230px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;margin-bottom:22px}
 .splash-bar i{display:block;height:100%;width:0;background:#fff;animation:loadBar 1.8s ease forwards}
 @keyframes loadBar{to{width:100%}}
-/* TOPBAR */
 .topbar{padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--border);flex-shrink:0;z-index:30}
 .logo{font-weight:900;font-size:18px;letter-spacing:1.2px;color:var(--navy);text-transform:uppercase;cursor:pointer;padding:2px 4px}
 .logo i{font-style:normal;color:var(--blue)}
 .wallet{display:flex;gap:5px;align-items:center}
 .pill{background:var(--panel2);border:1.5px solid var(--border);padding:4px 8px;border-radius:999px;font-size:12px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:4px}
 .mute-btn{background:#fff;border:1.5px solid var(--border);border-radius:999px;color:var(--navy);padding:4px 8px;font-size:13px;cursor:pointer}
-/* SCREENS */
 .screen{flex:1;overflow-y:auto;padding:12px 12px 96px;display:none;flex-direction:column;gap:10px}
 .screen > *{flex-shrink:0}
 .screen.active{display:flex;animation:screenIn .26s ease both}
@@ -98,7 +95,7 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .card .cname{font-size:9.5px;font-weight:900;line-height:1.1;color:var(--navy);padding:1px}
 .card .cclass{font-size:7.5px;color:var(--blue);text-transform:uppercase;letter-spacing:.4px;font-weight:800}
 .kw-row{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin-top:1px}
-.kw{font-size:5.5px;background:#e8f4ff;border:1px solid #bfe0ff;border-radius:4px;padding:0 3px;color:#0a5ca8;line-height:1.15;font-weight:700}
+.kw{font-size:5.5px;background:#f2f9ff;border:1px solid #bfe0ff;border-radius:4px;padding:0 3px;color:#0a5ca8;line-height:1.15;font-weight:800;cursor:pointer}
 .card .cstats{display:flex;justify-content:space-between;align-items:center;margin-top:2px;z-index:4;padding:0 1px}
 .card .atk,.card .hp{min-width:26px;height:20px;border-radius:11px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;box-shadow:0 2px 5px rgba(0,0,0,.12)}
 .card .atk{background:linear-gradient(135deg,#ffd166,#f59e0b);color:#3a2500}
@@ -117,7 +114,6 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .card.spell .spell-tag{font-size:7px;font-weight:900;text-transform:uppercase;color:#4f46e5;background:#e0e7ff;border-radius:5px;padding:1px 5px;display:inline-block;margin-top:2px}
 .card.spell .ctext{font-size:7px;color:#312e81;text-align:center;line-height:1.14;padding:2px;background:#f1f5ff;border-radius:5px;max-height:26px;overflow:hidden}
 .card.spell .spell-bottom{font-size:8px;color:#6366f1;font-weight:800}
-/* COLLECTION */
 .collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .owned-badge{position:absolute;top:30px;left:5px;background:var(--blue);color:#fff;font-size:9px;font-weight:900;padding:1px 5px;border-radius:6px;z-index:5}
 .new-badge{position:absolute;top:52px;left:5px;background:var(--green);color:#fff;font-size:8px;font-weight:900;padding:1px 4px;border-radius:5px;z-index:6}
@@ -126,66 +122,69 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 /* BATTLE */
 #battleLobby{padding:12px 12px 96px;overflow-y:auto;flex:1}
 #battleLobby > *{flex-shrink:0}
-#battleField{display:none;flex-direction:column;justify-content:space-between;height:100dvh;width:100%;overflow:hidden;background:linear-gradient(180deg,#8ad8ff 0%,#d7f1ff 35%,#f4fbff 68%,#ffffff 100%);padding:env(safe-area-inset-top) 5px env(safe-area-inset-bottom);position:relative}
+#battleField{display:none;flex-direction:column;justify-content:space-between;height:100dvh;width:100%;overflow:hidden;background:linear-gradient(180deg,#8ad8ff 0%,#d7f1ff 35%,#f4fbff 68%,#ffffff 100%);padding:env(safe-area-inset-top) 4px env(safe-area-inset-bottom);position:relative}
 #battleField.screen-shake{animation:fieldShake .34s ease}
 @keyframes fieldShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,2px)}80%{transform:translate(3px,-1px)}}
-.b-top{display:flex;align-items:center;gap:7px;padding:6px 8px;background:#fff;border-bottom:1.5px solid var(--border);border-radius:0 0 16px 16px;box-shadow:0 4px 12px rgba(15,86,140,.08);flex-shrink:0;position:relative;z-index:3;transition:box-shadow .2s,border-color .2s}
+.b-top{display:flex;align-items:center;gap:6px;padding:5px 7px;background:#fff;border-bottom:1.5px solid var(--border);border-radius:0 0 16px 16px;box-shadow:0 4px 12px rgba(15,86,140,.08);flex-shrink:0;position:relative;z-index:3;transition:box-shadow .2s,border-color .2s}
 .b-top.target-valid,.b-top.aim-valid{border-color:var(--blue);box-shadow:0 0 16px rgba(10,132,255,.35)}
-.b-avatar{width:38px;height:38px;border-radius:50%;background:#e3f4ff;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden}
+.b-avatar{width:36px;height:36px;border-radius:50%;background:#e3f4ff;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;overflow:hidden}
 .b-info{flex:1;min-width:0}
-.b-name{font-size:13px;font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-name{font-size:12.5px;font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b-hp-row{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);font-weight:800;margin-top:1px}
-.b-mana{background:#e8f4ff;border:1.5px solid #9cd3ff;border-radius:10px;padding:4px 8px;font-size:12px;font-weight:900;color:var(--blue);text-align:center}
-.b-deck-mini{font-size:9px;color:var(--dim);text-align:right;line-height:1.25;font-weight:700}
-.flee-mini{background:#fff2f5;border:1px solid #ffc2ce;color:#d81b60;border-radius:9px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer}
-.b-row{display:flex;justify-content:center;align-items:center;gap:5px;min-height:78px;max-height:82px;padding:2px 4px;flex-shrink:0;transition:box-shadow .2s,background .2s;border-radius:12px}
+.b-mana{background:#e8f4ff;border:1.5px solid #9cd3ff;border-radius:10px;padding:3px 7px;font-size:11.5px;font-weight:900;color:var(--blue);text-align:center}
+.b-deck-mini{font-size:8.5px;color:var(--dim);text-align:right;line-height:1.25;font-weight:700;cursor:pointer}
+.flee-mini{background:#fff2f5;border:1px solid #ffc2ce;color:#d81b60;border-radius:9px;padding:4px 7px;font-size:12px;font-weight:800;cursor:pointer}
+.b-row{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;min-height:82px;max-height:88px;padding:2px 3px;flex-shrink:0;transition:box-shadow .2s,background .2s;border-radius:12px}
 .b-row.drop-valid{background:rgba(10,132,255,.08);box-shadow:inset 0 0 14px rgba(10,132,255,.22)}
 .b-row.drop-hover{background:rgba(10,132,255,.18);box-shadow:inset 0 0 20px rgba(10,132,255,.45)}
-.b-slot{width:29%;max-width:84px;height:74px;border-radius:11px;background:rgba(255,255,255,.55);border:1.5px dashed #a8d4f5;display:flex;position:relative}
-.b-slot .card{width:100%;height:100%;aspect-ratio:auto;padding:2px;border-radius:10px;animation:summonPop .42s cubic-bezier(.18,1.45,.4,1) both;touch-action:none}
-.b-slot .card .card-art{height:40%;border-radius:6px}
-.b-slot .card .card-art .emoji{font-size:18px}
-.b-slot .card .cost{width:18px;height:18px;font-size:10px;top:2px;left:2px}
+.b-slot{width:100%;height:78px;border-radius:9px;background:rgba(255,255,255,.55);border:1.5px dashed #a8d4f5;display:flex;position:relative}
+.b-slot .card{width:100%;height:100%;aspect-ratio:auto;padding:2px;border-radius:9px;animation:summonPop .42s cubic-bezier(.18,1.45,.4,1) both;touch-action:none}
+.b-slot .card .card-art{height:36%;border-radius:5px}
+.b-slot .card .card-art .emoji{font-size:15px}
+.b-slot .card .cost{width:16px;height:16px;font-size:9px;top:1px;left:1px}
 .b-slot .card .rar-gem,.b-slot .card .cclass,.b-slot .card .ctext,.b-slot .card .spell-tag,.b-slot .card .spell-bottom,.b-slot .card .kw-row{display:none}
-.b-slot .card .cname{font-size:7px;padding:1px}
-.b-slot .card .atk,.b-slot .card .hp{min-width:22px;height:17px;font-size:9.5px;padding:0 3px}
-.b-slot .card .taunt{font-size:11px;top:20px;right:2px}
-.b-slot .card .cleave-tag{font-size:6px;top:20px;left:2px;padding:1px 3px}
-.b-slot .card.selected{border-color:var(--blue);transform:translateY(-5px) scale(1.06);box-shadow:0 0 16px rgba(10,132,255,.65);z-index:6}
-.b-slot .card.rdy{border-color:#f59e0b;box-shadow:0 0 16px rgba(245,158,11,.55);animation:readyPulse 1.4s infinite}
-@keyframes readyPulse{0%,100%{box-shadow:0 0 8px rgba(245,158,11,.4)}50%{box-shadow:0 0 18px rgba(245,158,11,.85)}}
+.b-slot .card .cname{font-size:5.8px;padding:0;line-height:1.05}
+.b-slot .card .atk,.b-slot .card .hp{min-width:19px;height:15px;font-size:8.5px;padding:0 2px;border-radius:8px}
+.b-slot .card .taunt{font-size:9px;top:17px;right:1px}
+.b-slot .card .cleave-tag{font-size:5px;top:17px;left:1px;padding:0 2px}
+.b-slot .card.selected{border-color:var(--blue);transform:translateY(-4px) scale(1.05);box-shadow:0 0 14px rgba(10,132,255,.65);z-index:6}
+.b-slot .card.rdy{border-color:#f59e0b;box-shadow:0 0 14px rgba(245,158,11,.55);animation:readyPulse 1.4s infinite}
+@keyframes readyPulse{0%,100%{box-shadow:0 0 7px rgba(245,158,11,.4)}50%{box-shadow:0 0 15px rgba(245,158,11,.85)}}
 .b-slot .card.spent{opacity:.75;filter:saturate(.7)}
-.b-slot .card.taunt-active{box-shadow:0 0 12px rgba(10,132,255,.45)}
-.b-slot .card.rdy .atk{box-shadow:0 0 0 2px #fff,0 0 8px #f59e0b}
+.b-slot .card.taunt-active{box-shadow:0 0 10px rgba(10,132,255,.45)}
+.b-slot .card.rdy .atk{box-shadow:0 0 0 2px #fff,0 0 7px #f59e0b}
 .b-slot .card.target-valid,.b-slot .card.aim-valid{border-color:var(--blue);cursor:pointer;animation:pulseTarget .85s infinite}
 .b-slot .card.aim-invalid{opacity:.3;filter:grayscale(.7)}
-.b-slot .card.aim-hover{transform:scale(1.08);box-shadow:0 0 20px #0a84ff!important}
-.b-status{position:absolute;top:2px;right:2px;display:flex;flex-wrap:wrap;gap:1px;max-width:42px;justify-content:flex-end;z-index:7;font-size:8px;pointer-events:none}
-.b-status span{background:#fff;border:1px solid var(--border);border-radius:4px;padding:0 2px;line-height:1.15;color:var(--navy)}
-.ready-badge{position:absolute;bottom:2px;right:2px;font-size:11px;z-index:7;filter:drop-shadow(0 0 4px #f59e0b);animation:readyPulse 1.2s infinite}
-.remove-mini{position:absolute;top:2px;left:22px;width:17px;height:17px;border-radius:50%;background:#ef476f;border:1.5px solid #fff;color:#fff;font-size:9px;font-weight:900;z-index:14;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.2)}
-.b-center{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;margin:1px 0;background:rgba(255,255,255,.75);border-top:1px solid var(--border);border-bottom:1px solid var(--border);min-height:28px;flex-shrink:0}
-.b-hint{font-size:10.5px;font-weight:800;color:var(--navy2);text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.turn-timer{font-size:10.5px;font-weight:900;color:var(--blue);background:#fff;border:1px solid var(--border);border-radius:8px;padding:1px 6px;min-width:34px;text-align:center}
-.b-log{font-size:9.5px;color:var(--dim);max-width:32%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.log-btn{background:#fff;border:1px solid var(--border);color:var(--blue);border-radius:8px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:800}
-.b-bottom{display:flex;flex-direction:column;flex-shrink:0;background:#fff;border-top:1.5px solid var(--border);border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(15,86,140,.1);padding:5px 6px 5px;position:relative}
-.b-player-bar{display:flex;align-items:center;gap:7px;padding-bottom:2px}
-.b-player-bar .b-avatar{border-color:var(--blue);width:32px;height:32px;font-size:17px}
-.b-player-bar .b-name{font-size:12px}
-.end-turn-btn{padding:8px 11px;font-size:11.5px;font-weight:900;text-transform:uppercase;border-radius:12px;min-width:78px;min-height:36px}
-.hand-info{font-size:9.5px;color:var(--dim);text-align:right;padding:1px 8px 0;font-weight:700}
-.b-hand{display:flex;align-items:flex-end;gap:7px;height:146px;padding:12px 8px 2px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;justify-content:flex-start;touch-action:pan-x;mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+.b-slot .card.aim-hover{transform:scale(1.06);box-shadow:0 0 18px #0a84ff!important}
+.b-status{position:absolute;top:1px;right:1px;display:flex;flex-wrap:wrap;gap:1px;max-width:32px;justify-content:flex-end;z-index:7;font-size:7px;pointer-events:none}
+.b-status span{background:#fff;border:1px solid var(--border);border-radius:3px;padding:0 1px;line-height:1.1;color:var(--navy)}
+.ready-badge{position:absolute;bottom:1px;right:1px;font-size:9px;z-index:7;animation:readyPulse 1.2s infinite}
+.remove-mini{position:absolute;top:1px;left:18px;width:14px;height:14px;border-radius:50%;background:#ef476f;border:1px solid #fff;color:#fff;font-size:8px;font-weight:900;z-index:14;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.b-center{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 6px;margin:1px 0;background:rgba(255,255,255,.8);border-top:1px solid var(--border);border-bottom:1px solid var(--border);min-height:28px;flex-shrink:0}
+.b-hint{font-size:10px;font-weight:800;color:var(--navy2);text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turn-timer{font-size:10px;font-weight:900;color:var(--blue);background:#fff;border:1px solid var(--border);border-radius:8px;padding:1px 5px;min-width:30px;text-align:center}
+.b-log{font-size:9px;color:var(--dim);max-width:26%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log-btn{background:#fff;border:1px solid var(--border);color:var(--blue);border-radius:8px;padding:2px 6px;font-size:10.5px;cursor:pointer;font-weight:800}
+.b-bottom{display:flex;flex-direction:column;flex-shrink:0;background:#fff;border-top:1.5px solid var(--border);border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(15,86,140,.1);padding:4px 5px 4px;position:relative}
+.b-player-bar{display:flex;align-items:center;gap:6px;padding-bottom:2px}
+.b-player-bar .b-avatar{border-color:var(--blue);width:30px;height:30px;font-size:16px}
+.b-player-bar .b-name{font-size:11.5px}
+.end-turn-btn{padding:7px 10px;font-size:11px;font-weight:900;text-transform:uppercase;border-radius:12px;min-width:70px;min-height:34px}
+.b-deck-row{display:flex;align-items:center;gap:5px;padding:1px 4px 3px;flex-wrap:wrap}
+.deck-pill-btn{background:#f2f9ff;border:1.5px solid var(--border);border-radius:9px;padding:3px 7px;font-size:9.5px;font-weight:800;color:var(--navy2);cursor:pointer}
+.deck-pill-btn.recycle{box-shadow:0 0 10px rgba(56,182,255,.65);background:#e0f4ff;border-color:var(--blue)}
+.hand-info{font-size:9px;color:var(--dim);text-align:right;padding:0 8px 0;font-weight:700}
+.b-hand{display:flex;align-items:flex-end;gap:6px;height:138px;padding:10px 7px 2px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;justify-content:flex-start;touch-action:pan-x;mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
 .b-hand::-webkit-scrollbar{display:none}
-.b-hand .card{width:88px;height:122px;flex-shrink:0;aspect-ratio:auto;padding:4px 3px 3px;touch-action:pan-x}
-.b-hand .card .card-art{height:40%}
-.b-hand .card .card-art .emoji{font-size:22px}
-.b-hand .card .cname{font-size:8px}
-.b-hand .card .cclass{font-size:6px}
-.b-hand .card .cost{width:19px;height:19px;font-size:10.5px}
-.b-hand .card .atk,.b-hand .card .hp{min-width:23px;height:18px;font-size:9.5px;padding:0 3px}
+.b-hand .card{width:84px;height:116px;flex-shrink:0;aspect-ratio:auto;padding:4px 3px 3px;touch-action:pan-x}
+.b-hand .card .card-art{height:38%}
+.b-hand .card .card-art .emoji{font-size:20px}
+.b-hand .card .cname{font-size:7.5px}
+.b-hand .card .cclass{font-size:5.5px}
+.b-hand .card .cost{width:18px;height:18px;font-size:10px}
+.b-hand .card .atk,.b-hand .card .hp{min-width:21px;height:17px;font-size:9px;padding:0 2px}
 .b-hand .card.playable{border-color:var(--blue);animation:handPulse 1.4s infinite}
-.b-hand .card.selected{transform:translateY(-14px) scale(1.07);z-index:10;border-color:var(--blue);box-shadow:0 0 18px rgba(10,132,255,.55)}
+.b-hand .card.selected{transform:translateY(-13px) scale(1.06);z-index:10;border-color:var(--blue);box-shadow:0 0 18px rgba(10,132,255,.55)}
 @keyframes handPulse{0%,100%{box-shadow:0 2px 8px rgba(15,86,140,.1)}50%{box-shadow:0 0 12px rgba(10,132,255,.4)}}
 @keyframes pulseTarget{0%,100%{box-shadow:0 0 6px rgba(10,132,255,.4)}50%{box-shadow:0 0 18px rgba(10,132,255,.85)}}
 @keyframes summonPop{0%{transform:scale(.22) rotate(-12deg) translateY(20px);opacity:0}65%{transform:scale(1.1) rotate(2deg) translateY(-4px);opacity:1}100%{transform:scale(1);opacity:1}}
@@ -194,8 +193,8 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .anim-hit{animation:hitShake .44s ease}
 @keyframes deathFade{0%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(.15) rotate(24deg) translateY(12px);opacity:0}}
 .anim-death{animation:deathFade .5s ease forwards}
-@keyframes lungeUp{0%{transform:translateY(0) scale(1)}42%{transform:translateY(-20px) scale(1.15);box-shadow:0 12px 20px rgba(10,132,255,.35)}100%{transform:translateY(0) scale(1)}}
-@keyframes lungeDown{0%{transform:translateY(0) scale(1)}42%{transform:translateY(20px) scale(1.15);box-shadow:0 12px 20px rgba(10,132,255,.35)}100%{transform:translateY(0) scale(1)}}
+@keyframes lungeUp{0%{transform:translateY(0) scale(1)}42%{transform:translateY(-18px) scale(1.12);box-shadow:0 10px 18px rgba(10,132,255,.35)}100%{transform:translateY(0) scale(1)}}
+@keyframes lungeDown{0%{transform:translateY(0) scale(1)}42%{transform:translateY(18px) scale(1.12);box-shadow:0 10px 18px rgba(10,132,255,.35)}100%{transform:translateY(0) scale(1)}}
 .anim-lunge-up{animation:lungeUp .32s ease;z-index:12}
 .anim-lunge-down{animation:lungeDown .32s ease;z-index:12}
 /* FX */
@@ -211,29 +210,37 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .float-heal{position:fixed;font-weight:900;font-size:25px;color:#059669;pointer-events:none;text-shadow:0 2px 0 #fff;animation:floatUp 1s ease forwards;z-index:300}
 .float-buff{position:fixed;font-weight:900;font-size:20px;color:#d97706;pointer-events:none;text-shadow:0 2px 0 #fff;animation:floatUp 1s ease forwards;z-index:300}
 @keyframes floatUp{0%{opacity:1;transform:translate(-50%,0) scale(.6)}30%{transform:translate(-50%,-22px) scale(1.25)}75%{transform:translate(-50%,-42px) scale(1);opacity:1}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
-.turn-banner{position:fixed;top:38%;left:50%;transform:translate(-50%,-50%) scale(.65);background:linear-gradient(135deg,#27aaff,#0a70e0);border:2.5px solid #fff;padding:11px 26px;border-radius:16px;font-size:19px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#fff;box-shadow:0 12px 30px rgba(10,100,200,.35);z-index:250;pointer-events:none;opacity:0}
+.turn-banner{position:fixed;top:38%;left:50%;transform:translate(-50%,-50%) scale(.65);background:linear-gradient(135deg,#27aaff,#0a70e0);border:2.5px solid #fff;padding:10px 24px;border-radius:16px;font-size:18px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#fff;box-shadow:0 12px 30px rgba(10,100,200,.35);z-index:250;pointer-events:none;opacity:0}
 .turn-banner.show{animation:bannerShow 1.05s ease forwards}
 @keyframes bannerShow{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
-.slash{position:fixed;width:100px;height:14px;border-radius:50%;pointer-events:none;z-index:295;animation:slashAnim .36s ease forwards}
-@keyframes slashAnim{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot)) scaleX(.2)}30%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot)) scaleX(1.2)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot)) scaleX(1.5) translateX(26px)}}
+.slash{position:fixed;width:90px;height:13px;border-radius:50%;pointer-events:none;z-index:295;animation:slashAnim .36s ease forwards}
+@keyframes slashAnim{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot)) scaleX(.2)}30%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot)) scaleX(1.2)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot)) scaleX(1.5) translateX(24px)}}
 .spark2{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:296;animation:spark2Fly .6s ease-out forwards}
 @keyframes spark2Fly{0%{transform:translate(-50%,-50%) scale(1.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.1);opacity:0}}
 .spell-cast-layer{position:fixed;inset:0;pointer-events:none;z-index:320;overflow:hidden}
-.spell-cast-card{position:absolute;left:50%;top:44%;width:120px;height:170px;aspect-ratio:auto;transform:translate(-50%,-50%) scale(.25) translateY(150px) rotate(-18deg);opacity:0;border-radius:16px;padding:8px 6px;transition:transform .28s cubic-bezier(.16,1.35,.4,1),opacity .16s;box-shadow:0 0 44px rgba(56,182,255,.85),0 18px 40px rgba(0,0,0,.2)}
-.spell-cast-card.fly{transform:translate(-50%,-50%) scale(1.42) translateY(0) rotate(0);opacity:1}
-.spell-cast-card.burst{transition:transform .24s ease-out,opacity .24s;transform:translate(-50%,-50%) scale(1.95) rotate(7deg);opacity:0}
+.spell-cast-card{position:absolute;left:50%;top:44%;width:110px;height:156px;aspect-ratio:auto;transform:translate(-50%,-50%) scale(.25) translateY(140px) rotate(-18deg);opacity:0;border-radius:16px;padding:7px 5px;transition:transform .28s cubic-bezier(.16,1.35,.4,1),opacity .16s;box-shadow:0 0 44px rgba(56,182,255,.85),0 18px 40px rgba(0,0,0,.2)}
+.spell-cast-card.fly{transform:translate(-50%,-50%) scale(1.38) translateY(0) rotate(0);opacity:1}
+.spell-cast-card.burst{transition:transform .24s ease-out,opacity .24s;transform:translate(-50%,-50%) scale(1.9) rotate(7deg);opacity:0}
 .spell-flash{position:absolute;left:50%;top:44%;width:40px;height:40px;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;background:radial-gradient(circle,#fff 0%,#8fe3ff 40%,rgba(56,182,255,0) 70%)}
 .spell-flash.go{animation:spellFlash .5s ease-out forwards}
 @keyframes spellFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1;transform:translate(-50%,-50%) scale(9)}100%{opacity:0;transform:translate(-50%,-50%) scale(14)}}
-.spell-ring{position:absolute;left:50%;top:44%;width:100px;height:100px;border-radius:50%;border:3px solid #38b6ff;box-shadow:0 0 20px #38b6ff;transform:translate(-50%,-50%) scale(.3);animation:spellRing .62s ease-out forwards}
+.spell-ring{position:absolute;left:50%;top:44%;width:90px;height:90px;border-radius:50%;border:3px solid #38b6ff;box-shadow:0 0 20px #38b6ff;transform:translate(-50%,-50%) scale(.3);animation:spellRing .62s ease-out forwards}
 @keyframes spellRing{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(3.6);opacity:0}}
-.drag-ghost{position:fixed;z-index:999;width:96px;height:134px;pointer-events:none;transform:translate(-50%,-108%) scale(1.08) rotate(-4deg);filter:drop-shadow(0 14px 20px rgba(10,60,110,.3));opacity:.96;aspect-ratio:auto}
+.screen-spell-flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,rgba(127,231,255,.35),transparent 62%);pointer-events:none;z-index:318;animation:spellScreenFlash .45s ease forwards}
+@keyframes spellScreenFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.rune-circle{position:fixed;width:110px;height:110px;border-radius:50%;border:3px dashed #38b6ff;transform:translate(-50%,-50%);pointer-events:none;z-index:292;animation:runeSpin .9s linear forwards;box-shadow:0 0 22px rgba(56,182,255,.6),inset 0 0 18px rgba(56,182,255,.35)}
+@keyframes runeSpin{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35) rotate(180deg)}}
+.spell-beam{position:fixed;height:6px;border-radius:3px;transform-origin:0 50%;pointer-events:none;z-index:291;opacity:0;animation:beamFlash .36s ease forwards;filter:drop-shadow(0 0 10px #39b5ff)}
+@keyframes beamFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.ice-shard{position:fixed;width:7px;height:16px;background:linear-gradient(180deg,#fff,#38b6ff);clip-path:polygon(50% 0,100% 100%,0 100%);pointer-events:none;z-index:293;animation:shardFly .65s ease-out forwards;filter:drop-shadow(0 0 6px #7fe7ff)}
+@keyframes shardFly{0%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot)) scale(1.2)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(calc(var(--rot) + 120deg)) scale(.2)}}
+.drag-ghost{position:fixed;z-index:999;width:92px;height:128px;pointer-events:none;transform:translate(-50%,-108%) scale(1.08) rotate(-4deg);filter:drop-shadow(0 14px 20px rgba(10,60,110,.3));opacity:.96;aspect-ratio:auto}
+.draw-fly{position:fixed;z-index:400;pointer-events:none;width:34px;height:44px;border-radius:8px;background:linear-gradient(180deg,#fff,#bfeaff);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--blue);box-shadow:0 4px 12px rgba(10,100,180,.35);transition:transform .42s cubic-bezier(.2,.8,.3,1),opacity .42s;opacity:1}
 /* NAV */
 .nav{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);background:#fff;border:1.5px solid var(--border);border-radius:22px;display:grid;grid-template-columns:repeat(6,1fr);padding:6px;z-index:50;box-shadow:0 8px 28px rgba(15,86,140,.16)}
 .nav button{background:none;border:none;color:var(--dim);font-size:8.5px;font-weight:800;padding:6px 1px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav button .ico{font-size:18px;line-height:1}
 .nav button.active{background:#e4f4ff;color:var(--blue)}
-/* COMMON */
 .enemy-pick{display:flex;align-items:center;gap:11px;padding:12px;background:#fff;border:1.5px solid var(--border);border-radius:16px;cursor:pointer;box-shadow:var(--shadow-sm);transition:.12s}
 .enemy-pick:active{transform:scale(.98)}
 .enemy-pick .avatar{font-size:25px;width:44px;height:44px;border-radius:50%;background:#e4f4ff;border:2px solid #9cd3ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
@@ -257,7 +264,6 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .quest-title{font-size:12.5px;font-weight:800}
 .quest-desc{font-size:10.5px;color:var(--dim)}
 .quest-reward{font-size:10.5px;color:#d97706;font-weight:800}
-/* MODAL */
 .modal{position:fixed;inset:0;background:rgba(8,35,65,.55);backdrop-filter:blur(6px);z-index:150;display:none;align-items:center;justify-content:center;padding:13px}
 .modal.show{display:flex}
 .modal-box{width:100%;max-width:430px;background:#fff;border:1.5px solid var(--border);border-radius:22px;padding:18px;max-height:88vh;overflow-y:auto;animation:pop .24s ease;box-shadow:0 20px 50px rgba(8,40,80,.28)}
@@ -269,26 +275,21 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .mulligan-grid .card{width:100%;aspect-ratio:3/4.35}
 .toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:400;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px rgba(8,40,80,.25)}
 .toast.show{opacity:1}
-/* END SCREEN */
 #endScreen{position:fixed;inset:0;z-index:900;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:linear-gradient(180deg,#58c2ff 0%,#e8f7ff 60%,#fff 100%);overflow:hidden}
 #endScreen.show{display:flex;animation:endFade .3s ease both}
 @keyframes endFade{from{opacity:0}to{opacity:1}}
 .end-rays{position:absolute;width:140vmax;height:140vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.35) 0deg 12deg,transparent 12deg 24deg);animation:spinRays 16s linear infinite;pointer-events:none}
 @keyframes spinRays{to{transform:rotate(360deg)}}
 .end-title{position:relative;font-size:42px;font-weight:900;letter-spacing:2px;text-transform:uppercase;animation:endPop .45s cubic-bezier(.2,1.5,.4,1) both;color:var(--navy);text-shadow:0 4px 18px rgba(255,255,255,.8)}
-.end-title.win{color:#0284c7}
-.end-title.lose{color:#e11d48}
+.end-title.win{color:#0284c7}.end-title.lose{color:#e11d48}
 @keyframes endPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .end-sub{position:relative;font-size:13px;color:var(--navy2);margin:8px 0 14px;font-weight:600}
 .end-reward{position:relative;font-size:16px;font-weight:900;color:var(--navy);background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:11px 18px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
 .end-btns{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;max-width:300px}
-/* STORY */
 .story-node{display:flex;align-items:center;gap:11px;padding:11px;background:#fff;border:1.5px solid var(--border);border-radius:16px;cursor:pointer;box-shadow:var(--shadow-sm)}
-.story-node.done{opacity:.6}
-.story-node.locked{opacity:.4;pointer-events:none}
+.story-node.done{opacity:.6}.story-node.locked{opacity:.4;pointer-events:none}
 .story-node.current{border-color:var(--blue);box-shadow:0 0 0 2px rgba(10,132,255,.2)}
 .dialog-line{font-size:13px;line-height:1.4;color:var(--navy);margin-bottom:7px;padding:9px 12px;background:#f2f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0}
-/* CASE MODAL */
 #caseModal{position:fixed;inset:0;z-index:920;display:none;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#2faeff,#0a5cba 55%,#042a5c);overflow:hidden;padding:18px}
 #caseModal.show{display:flex;animation:endFade .3s ease both}
 .case-rays{position:absolute;width:140vmax;height:140vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.14) 0deg 8deg,transparent 8deg 16deg);animation:spinRays 12s linear infinite;pointer-events:none}
@@ -300,20 +301,16 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .case-reel-item .cost{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:11.5px;display:flex;align-items:center;justify-content:center}
 .case-reel-item .emoji{font-size:34px;margin-top:8px}
 .case-reel-item .cname{font-size:8.5px;font-weight:900;text-align:center;margin-top:5px;line-height:1.1}
-.case-reel-item.rare{border-color:#38b6ff}
-.case-reel-item.epic{border-color:#8b5cf6}
-.case-reel-item.legendary{border-color:#f59e0b;box-shadow:0 0 18px rgba(245,158,11,.65)}
+.case-reel-item.rare{border-color:#38b6ff}.case-reel-item.epic{border-color:#8b5cf6}.case-reel-item.legendary{border-color:#f59e0b;box-shadow:0 0 18px rgba(245,158,11,.65)}
 .case-marker{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 14px #fff;z-index:5;transform:translateX(-50%)}
 .case-marker::before,.case-marker::after{content:'';position:absolute;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent}
-.case-marker::before{top:0;border-top:10px solid #fff}
-.case-marker::after{bottom:0;border-bottom:10px solid #fff}
+.case-marker::before{top:0;border-top:10px solid #fff}.case-marker::after{bottom:0;border-bottom:10px solid #fff}
 .case-bottom{margin-top:14px;z-index:2;text-align:center;width:100%;max-width:540px}
 .case-results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:38vh;overflow-y:auto;padding:4px}
 .case-result-card{animation:casePop .5s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes casePop{0%{transform:scale(.2) rotate(-12deg);opacity:0}70%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:scale(1);opacity:1}}
 .ice-particle{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:930;animation:iceFly .9s ease-out forwards}
 @keyframes iceFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.1)}}
-/* PROFILE */
 .avatar-lg{width:78px;height:78px;border-radius:50%;background:#e4f4ff;border:3px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;overflow:hidden;flex-shrink:0}
 .avatar-lg img{width:100%;height:100%;object-fit:cover}
 .avatar-wrap{position:relative;display:inline-flex}
@@ -322,13 +319,13 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .avatar-wrap .verified-ico{position:absolute;bottom:2px;right:2px;background:#1d7dff;color:#fff;width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;border:2px solid #fff}
 .profile-bg-crimson{background:linear-gradient(160deg,#e0f4ff,#fff)!important;border-color:#9cd3ff!important}
 .title-legend{display:inline-block;margin-top:3px;font-size:9.5px;font-weight:900;text-transform:uppercase;color:#3a2500;background:linear-gradient(135deg,#ffd166,#f59e0b);padding:2px 8px;border-radius:6px}
-.tabs{display:flex;gap:5px;margin-bottom:2px;background:#fff;padding:4px;border-radius:14px;border:1.5px solid var(--border)}
-.tabs button{flex:1;padding:8px 5px;font-size:10.5px;font-weight:900;text-transform:uppercase;border-radius:10px;border:none;background:transparent;color:var(--dim);cursor:pointer}
+.tabs{display:flex;gap:4px;margin-bottom:2px;background:#fff;padding:4px;border-radius:14px;border:1.5px solid var(--border)}
+.tabs button{flex:1;padding:7px 3px;font-size:9.5px;font-weight:900;text-transform:uppercase;border-radius:10px;border:none;background:transparent;color:var(--dim);cursor:pointer}
 .tabs button.active{background:linear-gradient(135deg,#27aaff,#0a70e0);color:#fff}
 .friend-row{display:flex;align-items:center;gap:9px;padding:10px;background:#fff;border:1.5px solid var(--border);border-radius:15px;box-shadow:var(--shadow-sm)}
 .friend-row .f-avatar{width:38px;height:38px;border-radius:50%;background:#e4f4ff;border:2px solid #9cd3ff;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;overflow:hidden}
 .friend-row .f-avatar img{width:100%;height:100%;object-fit:cover}
-.chat-box{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:#f2f9ff;border-radius:12px;border:1px solid var(--border);margin-bottom:8px}
+.chat-box{height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:#f2f9ff;border-radius:12px;border:1px solid var(--border);margin-bottom:8px}
 .msg{max-width:78%;padding:7px 11px;border-radius:14px;font-size:12px;line-height:1.3;word-break:break-word}
 .msg.me{align-self:flex-end;background:linear-gradient(135deg,#27aaff,#0a70e0);color:#fff;border-bottom-right-radius:4px}
 .msg.them{align-self:flex-start;background:#fff;border:1px solid var(--border);color:var(--navy);border-bottom-left-radius:4px}
@@ -337,7 +334,6 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .clan-card{padding:13px;background:#fff;border:1.5px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm)}
 .clan-tag{display:inline-block;font-size:9.5px;font-weight:900;padding:2px 8px;border-radius:6px;background:#e4f4ff;border:1px solid #9cd3ff;color:var(--blue);margin-bottom:4px}
 .decor-item{display:flex;align-items:center;gap:10px;padding:10px;background:#fff;border:1.5px solid var(--border);border-radius:15px;box-shadow:var(--shadow-sm)}
-/* CASINO */
 .casino-table{background:#fff;border:2px solid var(--border);border-radius:18px;padding:15px;text-align:center;box-shadow:var(--shadow-sm)}
 .slot-reels{display:flex;justify-content:center;gap:10px;margin:12px 0}
 .slot-reel{width:68px;height:82px;border-radius:14px;background:#eaf6ff;border:2px solid #b6ddff;display:flex;align-items:center;justify-content:center;font-size:34px}
@@ -347,7 +343,6 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .rc-red{background:#27aaff}.rc-black{background:#173a5e}.rc-green{background:#10b981}
 .roulette-marker{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#0b2545;transform:translateX(-50%);z-index:2}
 .hilo-card{width:104px;height:144px;margin:10px auto;border-radius:16px;background:linear-gradient(160deg,#e0f4ff,#fff);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--navy);box-shadow:var(--shadow-sm)}
-/* ADMIN */
 .admin-fab{position:fixed;right:12px;bottom:84px;z-index:120;background:linear-gradient(135deg,#ffd166,#f59e0b);color:#3a2500;border:2px solid #fff;border-radius:14px;padding:9px 13px;font-weight:900;font-size:12px;box-shadow:0 6px 18px rgba(245,158,11,.4);cursor:pointer;display:none}
 .admin-fab.show{display:block}
 .field{margin-bottom:7px}
@@ -367,11 +362,16 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 .curve .cb span{font-size:7.5px;color:var(--dim)}
 .market-offer{display:flex;align-items:center;gap:8px;padding:9px;background:#fff;border:1.5px solid var(--border);border-radius:14px;margin-bottom:6px;box-shadow:var(--shadow-sm)}
 .market-offer .mini-card{width:52px;height:74px}
-/* ONBOARDING */
 .tut-dots{display:flex;justify-content:center;gap:6px;margin:10px 0}
 .tut-dots i{width:8px;height:8px;border-radius:50%;background:#cfe6f8;display:block}
 .tut-dots i.on{background:var(--blue);width:20px;border-radius:6px}
 .tut-icon{font-size:56px;text-align:center;margin:4px 0 8px}
+.search-spinner{width:56px;height:56px;border:5px solid #d4e9fa;border-top-color:#0a84ff;border-radius:50%;margin:0 auto;animation:spinSearch 1s linear infinite}
+@keyframes spinSearch{to{transform:rotate(360deg)}}
+.glossary-item{display:flex;gap:10px;align-items:flex-start;padding:9px;background:#f2f9ff;border:1.5px solid var(--border);border-radius:13px;margin-bottom:6px}
+.glossary-icon{font-size:22px;width:34px;text-align:center;flex-shrink:0}
+.global-chat-box{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:#f2f9ff;border-radius:12px;border:1px solid var(--border);margin-bottom:8px}
+.mode-tag{display:inline-block;font-size:9px;font-weight:900;padding:2px 7px;border-radius:6px;background:#e0f4ff;border:1px solid #9cd3ff;color:var(--blue);margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -429,9 +429,10 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
    <button class="btn gold" onclick="go('battle')" style="flex-direction:column;min-height:76px;gap:4px"><span style="font-size:22px">⚔️</span>Бой</button>
    <button class="btn outline" onclick="go('shop')" style="flex-direction:column;min-height:76px;gap:4px"><span style="font-size:22px">🎁</span>Кейсы</button>
    <button class="btn outline" onclick="openTutorial()" style="flex-direction:column;min-height:76px;gap:4px"><span style="font-size:22px">🎓</span>Обучение</button>
+   <button class="btn outline" onclick="openGlossary()" style="flex-direction:column;min-height:76px;gap:4px"><span style="font-size:22px">📖</span>Способности</button>
    <button class="btn outline" onclick="go('casino')" style="flex-direction:column;min-height:76px;gap:4px"><span style="font-size:22px">🎰</span>Казино</button>
-   <button class="btn outline" onclick="openMiniGame()" style="flex-direction:column;min-height:76px;gap:4px"><span style="font-size:22px">🥁</span>Tap Beat</button>
   </div>
+  <button class="btn outline" style="width:100%" onclick="openMiniGame()">🥁 Tap the Beat</button>
   <div class="section-title">Сезон и награды</div>
   <div class="panel" id="seasonPanel"></div>
   <div class="panel alt" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
@@ -459,18 +460,30 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
     <div class="enemy-pick" onclick="startBattle('medium')"><div class="avatar">🎤</div><div style="flex:1"><div style="font-weight:900;font-size:14.5px;color:var(--navy)">ЭМСИ РИПЕР (средний)</div><div style="font-size:11.5px;color:var(--dim)">450 HP · сбалансированная колода · +70 🪙</div></div><div style="width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">▶</div></div>
     <div class="enemy-pick" onclick="startBattle('hard')"><div class="avatar">👑</div><div style="flex:1"><div style="font-weight:900;font-size:14.5px;color:var(--navy)">ПРОДЮСЕР (сложный)</div><div style="font-size:11.5px;color:var(--dim)">600 HP · сильная колода · +120 🪙</div></div><div style="width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">▶</div></div>
    </div>
+   <div class="section-title">Особые режимы и поиск</div>
+   <button class="btn" style="width:100%;margin-bottom:8px" onclick="searchRandomBattle()">🌐 Найти случайного игрока</button>
+   <div class="grid2">
+    <button class="btn danger" onclick="startSpecialBattle('survival')">☠️ Дуэль на выживание</button>
+    <button class="btn violet" onclick="startSpecialBattle('manalottery')">🎲 Мана-лотерея</button>
+   </div>
   </div>
   <div id="battleField">
    <div class="b-top" id="enemyHero" onclick="heroClick()">
     <div class="b-avatar" id="enemyAvatar">🎧</div>
     <div class="b-info"><div class="b-name" id="enemyName">ДИДЖЕЙ БЛЭКАУТ</div><div class="b-hp-row"><span>HP</span><span id="enemyHpText">300/300</span></div><div class="bar" style="margin-top:2px"><i id="enemyHpBar" style="width:100%"></i></div></div>
-    <div class="b-deck-mini">Колода: <b id="enemyDeckCount">0</b><br>Рука: <b id="enemyHandCount">0</b></div>
+    <div class="b-deck-mini" onclick="event.stopPropagation();openDeckModal('enemy','deck')">Колода: <b id="enemyDeckCount">0</b> · Сброс: <b onclick="event.stopPropagation();openDeckModal('enemy','discard')" id="enemyDiscardCount">0</b><br>Рука: <b id="enemyHandCount">0</b></div>
     <div class="b-mana">⚡<b id="enemyMana">0/0</b></div>
     <button class="flee-mini" onclick="event.stopPropagation(); fleeBattle()">🏳️</button>
    </div>
    <div class="b-row" id="enemyBack" data-zone="enemyBack"></div>
    <div class="b-row" id="enemyFront" data-zone="enemyFront"></div>
-   <div class="b-center"><div class="b-hint" id="hint">Твой ход</div><div class="turn-timer" id="turnTimer">—</div><div class="b-log" id="log"></div><button class="log-btn" onclick="openBattleLog()">📜</button></div>
+   <div class="b-center">
+    <div class="b-hint" id="hint">Твой ход</div>
+    <div class="turn-timer" id="turnTimer">—</div>
+    <div class="b-log" id="log"></div>
+    <button class="log-btn" onclick="openGlossary()">📖</button>
+    <button class="log-btn" onclick="openBattleLog()">📜</button>
+   </div>
    <div class="b-row" id="playerFront" data-zone="playerFront"></div>
    <div class="b-row" id="playerBack" data-zone="playerBack"></div>
    <div class="b-bottom">
@@ -480,17 +493,22 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
      <div class="b-mana">⚡<b id="playerMana">0/0</b></div>
      <button class="btn end-turn-btn" id="endTurnBtn" onclick="endTurn()">Ход</button>
     </div>
-    <div class="hand-info" id="handInfo"></div>
+    <div class="b-deck-row">
+     <button class="deck-pill-btn" id="playerDeckBtn" onclick="openDeckModal('player','deck')">🂠 Колода: <b id="playerDeckCount">0</b></button>
+     <button class="deck-pill-btn" onclick="openDeckModal('player','discard')">🗑 Сброс: <b id="playerDiscardCount">0</b></button>
+     <span class="hand-info" id="handInfo" style="padding:0;margin-left:auto"></span>
+    </div>
     <div class="b-hand" id="hand"></div>
    </div>
   </div>
  </section>
  <section class="screen" id="screen-collection">
   <h2>Карты <span class="sub" id="collSub">0 / 20 артистов</span></h2>
-  <div class="row" style="gap:6px">
+  <div class="row" style="gap:6px;flex-wrap:wrap">
    <button class="btn small" id="subtabColl" onclick="switchCardTab('coll')">Коллекция</button>
    <button class="btn small outline" id="subtabCraft" onclick="switchCardTab('craft')">⚒️ Крафт</button>
    <button class="btn small outline" id="subtabDeck" onclick="switchCardTab('deck')">🃏 Колода</button>
+   <button class="btn small outline" onclick="openGlossary()">📖 Способности</button>
   </div>
   <div id="collView">
    <div class="panel alt" style="padding:10px"><div class="row" style="justify-content:space-between"><span style="font-size:11px;color:var(--dim)">Прогресс коллекции</span><b id="collProgressText" style="font-size:11.5px;color:var(--navy)">0/20</b></div><div class="bar" style="margin-top:5px"><i id="collProgressBar" style="width:0%"></i></div></div>
@@ -511,9 +529,17 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
   <div id="deckView" style="display:none"><div id="deckBuilder"></div></div>
  </section>
  <section class="screen" id="screen-profile">
-  <h2>Соцсеть <span class="sub">Профиль, друзья и кланы</span></h2>
-  <div class="tabs"><button id="tabProfileBtn" class="active" onclick="switchProfileTab('profile')">Профиль</button><button id="tabFriendsBtn" onclick="switchProfileTab('friends')">Друзья</button><button id="tabClansBtn" onclick="switchProfileTab('clans')">Кланы</button></div>
-  <div id="profileTabView"></div><div id="friendsTabView" style="display:none"></div><div id="clansTabView" style="display:none"></div>
+  <h2>Соцсеть <span class="sub">Профиль, друзья, кланы и общий чат</span></h2>
+  <div class="tabs">
+   <button id="tabProfileBtn" class="active" onclick="switchProfileTab('profile')">Профиль</button>
+   <button id="tabFriendsBtn" onclick="switchProfileTab('friends')">Друзья</button>
+   <button id="tabClansBtn" onclick="switchProfileTab('clans')">Кланы</button>
+   <button id="tabChatBtn" onclick="switchProfileTab('chat')">Чат</button>
+  </div>
+  <div id="profileTabView"></div>
+  <div id="friendsTabView" style="display:none"></div>
+  <div id="clansTabView" style="display:none"></div>
+  <div id="chatTabView" style="display:none"></div>
  </section>
  <section class="screen" id="screen-shop">
   <h2>Магазин <span class="sub">Кейсы, бусты, украшения и рынок</span></h2>
@@ -562,38 +588,60 @@ h2 .sub{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-t
 <script>
 const SFX={ctx:null,init(){if(!this.ctx){try{this.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()},tone(f,d=.12,t='sine',v=.1,delay=0,slide=null){if(!this.ctx||G.soundOff)return;const t0=this.ctx.currentTime+delay;const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(this.ctx.destination);o.start(t0);o.stop(t0+d+.02)},noise(d=.12,v=.12,delay=0){if(!this.ctx||G.soundOff)return;const t0=this.ctx.currentTime+delay;const b=this.ctx.createBuffer(1,this.ctx.sampleRate*d,this.ctx.sampleRate);const data=b.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;const s=this.ctx.createBufferSource();s.buffer=b;const g=this.ctx.createGain();g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(g);g.connect(this.ctx.destination);s.start(t0)},play(n){if(G.soundOff)return;this.init();if(!this.ctx)return;if(n==='click'){this.tone(620,.05,'triangle',.07)}else if(n==='open'){this.tone(440,.08,'sine',.07);this.tone(620,.1,'sine',.05,.05)}else if(n==='summon'){this.tone(220,.16,'sawtooth',.07,0,480)}else if(n==='attack'){this.noise(.11,.13);this.tone(520,.12,'sawtooth',.06,0,150)}else if(n==='hit'){this.noise(.14,.16);this.tone(120,.15,'square',.09,0,60)}else if(n==='cleave'){this.noise(.12,.12);this.noise(.12,.12,.09);this.tone(680,.22,'sawtooth',.06,0,130)}else if(n==='spell'){this.tone(340,.26,'sine',.07,0,1250);this.tone(920,.2,'triangle',.05,.12,1700)}else if(n==='heal'){this.tone(560,.14,'sine',.07);this.tone(700,.16,'sine',.07,.1)}else if(n==='coin'){this.tone(1040,.07,'square',.05);this.tone(1400,.09,'square',.05,.06)}else if(n==='error'){this.tone(170,.15,'sawtooth',.08,0,115)}else if(n==='spin'){this.tone(240,.07,'triangle',.05)}else if(n==='win'){this.tone(554,.15,'triangle',.09);this.tone(698,.15,'triangle',.09,.13);this.tone(831,.17,'triangle',.09,.26);this.tone(1108,.3,'triangle',.1,.4)}else if(n==='lose'){this.tone(350,.2,'sawtooth',.08,0,230);this.tone(230,.26,'sawtooth',.08,.2,115)}}};
 function toggleSound(){G.soundOff=!G.soundOff;saveG();document.getElementById('muteBtn').textContent=G.soundOff?'🔇':'🔊';if(!G.soundOff)SFX.play('click');toast(G.soundOff?'Звук выключен':'Звук включён')}
+/* KEYWORDS */
+const KEYWORDS_DEF={
+ 'Яд':'В начале хода цели наносит указанный урон и снимается.',
+ 'Щит':'Поглощает указанное количество урона до уменьшения HP.',
+ 'Провокация':'Враги обязаны атаковать это существо первым, если оно в переднем ряду.',
+ 'Рывок':'Может атаковать в тот же ход, когда вышел на стол.',
+ 'По ряду ×3':'При атаке наносит урон всем существам выбранного ряда (до 5 целей).',
+ 'Уклонение':'Не может быть выбран целью точечных заклинаний врага.',
+ 'Смертельный удар':'Уничтожает атакованное существо независимо от его HP.',
+ 'Вампиризм':'Урон, нанесённый атакой, восстанавливает герою столько же HP.',
+ 'Бешенство':'После получения урона и выживания получает +атаку.',
+ 'Синергия':'Если на столе есть союзное существо того же архетипа, получает бонус при входе.',
+ 'Добор':'При входе берёт указанное количество карт из колоды.',
+ 'Двойной удар':'Атакует дважды за ход.'
+};
+const KW_META={
+ 'Яд':{icon:'☠️',color:'#16a34a'},'Щит':{icon:'🔰',color:'#0284c7'},'Провокация':{icon:'🛡️',color:'#d97706'},
+ 'Рывок':{icon:'⚡',color:'#0a84ff'},'По ряду ×3':{icon:'⋮3',color:'#7c3aed'},'Уклонение':{icon:'👻',color:'#64748b'},
+ 'Смертельный удар':{icon:'💀',color:'#be123c'},'Вампиризм':{icon:'🩸',color:'#dc2626'},'Бешенство':{icon:'😡',color:'#ea580c'},
+ 'Синергия':{icon:'✨',color:'#0891b2'},'Добор':{icon:'🃏',color:'#2563eb'},'Двойной удар':{icon:'⚔️⚔️',color:'#b45309'}
+};
+/* NEW 20 ARTISTS + SPELLS */
 const BASE_CARDS={
- vhs_kid:{id:'vhs_kid',name:'ВХС КИД',cls:'ПРОДЮСЕР',arch:'producer',emoji:'📼',type:'minion',rarity:'common',cost:1,atk:15,hp:20,keywords:['Синергия'],synergy:{arch:'producer',atk:15,hp:15},text:'При входе: если есть другой ПРОДЮСЕР, получает +15/+15.',bio:'ВХС КИД — молодой продюсер из спальни, режет лупы на кассетах. Способность «Синергия»: если на столе уже есть союзный ПРОДЮСЕР, карта усиливается на +15/+15.'},
- ssshhh:{id:'ssshhh',name:'ШШШИИТТ!',cls:'ДРИЛЛ',arch:'drill',emoji:'🕷️',type:'minion',rarity:'common',cost:2,atk:20,hp:25,keywords:['Яд'],battlecry:{type:'selfAtk',val:15},poisonOnHit:10,text:'При входе +15 к атаке. При атаке отравляет цель (10 яда).',bio:'ШШШИИТТ! — дерзкий дрилл-дуэт с окраин. Способность «Яд»: после атаки цель получает 10 яда и теряет здоровье в начале своего хода.'},
- madk1d:{id:'madk1d',name:'МАДКИД',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'🧪',type:'minion',rarity:'common',cost:2,atk:20,hp:30,keywords:['Добор'],battlecry:{type:'draw',val:1},text:'При входе берёт 1 карту из колоды.',bio:'МАДКИД — экспериментатор гиперпопа, смешивает синты с трэпом. Способность «Добор»: при выходе тянет карту из колоды.'},
- hasky:{id:'hasky',name:'ХАСКИ',cls:'РЭПЕР',arch:'rapper',emoji:'🐺',type:'minion',rarity:'common',cost:3,atk:30,hp:35,keywords:['Бешенство'],battlecry:{type:'selfAtk',val:15},enrage:10,text:'При входе +15 к атаке. Когда получает урон, получает +10 к атаке.',bio:'ХАСКИ — уличный рэпер с хриплым голосом и волчьим характером. Способность «Бешенство»: каждый раз, когда карта выживает после урона, её атака растёт на 10.'},
- doza86:{id:'doza86',name:'ДОЗА86',cls:'ДРИЛЛ',arch:'drill',emoji:'💉',type:'minion',rarity:'rare',cost:3,atk:45,hp:30,keywords:['Яд'],battlecry:{type:'dmgRandomEnemy',val:25},poisonOnHit:10,text:'При входе 25 урона случайному врагу. При атаке отравляет цель (10 яда).',bio:'ДОЗА86 — тяжёлый дрилл из Санкт-Петербурга. Способность «Яд»: атака накладывает 10 яда.'},
- mukka:{id:'mukka',name:'МУККА',cls:'СИНГЕР',arch:'singer',emoji:'🌧️',type:'minion',rarity:'rare',cost:3,atk:20,hp:55,keywords:['Щит'],battlecry:{type:'draw',val:1},shield:20,text:'При входе берёт 1 карту. Имеет щит на 20 урона.',bio:'МУККА — меланхоличный сингер о дождливых вечерах. Способность «Щит»: первые 20 урона поглощаются защитным полем.'},
- dora:{id:'dora',name:'ДОРА',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'🌸',type:'minion',rarity:'rare',cost:3,atk:30,hp:45,keywords:['Уклонение'],battlecry:{type:'selfHp',val:15},elusive:true,text:'При входе +15 HP. Не может быть целью заклинаний.',bio:'ДОРА — звезда тиктока и гиперпопа. Способность «Уклонение»: карту нельзя выбрать целью точечного заклинания.'},
- kishlak:{id:'kishlak',name:'КИШЛАК',cls:'СИНГЕР',arch:'singer',emoji:'🏚️',type:'minion',rarity:'rare',cost:4,atk:30,hp:75,taunt:true,keywords:['Провокация'],deathrattle:{type:'healHero',val:25},text:'Провокация. При смерти лечит героя на 25 HP.',bio:'КИШЛАК — мрачный сингер о заброшенных деревнях. Способность «Провокация»: враги обязаны атаковать его первым, а смерть возвращает герою 25 HP.'},
- kizaru:{id:'kizaru',name:'КИЗАРУ',cls:'РЭПЕР',arch:'rapper',emoji:'💎',type:'minion',rarity:'rare',cost:4,atk:55,hp:40,keywords:['Смертельный удар'],deadly:true,text:'Смертельный удар: уничтожает атакованное существо независимо от его HP.',bio:'КИЗАРУ — один из самых узнаваемых голосов новой школы. Способность «Смертельный удар»: любая его атака по существу мгновенно его уничтожает.'},
- mzlff:{id:'mzlff',name:'МЗЛФФ',cls:'ДРИЛЛ',arch:'drill',emoji:'🌑',type:'minion',rarity:'rare',cost:4,atk:45,hp:45,keywords:['Яд'],deathrattle:{type:'dmgRandomEnemy',val:25},poisonOnHit:10,text:'Предсмертный: 25 урона случайному врагу. При атаке отравляет цель (10 яда).',bio:'МЗЛФФ — дрилл-исполнитель с ледяным спокойствием. Способность «Яд» и предсмертный удар на 25 урона.'},
- whitek3d:{id:'whitek3d',name:'ВАЙТКЕД',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'⚡',type:'minion',rarity:'epic',cost:4,atk:60,hp:30,keywords:['Рывок','По ряду ×3'],charge:true,cleave:true,text:'Рывок. Бьёт по всему ряду (до 3 целей).',bio:'ВАЙТКЕД — гиперпоп-вихрь на скорости 300 км/ч. Способности «Рывок» и «По ряду ×3»: атакует сразу в ход выхода и задевает всех существ выбранного ряда.'},
- gone_fludd:{id:'gone_fludd',name:'ГОУН ФЛАДД',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'🔮',type:'minion',rarity:'epic',cost:4,atk:40,hp:55,keywords:['Синергия','Добор'],battlecry:{type:'draw',val:1},synergy:{arch:'hyperpop',atk:15,hp:15},text:'При входе берёт 1 карту. Если есть другой ГИПЕРПОП, получает +15/+15.',bio:'ГОУН ФЛАДД — маг гиперпопа, строит миры из странных звуков. Способности «Добор» и «Синергия»: тянет карту и усиливается рядом с другим ГИПЕРПОПОМ.'},
- medkid:{id:'medkid',name:'МЕДКИД',cls:'РЭПЕР',arch:'rapper',emoji:'🩺',type:'minion',rarity:'epic',cost:5,atk:70,hp:55,keywords:['Вампиризм'],battlecry:{type:'selfHp',val:25},lifesteal:true,text:'При входе +25 HP. Вампиризм: урон, нанесённый атакой, лечит героя.',bio:'МЕДКИД — рэпер в белом халате, лечит толпу текстами. Способность «Вампиризм»: каждая его атака восстанавливает герою столько же HP, сколько нанесла урона.'},
- sqwoz_bab:{id:'sqwoz_bab',name:'СКВОЗ БЭБИ',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'🎉',type:'minion',rarity:'epic',cost:5,atk:45,hp:75,taunt:true,shield:30,keywords:['Провокация','Щит'],text:'Провокация. Щит на 30 урона.',bio:'СКВОЗ БЭБИ — дуэт-мем, всерьёз захвативший чарты. Способности «Провокация» и «Щит»: держит линию и поглощает первые 30 урона.'},
- boulevard:{id:'boulevard',name:'БУЛЬВАР ДЕПО',cls:'РЭПЕР',arch:'rapper',emoji:'🚀',type:'minion',rarity:'epic',cost:5,atk:75,hp:40,keywords:['Рывок','По ряду ×3'],charge:true,cleave:true,text:'Рывок. Бьёт по всему ряду (до 3 целей).',bio:'БУЛЬВАР ДЕПО — рэпер-космонавт, летящий над городом. Способности «Рывок» и «По ряду ×3»: врывается на стол и сносит выбранный ряд.'},
- polla:{id:'polla',name:'ПОШЛАЯ МОЛЛИ',cls:'СИНГЕР',arch:'singer',emoji:'🖤',type:'minion',rarity:'epic',cost:5,atk:55,hp:60,keywords:['Вампиризм'],battlecry:{type:'healHero',val:50},lifesteal:true,text:'При входе лечит героя на 50 HP. Вампиризм.',bio:'ПОШЛАЯ МОЛЛИ — сингер с эстетикой 2000-х. Способность «Вампиризм» и вход: лечит героя на 50 HP и возвращает здоровье атаками.'},
- lida:{id:'lida',name:'ЛИДА',cls:'РЭПЕР',arch:'rapper',emoji:'🌟',type:'minion',rarity:'epic',cost:6,atk:65,hp:70,keywords:['Синергия'],battlecry:{type:'buffAllFriendly',val:15},synergy:{arch:'rapper',atk:20,hp:20},text:'При входе всем своим +15/+15. Если есть другой РЭПЕР, получает +20/+20.',bio:'ЛИДА — рэперша, собирающая стадионы. Способность «Синергия»: усиливает команду на +15/+15, а рядом с другим РЭПЕРОМ получает ещё +20/+20.'},
- face:{id:'face',name:'ФЕЙС',cls:'РЭПЕР',arch:'rapper',emoji:'⚡',type:'minion',rarity:'legendary',cost:7,atk:95,hp:80,keywords:['Двойной удар'],battlecry:{type:'gainMana',val:2},doubleStrike:true,text:'При входе даёт +2 маны в этот ход. Двойной удар: атакует дважды.',bio:'ФЕЙС — легенда, изменившая звучание русской сцены. Способность «Двойной удар»: каждая атака выполняется дважды, а вход даёт +2 маны для комбо.'},
- pharaoh:{id:'pharaoh',name:'ФАРАОН',cls:'РЭПЕР',arch:'rapper',emoji:'👑',type:'minion',rarity:'legendary',cost:7,atk:80,hp:100,taunt:true,shield:40,keywords:['Провокация','Щит'],text:'Провокация. Щит на 40 урона.',bio:'ФАРАОН — один из столпов новой школы, мрачный и влиятельный. Способности «Провокация» и «Щит»: тяжёлая стена, поглощающая первые 40 урона.'},
- dark_prince:{id:'dark_prince',name:'ТЁМНЫЙ ПРИНЦ',cls:'ФОНК',arch:'phonk',emoji:'🖤',type:'minion',rarity:'legendary',cost:8,atk:120,hp:120,taunt:true,cleave:true,keywords:['Провокация','По ряду ×3','Яд'],battlecry:{type:'aoeEnemy',val:30},poisonOnHit:20,text:'Провокация. При входе 30 урона всем врагам. Бьёт по ряду ×3. При атаке отравляет (20 яда).',bio:'ТЁМНЫЙ ПРИНЦ — король фонка и тёмной эстетики. Способности «Провокация», «По ряду ×3» и «Яд»: сносит ряды, травит цели и наносит 30 урона всем врагам при входе.'},
- hook_shield:{id:'hook_shield',name:'ХУК-ЩИТ',cls:'СИНГЛ',arch:'spell',emoji:'🛡️',type:'spell',rarity:'common',cost:1,target:'friendly',keywords:['Сингл'],buffHp:35,shieldGrant:20,taunt:true,text:'Существу +0/+35, Провокация и Щит 20.',bio:'ХУК-ЩИТ — звуковой щит из басового хука. Даёт существу +35 HP, Провокацию и щит на 20 урона.'},
- bass_drop:{id:'bass_drop',name:'БАС-ДРОП',cls:'СИНГЛ',arch:'spell',emoji:'💥',type:'spell',rarity:'common',cost:2,target:'enemy',keywords:['Сингл'],dmg:35,text:'35 урона врагу или существу.',bio:'БАС-ДРОП — резкий дроп, сносящий всё на пути. Наносит 35 урона выбранной цели.'},
- encore:{id:'encore',name:'НА БИС',cls:'СИНГЛ',arch:'spell',emoji:'🎵',type:'spell',rarity:'common',cost:2,target:'friendly',keywords:['Сингл'],buffAtk:20,buffHp:15,text:'Существу +20/+15.',bio:'НА БИС — выход на бис, артист становится сильнее. Даёт существу +20 к атаке и +15 HP.'},
- chorus_heal:{id:'chorus_heal',name:'ХОРОВОЕ ЛЕЧЕНИЕ',cls:'СИНГЛ',arch:'spell',emoji:'💚',type:'spell',rarity:'common',cost:2,target:'self',keywords:['Сингл'],heal:70,text:'Восстанавливает 70 HP герою.',bio:'ХОРОВОЕ ЛЕЧЕНИЕ — хор исцеляет и возвращает силы. Восстанавливает герою 70 HP.'},
- distortion:{id:'distortion',name:'ИСКАЖЕНИЕ',cls:'СИНГЛ',arch:'spell',emoji:'🌀',type:'spell',rarity:'common',cost:3,target:'self',keywords:['Сингл'],draw:2,text:'Берёт 2 карты из колоды.',bio:'ИСКАЖЕНИЕ — искажение звука открывает новые линии. Тянет 2 карты из колоды.'},
- crimson_fog:{id:'crimson_fog',name:'ЛЕДЯНОЙ ТУМАН',cls:'СИНГЛ',arch:'spell',emoji:'🌫️',type:'spell',rarity:'rare',cost:4,target:'all_enemy_minions',keywords:['Сингл'],dmg:25,text:'25 урона всем врагам на столе.',bio:'ЛЕДЯНОЙ ТУМАН — морозная дымка накрывает сцену. Наносит 25 урона всем вражеским существам.'},
- mosh_pit:{id:'mosh_pit',name:'ЛЕДЯНОЙ ПИТ',cls:'СИНГЛ',arch:'spell',emoji:'🤘',type:'spell',rarity:'rare',cost:4,target:'all_minions',keywords:['Сингл'],dmg:30,text:'30 урона ВСЕМ существам на столе.',bio:'ЛЕДЯНОЙ ПИТ — слэм на концерте, достаётся всем. Наносит 30 урона всем существам на столе.'},
- drop_verse:{id:'drop_verse',name:'ДРОП КУПЛЕТА',cls:'СИНГЛ',arch:'spell',emoji:'📢',type:'spell',rarity:'rare',cost:5,target:'enemy',keywords:['Сингл'],dmg:60,text:'Мощный панч на 60 урона цели.',bio:'ДРОП КУПЛЕТА — финальный куплет решает исход батла. Наносит 60 урона выбранной цели.'},
- phonk_wave:{id:'phonk_wave',name:'ФОНК-ВОЛНА',cls:'СИНГЛ',arch:'spell',emoji:'🌊',type:'spell',rarity:'epic',cost:5,target:'all_enemy_minions',keywords:['Сингл'],dmg:40,text:'40 урона всем врагам на столе.',bio:'ФОНК-ВОЛНА — волна фонка сметает вражеский строй. Наносит 40 урона всем вражеским существам.'},
- dark_ritual:{id:'dark_ritual',name:'ТЁМНЫЙ РИТУАЛ',cls:'СИНГЛ',arch:'spell',emoji:'🕯️',type:'spell',rarity:'legendary',cost:6,target:'all_enemy_minions',keywords:['Сингл'],dmg:40,draw:1,heal:45,text:'40 урона врагам, +45 HP герою, взять 1 карту.',bio:'ТЁМНЫЙ РИТУАЛ — древний ритуал тёмной сцены: боль врагам, сила себе. 40 урона всем врагам, +45 HP герою и 1 карта.'},
- token_shadow:{id:'token_shadow',name:'ТЕНЬ',cls:'ТОКЕН',arch:'phonk',emoji:'🌑',type:'minion',rarity:'common',cost:0,atk:20,hp:20,token:true,keywords:[],text:'Призван пассивкой босса.',bio:'Тень, вызванная тёмной пассивкой.'}
+ nightkid:{id:'nightkid',name:'NIGHTKID',cls:'ПРОДЮСЕР',arch:'producer',emoji:'🌙',type:'minion',rarity:'common',cost:2,atk:25,hp:30,keywords:['Бешенство'],battlecry:{type:'selfAtk',val:15},enrage:10,text:'При входе +15 к атаке. Когда получает урон, получает +10 к атаке.',bio:'NIGHTKID — ночной продюсер, собирает биты по ночам. Способность «Бешенство»: после урона его атака растёт.'},
+ glassheart:{id:'glassheart',name:'GLASSHEART',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'💠',type:'minion',rarity:'common',cost:2,atk:20,hp:30,keywords:['Синергия'],synergy:{arch:'hyperpop',atk:15,hp:15},text:'При входе: если есть другой ГИПЕРПОП, получает +15/+15.',bio:'GLASSHEART — хрупкий на вид гиперпоп-артист. Способность «Синергия»: усиливается рядом с другим ГИПЕРПОПОМ.'},
+ zerohope:{id:'zerohope',name:'ZEROHOPE',cls:'ДРИЛЛ',arch:'drill',emoji:'🌑',type:'minion',rarity:'common',cost:1,atk:15,hp:20,keywords:[],text:'Дёшевый дрилл-старт: разгоняет ранний темп.',bio:'ZEROHOPE — мрачный дрилл-новичок с окраин. Дешёвый боец для раннего давления.'},
+ soulbite:{id:'soulbite',name:'SOULBITE',cls:'ДРИЛЛ',arch:'drill',emoji:'🕷️',type:'minion',rarity:'rare',cost:3,atk:35,hp:35,keywords:['Яд'],poisonOnHit:10,deathrattle:{type:'dmgRandomEnemy',val:25},text:'При атаке отравляет цель (10 яда). Предсмертный: 25 урона случайному врагу.',bio:'SOULBITE — дрилл-исполнитель с ядовитым звучанием. Способность «Яд» и предсмертный удар.'},
+ drippy:{id:'drippy',name:'DRIPPY',cls:'СИНГЕР',arch:'singer',emoji:'🌧️',type:'minion',rarity:'rare',cost:3,atk:25,hp:50,keywords:['Щит'],shield:20,battlecry:{type:'healHero',val:20},text:'При входе лечит героя на 20 HP. Имеет щит на 20 урона.',bio:'DRIPPY — меланхоличный сингер. Способность «Щит» и лечение героя при входе.'},
+ crystalmafia:{id:'crystalmafia',name:'CRYSTALMAFIA',cls:'ПРОДЮСЕР',arch:'producer',emoji:'💎',type:'minion',rarity:'rare',cost:4,atk:45,hp:45,keywords:['Добор'],battlecry:{type:'draw',val:1},text:'При входе берёт 1 карту из колоды.',bio:'CRYSTALMAFIA — продюсер с ледяным звуком. Способность «Добор»: тянет карту из колоды.'},
+ voidrunner:{id:'voidrunner',name:'VOIDRUNNER',cls:'РЭПЕР',arch:'rapper',emoji:'🏃',type:'minion',rarity:'rare',cost:4,atk:50,hp:40,keywords:['Рывок'],charge:true,text:'Рывок. Атакует сразу в ход выхода.',bio:'VOIDRUNNER — быстрый рэпер из тёмного города. Способность «Рывок»: атакует сразу.'},
+ ashblade:{id:'ashblade',name:'ASHBLADE',cls:'РЭПЕР',arch:'rapper',emoji:'🗡️',type:'minion',rarity:'rare',cost:5,atk:55,hp:45,keywords:['Двойной удар'],doubleStrike:true,text:'Двойной удар: атакует дважды за ход.',bio:'ASHBLADE — резкий панчер. Способность «Двойной удар»: две атаки за ход.'},
+ lunaris:{id:'lunaris',name:'LUNARIS',cls:'СИНГЕР',arch:'singer',emoji:'🌙',type:'minion',rarity:'rare',cost:4,atk:35,hp:60,keywords:['Щит'],shield:20,battlecry:{type:'healHero',val:30},text:'При входе лечит героя на 30 HP. Щит на 20 урона.',bio:'LUNARIS — лунный сингер. Способность «Щит» и лечение героя.'},
+ phonksaint:{id:'phonksaint',name:'PHONKSAINT',cls:'ФОНК',arch:'phonk',emoji:'🖤',type:'minion',rarity:'rare',cost:5,atk:60,hp:55,keywords:['Провокация','Щит'],taunt:true,shield:25,text:'Провокация. Щит на 25 урона.',bio:'PHONKSAINT — святой фонка. Способности «Провокация» и «Щит»: держит линию.'},
+ whitek3d:{id:'whitek3d',name:'WHITEK3D',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'⚡',type:'minion',rarity:'epic',cost:5,atk:70,hp:45,keywords:['Рывок','По ряду ×3'],charge:true,cleave:true,text:'Рывок. Бьёт по всему ряду (до 5 целей).',bio:'WHITEK3D — гиперпоп-вихрь. Способности «Рывок» и «По ряду ×3»: сносит весь ряд.'},
+ doza86:{id:'doza86',name:'DOZA86',cls:'ДРИЛЛ',arch:'drill',emoji:'💉',type:'minion',rarity:'epic',cost:4,atk:55,hp:40,keywords:['Яд'],battlecry:{type:'dmgRandomEnemy',val:25},poisonOnHit:15,text:'При входе 25 урона случайному врагу. При атаке отравляет цель (15 яда).',bio:'DOZA86 — тяжёлый дрилл. Способность «Яд»: атака травит цель.'},
+ sooousha:{id:'sooousha',name:'SOOOUSHA',cls:'СИНГЕР',arch:'singer',emoji:'🌊',type:'minion',rarity:'epic',cost:5,atk:55,hp:65,keywords:['Провокация'],taunt:true,deathrattle:{type:'healHero',val:40},text:'Провокация. При смерти лечит героя на 40 HP.',bio:'SOOOUSHA — сингер с волной эмоций. Способность «Провокация» и лечение при смерти.'},
+ code80:{id:'code80',name:'CODE80',cls:'ПРОДЮСЕР',arch:'producer',emoji:'💻',type:'minion',rarity:'epic',cost:4,atk:50,hp:50,keywords:['Добор','Синергия'],battlecry:{type:'draw',val:1},synergy:{arch:'producer',atk:15,hp:15},text:'При входе берёт 1 карту. Если есть другой ПРОДЮСЕР, получает +15/+15.',bio:'CODE80 — цифровой продюсер. Способности «Добор» и «Синергия».'},
+ filhadro:{id:'filhadro',name:'FILHADRO',cls:'ДРИЛЛ',arch:'drill',emoji:'💀',type:'minion',rarity:'epic',cost:6,atk:75,hp:60,keywords:['Смертельный удар'],deadly:true,text:'Смертельный удар: уничтожает атакованное существо независимо от его HP.',bio:'FILHADRO — тяжёлый дрилл-финишер. Способность «Смертельный удар»: убивает любое существо.'},
+ goth3:{id:'goth3',name:'3GOTH',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'👻',type:'minion',rarity:'epic',cost:4,atk:45,hp:55,keywords:['Уклонение'],elusive:true,battlecry:{type:'selfHp',val:15},text:'При входе +15 HP. Не может быть целью заклинаний.',bio:'3GOTH — готический гиперпоп-призрак. Способность «Уклонение»: не цель точечных заклинаний.'},
+ wyloune:{id:'wyloune',name:'WYLOUNE',cls:'ГИПЕРПОП',arch:'hyperpop',emoji:'🌀',type:'minion',rarity:'legendary',cost:7,atk:95,hp:85,keywords:['Рывок','Двойной удар'],charge:true,doubleStrike:true,text:'Рывок. Двойной удар: атакует дважды за ход.',bio:'WYLOUNE — легенда гиперпопа. Способности «Рывок» и «Двойной удар»: две атаки сразу.'},
+ weulove:{id:'weulove',name:'WEULOVE',cls:'ДРИЛЛ',arch:'drill',emoji:'🌑',type:'minion',rarity:'legendary',cost:7,atk:85,hp:100,keywords:['Провокация','Щит','Вампиризм'],taunt:true,shield:40,lifesteal:true,text:'Провокация. Щит на 40 урона. Вампиризм: атака лечит героя.',bio:'WEULOVE — тёмный дрилл-танк. Способности «Провокация», «Щит» и «Вампиризм».'},
+ lightprey:{id:'lightprey',name:'LIGHTPREY',cls:'РЭПЕР',arch:'rapper',emoji:'🌩️',type:'minion',rarity:'legendary',cost:8,atk:105,hp:100,keywords:['Провокация','По ряду ×3','Синергия'],taunt:true,cleave:true,battlecry:{type:'buffAllFriendly',val:15},synergy:{arch:'rapper',atk:20,hp:20},text:'Провокация. При входе всем своим +15/+15. Бьёт по ряду ×3. Синергия с РЭПЕРОМ: +20/+20.',bio:'LIGHTPREY — легендарный рэпер-гроза. Способности «Провокация», «По ряду ×3» и «Синергия».'},
+ dark_prince:{id:'dark_prince',name:'ТЁМНЫЙ ПРИНЦ',cls:'ФОНК',arch:'phonk',emoji:'🖤',type:'minion',rarity:'legendary',cost:8,atk:120,hp:120,keywords:['Провокация','По ряду ×3','Яд'],taunt:true,cleave:true,battlecry:{type:'aoeEnemy',val:30},poisonOnHit:20,text:'Провокация. При входе 30 урона всем врагам. Бьёт по ряду ×3. При атаке отравляет (20 яда).',bio:'ТЁМНЫЙ ПРИНЦ — король фонка. Способности «Провокация», «По ряду ×3» и «Яд».'},
+ token_shadow:{id:'token_shadow',name:'ТЕНЬ',cls:'ТОКЕН',arch:'phonk',emoji:'🌑',type:'minion',rarity:'common',cost:0,atk:20,hp:20,token:true,keywords:[],text:'Призван пассивкой босса.',bio:'Тень, вызванная тёмной пассивкой.'},
+ hook_shield:{id:'hook_shield',name:'ХУК-ЩИТ',cls:'СИНГЛ',arch:'spell',emoji:'🛡️',type:'spell',rarity:'common',cost:1,target:'friendly',keywords:['Сингл'],buffHp:35,shieldGrant:20,taunt:true,text:'Существу +0/+35, Провокация и Щит 20.',bio:'ХУК-ЩИТ — звуковой щит из басового хука.'},
+ bass_drop:{id:'bass_drop',name:'БАС-ДРОП',cls:'СИНГЛ',arch:'spell',emoji:'💥',type:'spell',rarity:'common',cost:2,target:'enemy',keywords:['Сингл'],dmg:35,text:'35 урона врагу или существу.',bio:'БАС-ДРОП — резкий дроп, сносящий всё на пути.'},
+ encore:{id:'encore',name:'НА БИС',cls:'СИНГЛ',arch:'spell',emoji:'🎵',type:'spell',rarity:'common',cost:2,target:'friendly',keywords:['Сингл'],buffAtk:20,buffHp:15,text:'Существу +20/+15.',bio:'НА БИС — выход на бис, артист становится сильнее.'},
+ chorus_heal:{id:'chorus_heal',name:'ХОРОВОЕ ЛЕЧЕНИЕ',cls:'СИНГЛ',arch:'spell',emoji:'💚',type:'spell',rarity:'common',cost:2,target:'self',keywords:['Сингл'],heal:70,text:'Восстанавливает 70 HP герою.',bio:'ХОРОВОЕ ЛЕЧЕНИЕ — хор исцеляет и возвращает силы.'},
+ distortion:{id:'distortion',name:'ИСКАЖЕНИЕ',cls:'СИНГЛ',arch:'spell',emoji:'🌀',type:'spell',rarity:'common',cost:3,target:'self',keywords:['Сингл'],draw:2,text:'Берёт 2 карты из колоды.',bio:'ИСКАЖЕНИЕ — искажение звука открывает новые линии.'},
+ crimson_fog:{id:'crimson_fog',name:'ЛЕДЯНОЙ ТУМАН',cls:'СИНГЛ',arch:'spell',emoji:'🌫️',type:'spell',rarity:'rare',cost:4,target:'all_enemy_minions',keywords:['Сингл'],dmg:25,text:'25 урона всем врагам на столе.',bio:'ЛЕДЯНОЙ ТУМАН — морозная дымка накрывает сцену.'},
+ mosh_pit:{id:'mosh_pit',name:'ЛЕДЯНОЙ ПИТ',cls:'СИНГЛ',arch:'spell',emoji:'🤘',type:'spell',rarity:'rare',cost:4,target:'all_minions',keywords:['Сингл'],dmg:30,text:'30 урона ВСЕМ существам на столе.',bio:'ЛЕДЯНОЙ ПИТ — слэм на концерте, достаётся всем.'},
+ drop_verse:{id:'drop_verse',name:'ДРОП КУПЛЕТА',cls:'СИНГЛ',arch:'spell',emoji:'📢',type:'spell',rarity:'rare',cost:5,target:'enemy',keywords:['Сингл'],dmg:60,text:'Мощный панч на 60 урона цели.',bio:'ДРОП КУПЛЕТА — финальный куплет решает исход батла.'},
+ phonk_wave:{id:'phonk_wave',name:'ФОНК-ВОЛНА',cls:'СИНГЛ',arch:'spell',emoji:'🌊',type:'spell',rarity:'epic',cost:5,target:'all_enemy_minions',keywords:['Сингл'],dmg:40,text:'40 урона всем врагам на столе.',bio:'ФОНК-ВОЛНА — волна фонка сметает вражеский строй.'},
+ dark_ritual:{id:'dark_ritual',name:'ТЁМНЫЙ РИТУАЛ',cls:'СИНГЛ',arch:'spell',emoji:'🕯️',type:'spell',rarity:'legendary',cost:6,target:'all_enemy_minions',keywords:['Сингл'],dmg:40,draw:1,heal:45,text:'40 урона врагам, +45 HP герою, взять 1 карту.',bio:'ТЁМНЫЙ РИТУАЛ — древний ритуал тёмной сцены.'}
 };
 let CUSTOM_CARDS={};
 function loadCustomCards(){try{CUSTOM_CARDS=JSON.parse(localStorage.getItem('coldcardCustomCards'))||{}}catch(e){CUSTOM_CARDS={}}}
@@ -623,33 +671,39 @@ const SEASON_MILESTONES=[{wins:3,coins:80,records:3,label:'3 победы'},{win
 const TUTORIAL_STEPS=[
  {icon:'👋',title:'Добро пожаловать в COLDCARD!',text:'Это карточная битва за музыкальную сцену. Собирай артистов, открывай кейсы, проходи сюжет и побеждай ботов.'},
  {icon:'🎴',title:'Коллекция и колода',text:'Во вкладке «Карты» смотри коллекцию, крафти новые карты за 💿 записи и собери колоду из 10–30 карт в разделе «Колода».'},
- {icon:'⚔️',title:'Ряды «Перед» и «Зад»',text:'У каждого по два ряда по 3 слота. Пока у врага жив передний ряд, задние карты и герой защищены. Провокаторы всегда встают вперёд.'},
+ {icon:'⚔️',title:'Ряды «Перед» и «Зад»',text:'У каждого по два ряда по 5 слотов. Пока у врага жив передний ряд, задние карты и герой защищены. Провокаторы всегда встают вперёд.'},
  {icon:'👉',title:'Перетаскивание и прицел',text:'Зажми карту в руке и перетащи в нужный ряд. Для атаки зажми бойца на столе — появится пунктирная линия, наведи её на цель и отпусти.'},
  {icon:'🧹',title:'Убрать бойца',text:'На своём существе есть маленькая кнопка ✕ — можно убрать его со стола, чтобы освободить ряд или разыграть синергию.'},
- {icon:'🎁',title:'Кейсы, сюжет и рынок',text:'В магазине открывай ледяные кейсы с рулеткой. В сюжете проходи ветки с диалогами. На рынке продавай дубликаты и покупай нужные карты.'}
+ {icon:'📖',title:'Способности и глоссарий',text:'Нажимай на бейджи способностей на картах или открой «📖 Способности», чтобы прочитать, что значит Яд, Щит, Провокация и другие ключевые слова.'},
+ {icon:'🎁',title:'Кейсы, сюжет и рынок',text:'В магазине открывай ледяные кейсы с рулеткой. В сюжете проходи ветки с диалогами. На рынке продавай дубликаты и покупай нужные карты.'},
+ {icon:'🂠',title:'Колода и сброс',text:'Сыгранные карты уходят в сброс. Когда колода пустеет, сброс замешивается обратно. Нажимай на стопки «Колода» и «Сброс», чтобы посмотреть содержимое.'}
 ];
+const RANDOM_PLAYERS=[{nick:'Mr.Bobrovsky',avatar:'🎧'},{nick:'LOFI_KID',avatar:'🎤'},{nick:'ICEQUEEN',avatar:'❄️'},{nick:'SOUNDWAVE',avatar:'🌊'},{nick:'NIGHTSHIFT',avatar:'🌙'},{nick:'BASSGOD',avatar:'🔊'},{nick:'CRYSTAL',avatar:'💎'},{nick:'PHONKBOY',avatar:'🖤'},{nick:'MIXMASTER',avatar:'🎛️'},{nick:'ZEROCOOL',avatar:'⚡'}];
+const CHAT_USERS=[{nick:'SOOOUSHA',avatar:'🌊'},{nick:'DOZA86',avatar:'💉'},{nick:'CODE80',avatar:'💻'},{nick:'WHITEK3D',avatar:'⚡'},{nick:'3GOTH',avatar:'👻'},{nick:'FILHADRO',avatar:'💀'},{nick:'LIGHTPREY',avatar:'🌩️'},{nick:'WYLOUNE',avatar:'🌀'}];
 function defaultProfile(){return{avatar:'🎤',nick:'Игрок',bio:'Слушаю всё, что качает.',ownedDecor:[],activeDecor:{frame_gold:false,bg_crimson:false,title_legend:false,crown:false,verified:false},code:'CC'+Math.floor(1000+Math.random()*9000)}}
 let G=loadG()||{
  coins:250,records:12,gems:3,xp:0,level:1,wins:0,losses:0,streak:0,soundOff:false,
- collection:{vhs_kid:2,ssshhh:2,madk1d:2,hasky:2,doza86:1,hook_shield:2,bass_drop:2,encore:2,chorus_heal:2,distortion:1},
+ collection:{nightkid:2,glassheart:2,zerohope:2,doza86:1,whitek3d:1,code80:1,hook_shield:2,bass_drop:2,encore:2,chorus_heal:2},
  lastQuestDay:'',quests:{win:0,playMinions:0,dealDmg:0,miniGame:0},claimed:{win:false,playMinions:false,dealDmg:false,miniGame:false},
  boostXpMult:0,adminUnlocked:false,profile:defaultProfile(),friends:[],clan:null,clans:[],story:{street:0,club:0,stream:0},
- deck:[],newCards:[],seasonWins:0,seasonClaimed:[],dailyStreak:0,lastDaily:'',clanQuest:null,marketDay:'',marketOffers:[],casesOpened:0,storyPrologueSeen:false,clanMessages:[],tutorialDone:false
+ deck:[],newCards:[],seasonWins:0,seasonClaimed:[],dailyStreak:0,lastDaily:'',clanQuest:null,marketDay:'',marketOffers:[],casesOpened:0,storyPrologueSeen:false,clanMessages:[],tutorialDone:false,globalChat:[]
 };
 let B=null,dragState=null,suppressClickUntil=0,lastStoryBranch=null,tutorialIndex=0;
 let collFilter='all',collRarity='all',currentCardTab='coll',currentProfileTab='profile',currentShopTab='main';
-let currentBet=25,rouletteSpinning=false,hiloState=null,mini=null,logoTaps=0,logoTimer=null,editingCardId=null,caseBusy=false,dialogueState=null;
-function loadG(){try{return JSON.parse(localStorage.getItem('coldcardSave8'))}catch(e){return null}}
-function saveG(){try{localStorage.setItem('coldcardSave8',JSON.stringify(G))}catch(e){}}
+let currentBet=25,rouletteSpinning=false,hiloState=null,mini=null,logoTaps=0,logoTimer=null,editingCardId=null,caseBusy=false,dialogueState=null,globalChatTimer=null;
+function loadG(){try{return JSON.parse(localStorage.getItem('coldcardSave9'))}catch(e){return null}}
+function saveG(){try{localStorage.setItem('coldcardSave9',JSON.stringify(G))}catch(e){}}
 function today(){return new Date().toISOString().slice(0,10)}
 function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return d.toISOString().slice(0,10)}
 function checkDailyReset(){if(G.lastQuestDay!==today()){G.quests={win:0,playMinions:0,dealDmg:0,miniGame:0};G.claimed={win:false,playMinions:false,dealDmg:false,miniGame:false};G.lastQuestDay=today();saveG()}}
-/* SPLASH PARTICLES */
 let splashRAF=null;
 function initSplashParticles(){const canvas=document.getElementById('splashCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');function resize(){const dpr=window.devicePixelRatio||1;canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}resize();window.addEventListener('resize',resize);const parts=[];for(let i=0;i<45;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:2+Math.random()*5,a:.15+Math.random()*.25,s:.3+Math.random()*.8});function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);parts.forEach(p=>{p.y+=p.s;if(p.y>innerHeight+10){p.y=-10;p.x=Math.random()*innerWidth}ctx.save();ctx.globalAlpha=p.a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore()});splashRAF=requestAnimationFrame(draw)}draw()}
 function stopSplashParticles(){if(splashRAF){cancelAnimationFrame(splashRAF);splashRAF=null}}
 function dismissSplash(){SFX.init();SFX.play('open');document.getElementById('splashScreen').classList.add('hide');stopSplashParticles();if(!G.tutorialDone)setTimeout(()=>openTutorial(),300)}
 initSplashParticles();setTimeout(()=>{const sp=document.getElementById('splashScreen');if(sp&&!sp.classList.contains('hide')){sp.classList.add('hide');stopSplashParticles();if(!G.tutorialDone)setTimeout(()=>openTutorial(),300)}},3800);
+/* GLOSSARY & KEYWORD */
+function openGlossary(){const rows=Object.keys(KEYWORDS_DEF).map(k=>{const m=KW_META[k]||{icon:'✦',color:'#0a84ff'};return `<div class="glossary-item"><div class="glossary-icon" style="color:${m.color}">${m.icon}</div><div><div style="font-weight:900;font-size:12.5px;color:${m.color}">${k}</div><div style="font-size:11.5px;color:var(--dim);line-height:1.35">${KEYWORDS_DEF[k]}</div></div></div>`}).join('');document.getElementById('modalBox').innerHTML=`<h3>📖 Способности</h3><p>Ключевые слова на картах и их значение:</p>${rows}<button class="btn" style="width:100%;margin-top:8px" onclick="closeModal()">Понятно</button>`;document.getElementById('modal').classList.add('show');SFX.play('open')}
+function showKeyword(k){const m=KW_META[k]||{icon:'✦',color:'#0a84ff'};document.getElementById('modalBox').innerHTML=`<div style="text-align:center"><div style="font-size:44px">${m.icon}</div><h3 style="color:${m.color}">${k}</h3><p style="font-size:13px">${KEYWORDS_DEF[k]||'Описание отсутствует.'}</p><button class="btn" style="width:100%" onclick="closeModal()">Ок</button></div>`;document.getElementById('modal').classList.add('show');SFX.play('open')}
 /* TUTORIAL */
 function openTutorial(){tutorialIndex=0;renderTutorial();document.getElementById('modal').classList.add('show');SFX.play('open')}
 function renderTutorial(){const s=TUTORIAL_STEPS[tutorialIndex];const dots=TUTORIAL_STEPS.map((_,i)=>`<i class="${i===tutorialIndex?'on':''}"></i>`).join('');document.getElementById('modalBox').innerHTML=`<div class="tut-icon">${s.icon}</div><h3 style="text-align:center">${s.title}</h3><p style="text-align:center;font-size:13px">${s.text}</p><div class="tut-dots">${dots}</div><button class="btn" style="width:100%" onclick="nextTutorial()">${tutorialIndex>=TUTORIAL_STEPS.length-1?'✅ Понятно, начать':'Далее ▶'}</button>${tutorialIndex>0?`<button class="btn outline" style="width:100%;margin-top:6px" onclick="prevTutorial()">← Назад</button>`:''}`}
@@ -680,14 +734,14 @@ function archColor(arch){return {rapper:'#0a84ff',dj:'#00b4d8',producer:'#6366f1
 function rarityLetter(r){return r==='legendary'?'Л':r==='epic'?'Э':r==='rare'?'Р':'О'}
 function cardClass(c){let cls='card arch-'+(c.arch||'rapper');if(['rare','epic','legendary'].includes(c.rarity))cls+=' '+c.rarity;if(c.type==='spell')cls+=' spell';return cls}
 function cardInnerHTML(c){
- const rl=rarityLetter(c.rarity);const kw=(c.keywords||[]).map(k=>`<span class="kw">${k}</span>`).join('');
+ const rl=rarityLetter(c.rarity);const kw=(c.keywords||[]).map(k=>{const m=KW_META[k]||{icon:'✦',color:'#0a84ff'};return `<span class="kw" style="border-color:${m.color};color:${m.color}" onclick="event.stopPropagation();showKeyword('${k}')">${m.icon} ${k}</span>`}).join('');
  if(c.type==='spell')return `<div class="cost">${c.cost}</div><div class="rar-gem rar-${c.rarity}">${rl}</div><div class="spell-icon">${c.emoji||'✨'}</div><div class="card-body"><div class="cname">${c.name}</div><div class="cclass">${c.cls||'СИНГЛ'}</div><div class="spell-tag">СИНГЛ</div><div class="ctext">${c.text||''}</div></div><div class="cstats"><div class="spell-bottom">✦ ЭФФЕКТ</div></div>`;
  const art=c.img?`<img src="${c.img}" alt="">`:`<div class="emoji">${c.emoji||'🎵'}</div>`;
  return `<div class="cost">${c.cost}</div><div class="rar-gem rar-${c.rarity}">${rl}</div>${c.taunt?'<div class="taunt">🛡️</div>':''}${c.cleave?'<div class="cleave-tag">⋮3 РЯД</div>':''}<div class="card-art">${art}</div><div class="card-body"><div class="cname">${c.name}</div><div class="cclass">${c.cls||''}</div>${kw?`<div class="kw-row">${kw}</div>`:''}</div><div class="cstats"><div class="atk">${c.atk}</div><div class="hp">${c.hp}</div></div>`;
 }
 function boardCardHTML(m){
  const c=CARDS[m.cardId];const art=c.img?`<img src="${c.img}" alt="">`:`<div class="emoji">${c.emoji||'🎵'}</div>`;
- let st='';if(m.taunt)st+='<span>🛡️</span>';if(m.shield>0)st+=`<span>🔰${m.shield}</span>`;if(m.poison>0)st+=`<span>☠️${m.poison}</span>`;if(m.deadly)st+='<span>💀</span>';if(m.lifesteal)st+='<span>🩸</span>';if(m.doubleStrike)st+='<span>⚔️⚔️</span>';if(m.elusive)st+='<span>👻</span>';if(m.enrage)st+='<span>😡</span>';
+ let st='';if(m.taunt)st+='<span>🛡️</span>';if(m.shield>0)st+=`<span>🔰${m.shield}</span>`;if(m.poison>0)st+=`<span>☠️${m.poison}</span>`;if(m.deadly)st+='<span>💀</span>';if(m.lifesteal)st+='<span>🩸</span>';if(m.doubleStrike)st+='<span>⚔️</span>';if(m.elusive)st+='<span>👻</span>';if(m.enrage)st+='<span>😡</span>';
  const ready=(m.canAttack&&m.atk>0)?'<div class="ready-badge">⚔️</div>':'';
  return `<div class="cost">${c.cost}</div>${m.taunt?'<div class="taunt">🛡️</div>':''}${c.cleave?'<div class="cleave-tag">⋮3</div>':''}<div class="card-art">${art}</div><div class="card-body"><div class="cname">${c.name}</div></div><div class="b-status">${st}</div>${ready}<div class="cstats"><div class="atk">${m.atk}</div><div class="hp ${m.hp<m.maxHp?'dmg':''}">${m.hp}</div></div>`;
 }
@@ -723,11 +777,12 @@ function renderCollection(filter){
 function openCardModal(id,owned){
  const c=CARDS[id];const rarityText={common:'Обычная',rare:'Редкая',epic:'Эпическая',legendary:'Легендарная'}[c.rarity]||c.rarity;const craftCost=RARITY_CRAFT[c.rarity]||2;
  const art=c.img?`<img src="${c.img}" style="width:92px;height:120px;object-fit:cover;border-radius:12px;border:2px solid var(--blue)">`:`<div style="font-size:50px">${c.emoji||'🎵'}</div>`;
- const kws=(c.keywords||[]).map(k=>`<span class="kw" style="font-size:10px;padding:2px 7px">${k}</span>`).join(' ');
- const bio=c.bio?`<div style="margin-top:10px;padding:10px 12px;background:#f2f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:12px;color:var(--dim);line-height:1.42"><b style="color:var(--navy);font-size:10px;text-transform:uppercase;display:block;margin-bottom:3px">Био и способности</b>${c.bio}</div>`:'';
+ const kws=(c.keywords||[]).map(k=>{const m=KW_META[k]||{icon:'✦',color:'#0a84ff'};return `<span class="kw" style="font-size:10px;padding:2px 7px;border-color:${m.color};color:${m.color}" onclick="showKeyword('${k}')">${m.icon} ${k}</span>`}).join(' ');
+ const kwDefs=(c.keywords||[]).map(k=>`<div style="font-size:11px;color:var(--dim);line-height:1.35"><b style="color:${KW_META[k]?.color||'#0a84ff'}">${KW_META[k]?.icon||'✦'} ${k}:</b> ${KEYWORDS_DEF[k]||''}</div>`).join('');
+ const bio=c.bio?`<div style="margin-top:8px;padding:10px 12px;background:#f2f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:12px;color:var(--dim);line-height:1.42"><b style="color:var(--navy);font-size:10px;text-transform:uppercase;display:block;margin-bottom:3px">Био и способности</b>${c.bio}</div>`:'';
  let html=`<h3>${c.name}</h3><p>${c.cls||''} · ${rarityText}${c.type==='spell'?' · СИНГЛ':''}${c.cleave?' · БЬЁТ ПО РЯДУ ×3':''}</p>
  <div style="display:flex;gap:11px;align-items:center;margin-bottom:8px">${art}<div><div style="font-size:12.5px;color:var(--dim)">Мана: <b style="color:var(--navy)">${c.cost}</b></div>${c.type==='minion'?`<div style="font-size:12.5px;color:var(--dim)">Атака: <b style="color:#d97706">${c.atk}</b> · HP: <b style="color:var(--blue)">${c.hp}</b></div>`:''}<div style="font-size:12.5px;color:var(--dim)">В коллекции: <b style="color:var(--navy)">×${owned}</b></div></div></div>
- ${kws?`<div style="margin-bottom:6px">${kws}</div>`:''}<p style="color:var(--navy);font-size:13.5px;margin-bottom:4px">${c.text||'Без особых эффектов'}</p>${bio}`;
+ ${kws?`<div style="margin-bottom:6px">${kws}</div>`:''}<p style="color:var(--navy);font-size:13.5px;margin-bottom:4px">${c.text||'Без особых эффектов'}</p>${kwDefs?`<div style="margin:6px 0;padding:7px;background:#f2f9ff;border-radius:10px">${kwDefs}</div>`:''}${bio}`;
  if(G.newCards&&G.newCards.includes(id)){G.newCards=G.newCards.filter(x=>x!==id);saveG()}
  html+=`<div style="font-size:12.5px;color:var(--dim);margin:10px 0 8px">Крафт: ${craftCost} 💿</div>`;
  if(owned===0)html+=`<button class="btn gold" style="width:100%" onclick="craftCard('${id}')">⚒️ Скрафтить за ${craftCost} 💿</button>`;else html+=`<div style="font-size:12.5px;color:var(--green);text-align:center;font-weight:800">✓ Есть в коллекции</div>`;
@@ -756,7 +811,7 @@ function renderDeckBuilder(){
  ownedCards.forEach(c=>{const owned=G.collection[c.id]||0;const max=Math.min(owned,deckMaxCopies(c));const inDeck=deck.filter(x=>x===c.id).length;html+=`<div class="deck-card-row"><div class="mini-card arch-${c.arch||'rapper'}"><div class="cost">${c.cost}</div>${c.img?`<img src="${c.img}">`:`<div class="emoji">${c.emoji||'🎵'}</div>`}<div class="cname">${c.name}</div></div><div class="dc-info"><div class="dc-name">${c.name}</div><div class="dc-sub">Есть: ${owned} · Лимит: ${max} · В колоде: ${inDeck}</div></div><button class="deck-count-btn" onclick="changeDeck('${c.id}',-1)" ${inDeck<=0?'disabled':''}>−</button><button class="deck-count-btn plus" onclick="changeDeck('${c.id}',1)" ${inDeck>=max||deck.length>=30?'disabled':''}>+</button></div>`});
  wrap.innerHTML=html;
 }
-function buildPlayerDeckAuto(){const deck=[];const allCards=getAllCards();for(const c of allCards){const owned=G.collection[c.id]||0;if(owned<=0||c.token)continue;const max=Math.min(owned,c.rarity==='legendary'?1:2);for(let i=0;i<max&&deck.length<30;i++)deck.push(c.id)}while(deck.length<10)deck.push('vhs_kid');return deck}
+function buildPlayerDeckAuto(){const deck=[];const allCards=getAllCards();for(const c of allCards){const owned=G.collection[c.id]||0;if(owned<=0||c.token)continue;const max=Math.min(owned,c.rarity==='legendary'?1:2);for(let i=0;i<max&&deck.length<30;i++)deck.push(c.id)}while(deck.length<10)deck.push('zerohope');return deck}
 function isValidDeck(deck){if(!Array.isArray(deck)||deck.length<10||deck.length>30)return false;const cnt={};for(const id of deck){const c=CARDS[id];if(!c||c.token)return false;cnt[id]=(cnt[id]||0)+1;if(cnt[id]>(c.rarity==='legendary'?1:2))return false;if((G.collection[id]||0)<cnt[id])return false}return true}
 function getBattleDeck(){if(isValidDeck(G.deck))return [...G.deck];return buildPlayerDeckAuto()}
 /* DIALOGUE */
@@ -805,17 +860,79 @@ function uid(){return Date.now()+Math.floor(Math.random()*100000)}
 function startBattle(diff,custom=null,opts={}){
  let diffData;if(custom)diffData={name:custom.name,avatar:custom.avatar,hp:custom.hp,reward:custom.rewardCoins||50,passive:custom.passive||null};else diffData={easy:{name:'ДИДЖЕЙ БЛЭКАУТ',avatar:'🎧',hp:300,reward:40},medium:{name:'ЭМСИ РИПЕР',avatar:'🎤',hp:450,reward:70},hard:{name:'ПРОДЮСЕР',avatar:'👑',hp:600,reward:120}}[diff];
  let playerDeck;if(opts.deck)playerDeck=opts.deck;else playerDeck=getBattleDeck();
- B={difficulty:diff,reward:diffData.reward,rewardRecords:custom?.rewardRecords||0,
+ B={difficulty:diff,reward:diffData.reward,rewardRecords:custom?.rewardRecords||0,mode:opts.mode||'normal',
   customStory:custom&&custom.story?{branchId:custom.branchId,idx:custom.idx,records:custom.rewardRecords||0,winText:STORY_BRANCHES.find(b=>b.id===custom.branchId)?.nodes[custom.idx]?.win||''}:null,
   busy:false,mulligan:true,turn:'mulligan',turnNum:0,selectedAttacker:null,targeting:null,log:['Бой начался!'],timerId:null,timerLeft:0,
-  player:{hp:500,maxHp:500,mana:0,maxMana:0,deck:shuffle([...playerDeck]),hand:[],front:[],back:[],fatigue:0},
-  enemy:{hp:diffData.hp,maxHp:diffData.hp,mana:0,maxMana:0,deck:shuffle(buildEnemyDeck(diff)),hand:[],front:[],back:[],fatigue:0,name:diffData.name,avatar:diffData.avatar,passive:diffData.passive,turnCount:0}};
+  player:{hp:500,maxHp:500,mana:0,maxMana:0,deck:shuffle([...playerDeck]),hand:[],front:[],back:[],discard:[],fatigue:0},
+  enemy:{hp:diffData.hp,maxHp:diffData.hp,mana:0,maxMana:0,deck:shuffle(buildEnemyDeck(diff)),hand:[],front:[],back:[],discard:[],fatigue:0,name:diffData.name,avatar:diffData.avatar,passive:diffData.passive,turnCount:0}};
+ if(B.mode==='survival')B.log.push('☠️ Режим: дуэль на выживание — оба героя теряют HP каждый ход.');
+ if(B.mode==='manalottery')B.log.push('🎲 Режим: мана-лотерея — мана каждый ход случайная.');
  drawCards('player',4);drawCards('enemy',4);showField();renderBattle();renderMulliganModal();SFX.play('open');
 }
-function drawCards(side,n){for(let i=0;i<n;i++){const p=B[side];if(p.deck.length===0){p.fatigue++;p.hp-=p.fatigue*30;logMsg(`${side==='player'?'Ты':'Враг'} получил ${p.fatigue*30} урона от истощения`);continue}if(p.hand.length<10)p.hand.push(p.deck.pop())}}
+function searchRandomBattle(){
+ SFX.play('open');
+ document.getElementById('modalBox').innerHTML=`<div style="text-align:center;padding:10px 0"><div class="search-spinner"></div><h3 style="margin-top:12px">Поиск случайного игрока...</h3><p>Подбираем соперника по твоему уровню</p></div>`;
+ document.getElementById('modal').classList.add('show');
+ setTimeout(()=>{
+  closeModal();const opp=RANDOM_PLAYERS[Math.floor(Math.random()*RANDOM_PLAYERS.length)];
+  const hp=Math.min(650,420+G.level*20);
+  toast('Соперник найден: '+opp.nick);
+  startBattle('medium',{name:'ИГРОК '+opp.nick,avatar:opp.avatar,hp,rewardCoins:80+G.level*5,rewardRecords:1},{mode:'normal'});
+ },1500);
+}
+function startSpecialBattle(mode){
+ const opp=RANDOM_PLAYERS[Math.floor(Math.random()*RANDOM_PLAYERS.length)];
+ const hp=mode==='survival'?Math.min(700,480+G.level*15):Math.min(650,450+G.level*15);
+ startBattle('medium',{name:(mode==='survival'?'ДУЭЛЬ ВЫЖИВАНИЯ · ':'МАНА-ЛОТЕРЕЯ · ')+opp.nick,avatar:opp.avatar,hp,rewardCoins:90,rewardRecords:2},{mode});
+ toast(mode==='survival'?'☠️ Дуэль на выживание!':'🎲 Мана-лотерея!');
+}
+function drawCards(side,n){
+ for(let i=0;i<n;i++){
+  const p=B[side];
+  if(p.hand.length>=10){logMsg(side==='player'?'Рука полна — карта сгорела':'Рука врага полна');if(side==='player')toast('Рука полна — карта сгорела');continue}
+  if(p.deck.length===0){
+   if(p.discard&&p.discard.length>0){
+    p.deck=shuffle([...p.discard]);p.discard=[];
+    logMsg(`🔄 ${side==='player'?'Твой':'Вражеский'} сброс замешан в колоду (${p.deck.length} карт)`);
+    if(side==='player'){toast('Сброс замешан в колоду');SFX.play('spin')}
+   }else{
+    p.fatigue++;p.hp-=p.fatigue*30;logMsg(`${side==='player'?'Ты':'Враг'} получил ${p.fatigue*30} урона от истощения`);continue;
+   }
+  }
+  const id=p.deck.pop();
+  if(id){p.hand.push(id);animateDraw(side)}
+ }
+}
+function animateDraw(side){
+ try{
+  const deckEl=side==='player'?document.getElementById('playerDeckBtn'):document.getElementById('enemyDeckCount');
+  const handEl=side==='player'?document.getElementById('hand'):document.getElementById('enemyHero');
+  if(!deckEl||!handEl)return;
+  const r=deckEl.getBoundingClientRect(),hr=handEl.getBoundingClientRect();
+  const fly=document.createElement('div');fly.className='draw-fly';fly.textContent='🂠';
+  fly.style.left=(r.left+r.width/2)+'px';fly.style.top=(r.top+r.height/2)+'px';
+  document.body.appendChild(fly);
+  requestAnimationFrame(()=>{fly.style.transform=`translate(${hr.left+hr.width/2-(r.left+r.width/2)}px, ${hr.top+hr.height/2-(r.top+r.height/2)}px) scale(.55) rotate(18deg)`;fly.style.opacity='0'});
+  setTimeout(()=>fly.remove(),460);
+ }catch(e){}
+}
 function logMsg(m){B.log.push(m);if(B.log.length>30)B.log.shift()}
 function showTurnBanner(t){const el=document.getElementById('turnBanner');el.textContent=t;el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
 function openBattleLog(){if(!B){toast('Нет активного боя');return}const lines=B.log.slice(-18).map(l=>`<div style="padding:4px 0;border-bottom:1px solid #e7f2fb;font-size:12px;color:var(--navy)">${l}</div>`).join('');document.getElementById('modalBox').innerHTML=`<h3>📜 Лог боя</h3><div style="margin-bottom:12px">${lines||'Пока пусто'}</div><button class="btn" style="width:100%" onclick="closeModal()">Закрыть</button>`;document.getElementById('modal').classList.add('show');SFX.play('open')}
+function openDeckModal(side,type){
+ if(!B){toast('Нет активного боя');return}
+ const p=B[side];const arr=type==='deck'?p.deck:p.discard;
+ if(side==='enemy'&&type==='deck'){
+  document.getElementById('modalBox').innerHTML=`<h3>🂠 Колода врага</h3><p>Скрыта от игрока. Осталось карт: <b>${arr.length}</b>. В сбросе: <b>${p.discard.length}</b>.</p><button class="btn outline" style="width:100%" onclick="closeModal()">Закрыть</button>`;
+  document.getElementById('modal').classList.add('show');return;
+ }
+ const sorted=[...arr].sort((a,b)=>(CARDS[a]?.cost||0)-(CARDS[b]?.cost||0));
+ const items=sorted.map(id=>{const c=CARDS[id];if(!c)return '';return `<div class="craft-item"><div class="mini-card arch-${c.arch||'rapper'}"><div class="cost">${c.cost}</div><div class="emoji">${c.emoji||'🎵'}</div><div class="cname">${c.name}</div></div><div class="craft-info"><div class="cname">${c.name}</div><div class="cclass">${c.cls||''} · ${c.rarity}</div><div class="cstats">⚡ ${c.cost} · ⚔️ ${c.atk||0} / ❤️ ${c.hp||0}</div></div></div>`}).join('');
+ const title=type==='deck'?'🂠 Колода':'🗑 Сброс';
+ const who=side==='player'?'твоя':'врага';
+ document.getElementById('modalBox').innerHTML=`<h3>${title} (${who})</h3><p>Карт: <b>${arr.length}</b></p>${items||'<div style="font-size:12px;color:var(--dim);padding:8px">Пусто</div>'}<button class="btn outline" style="width:100%;margin-top:10px" onclick="closeModal()">Закрыть</button>`;
+ document.getElementById('modal').classList.add('show');SFX.play('open');
+}
 function allBoard(side){return [...B[side].front,...B[side].back]}
 function createMinion(cardId,row){const c=CARDS[cardId];return{uid:uid(),cardId,row,arch:c.arch,atk:c.atk||0,hp:c.hp||1,maxHp:c.hp||1,shield:c.shield||0,poison:0,canAttack:!!c.charge,taunt:!!c.taunt,cleave:!!c.cleave,charge:!!c.charge,doubleStrike:!!c.doubleStrike,deadly:!!c.deadly,lifesteal:!!c.lifesteal,elusive:!!c.elusive,enrage:c.enrage||0,poisonOnHit:c.poisonOnHit||0,synergy:c.synergy||null,summonedTurn:B?B.turnNum:0,hasAttacked:false}}
 function renderMulliganModal(){const cards=B.player.hand.map((id,i)=>{const c=CARDS[id];const sel=(B.mulliganSel||[]).includes(i);return `<div class="${cardClass(c)} ${sel?'selected':''}" onclick="toggleMulligan(${i})">${cardInnerHTML(c)}</div>`}).join('');document.getElementById('modalBox').innerHTML=`<h3>Стартовая рука</h3><p>Нажми на карты, которые хочешь заменить (до 3), затем подтверди.</p><div class="mulligan-grid">${cards}</div><button class="btn green" style="width:100%" onclick="confirmMulligan()">Подтвердить</button>`;document.getElementById('modal').classList.add('show')}
@@ -827,21 +944,57 @@ function damageHero(side,amount,source){const p=B[side];p.hp-=amount;spawnFloat(
 function damageMinion(m,amount,source,isAttack){let dmg=Math.max(0,amount),absorbed=0;if(m.shield>0){absorbed=Math.min(m.shield,dmg);m.shield-=absorbed;dmg-=absorbed}const actual=Math.max(0,dmg);m.hp-=actual;if(actual>0&&m.enrage&&m.hp>0){m.atk+=m.enrage;const el=document.querySelector(`[data-uid="${m.uid}"]`);if(el)spawnFloatEl(el,'+'+m.enrage,'buff')}if(source&&source.poisonOnHit&&m.hp>0)m.poison=(m.poison||0)+source.poisonOnHit;if(source&&source.deadly&&isAttack&&actual>0)m.hp=0;return{actual,absorbed}}
 function applySynergy(side,m){if(!m.synergy)return;const others=allBoard(side).filter(x=>x.uid!==m.uid);if(others.some(x=>x.arch===m.synergy.arch)){m.atk+=m.synergy.atk||0;m.hp+=m.synergy.hp||0;m.maxHp+=m.synergy.hp||0;logMsg(`Синергия: ${CARDS[m.cardId].name} получает +${m.synergy.atk||0}/+${m.synergy.hp||0}`);const el=document.querySelector(`[data-uid="${m.uid}"]`);if(el)spawnFloatEl(el,`+${m.synergy.atk||0}/+${m.synergy.hp||0}`,'buff')}}
 function applyBattlecry(c,side,minion){const bc=c.battlecry;if(!bc)return;const p=B[side],oppSide=side==='player'?'enemy':'player',opp=B[oppSide];if(bc.type==='selfHp'){minion.hp+=bc.val;minion.maxHp+=bc.val}else if(bc.type==='selfAtk')minion.atk+=bc.val;else if(bc.type==='draw')drawCards(side,bc.val);else if(bc.type==='dmgRandomEnemy'){const all=allBoard(oppSide);if(all.length>0){const t=all[Math.floor(Math.random()*all.length)];const res=damageMinion(t,bc.val,null,false);const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el)spawnFloatEl(el,'-'+res.actual,'dmg')}else damageHero(oppSide,bc.val,null)}else if(bc.type==='buffAllFriendly'){allBoard(side).forEach(m=>{m.atk+=bc.val;m.hp+=bc.val;m.maxHp+=bc.val})}else if(bc.type==='gainMana')p.mana=Math.min(10,p.mana+bc.val);else if(bc.type==='aoeEnemy'){allBoard(oppSide).forEach(m=>{const res=damageMinion(m,bc.val,null,false);const el=document.querySelector(`[data-uid="${m.uid}"]`);if(el)spawnFloatEl(el,'-'+res.actual,'dmg')});shakeField()}else if(bc.type==='healHero')healHero(side,bc.val);applySynergy(side,minion)}
-function applyDeathrattle(c,side,minion){const dr=c.deathrattle;if(!dr)return;const oppSide=side==='player'?'enemy':'player';if(dr.type==='dmgRandomEnemy'){const all=allBoard(oppSide);if(all.length>0){const t=all[Math.floor(Math.random()*all.length)];const res=damageMinion(t,dr.val,null,false);const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el)spawnFloatEl(el,'-'+res.actual,'dmg');logMsg(`💀 ${c.name}: ${dr.val} урона ${CARDS[t.cardId].name}`)}else{damageHero(oppSide,dr.val,null);logMsg(`💀 ${c.name}: ${dr.val} урона герою`)}}else if(dr.type==='summon'){if(B[side].front.length<3&&CARDS[dr.val]){const m=createMinion(dr.val,'front');m.canAttack=false;B[side].front.push(m);logMsg(`💀 ${c.name}: призван призрак`)}}else if(dr.type==='healHero'){healHero(side,dr.val)}}
+function applyDeathrattle(c,side,minion){const dr=c.deathrattle;if(!dr)return;const oppSide=side==='player'?'enemy':'player';if(dr.type==='dmgRandomEnemy'){const all=allBoard(oppSide);if(all.length>0){const t=all[Math.floor(Math.random()*all.length)];const res=damageMinion(t,dr.val,null,false);const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el)spawnFloatEl(el,'-'+res.actual,'dmg');logMsg(`💀 ${c.name}: ${dr.val} урона ${CARDS[t.cardId].name}`)}else{damageHero(oppSide,dr.val,null);logMsg(`💀 ${c.name}: ${dr.val} урона герою`)}}else if(dr.type==='summon'){if(B[side].front.length<5&&CARDS[dr.val]){const m=createMinion(dr.val,'front');m.canAttack=false;B[side].front.push(m);logMsg(`💀 ${c.name}: призван призрак`)}}else if(dr.type==='healHero'){healHero(side,dr.val)}}
 function checkDeaths(){['player','enemy'].forEach(side=>{const p=B[side];['front','back'].forEach(row=>{const dead=p[row].filter(m=>m.hp<=0);dead.forEach(m=>{const c=CARDS[m.cardId];if(c&&c.deathrattle)applyDeathrattle(c,side,m);logMsg(`${c?c.name:'Карта'} погибает`)});p[row]=p[row].filter(m=>m.hp>0)})})}
 async function animateDeathsAndRender(){if(!B)return;let any=false;['player','enemy'].forEach(side=>{['front','back'].forEach(row=>{B[side][row].filter(m=>m.hp<=0).forEach(m=>{any=true;const el=document.querySelector(`#${side}${row==='front'?'Front':'Back'} [data-uid="${m.uid}"]`);if(el){el.classList.add('anim-death');spawnParticles(el,archColor(CARDS[m.cardId].arch),14)}})})});if(any){SFX.play('hit');await sleep(480)}checkDeaths();renderBattle()}
-function applySpellEffect(c,side,targetInfo){const oppSide=side==='player'?'enemy':'player',opp=B[oppSide];if(c.dmg){if(c.target==='enemy'){if(targetInfo&&targetInfo.type==='hero'){damageHero(oppSide,c.dmg,null);logMsg(`💥 ${c.name}: ${c.dmg} урона герою`);if(side==='player')G.quests.dealDmg=(G.quests.dealDmg||0)+c.dmg}else if(targetInfo&&targetInfo.minion){const t=targetInfo.minion;const res=damageMinion(t,c.dmg,null,false);const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el){spawnFloatEl(el,'-'+res.actual,'dmg');spawnImpactEl(el,'💥');el.classList.add('anim-hit')}shakeField();logMsg(`💥 ${c.name}: ${res.actual} урона ${CARDS[t.cardId].name}`);if(side==='player')G.quests.dealDmg=(G.quests.dealDmg||0)+res.actual}}else if(c.target==='all_enemy_minions'){const targets=allBoard(oppSide);targets.forEach(t=>{const res=damageMinion(t,c.dmg,null,false);const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el){spawnFloatEl(el,'-'+res.actual,'dmg');el.classList.add('anim-hit')}});shakeField();logMsg(`💥 ${c.name}: ${c.dmg} урона всем врагам`);if(side==='player')G.quests.dealDmg=(G.quests.dealDmg||0)+c.dmg*targets.length}else if(c.target==='all_minions'){allBoard('enemy').forEach(t=>damageMinion(t,c.dmg,null,false));allBoard('player').forEach(t=>damageMinion(t,c.dmg,null,false));shakeField();logMsg(`💥 ${c.name}: ${c.dmg} урона всем существам`)}}if(targetInfo&&targetInfo.minion&&(c.buffAtk||c.buffHp||c.shieldGrant||c.taunt)){const t=targetInfo.minion;if(c.buffAtk)t.atk+=c.buffAtk;if(c.buffHp){t.hp+=c.buffHp;t.maxHp+=c.buffHp}if(c.shieldGrant)t.shield=(t.shield||0)+c.shieldGrant;if(c.taunt)t.taunt=true;const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el)spawnFloatEl(el,`+${c.buffAtk||0}/+${c.buffHp||0}`,'buff')}if(c.draw)drawCards(side,c.draw);if(c.heal)healHero(side,c.heal);if(side==='player')saveG()}
+function spellImpactFX(elOrId,color='#38b6ff'){
+ const el=typeof elOrId==='string'?document.getElementById(elOrId):elOrId;if(!el)return;
+ const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const rune=document.createElement('div');rune.className='rune-circle';rune.style.left=cx+'px';rune.style.top=cy+'px';rune.style.borderColor=color;document.body.appendChild(rune);setTimeout(()=>rune.remove(),950);
+ const bx=window.innerWidth/2,by=window.innerHeight*.44;const dx=cx-bx,dy=cy-by,dist=Math.max(20,Math.hypot(dx,dy)),ang=Math.atan2(dy,dx)*180/Math.PI;
+ const beam=document.createElement('div');beam.className='spell-beam';beam.style.left=bx+'px';beam.style.top=by+'px';beam.style.width=dist+'px';beam.style.transform=`rotate(${ang}deg)`;beam.style.background=`linear-gradient(90deg,transparent,${color},#fff,${color},transparent)`;document.body.appendChild(beam);setTimeout(()=>beam.remove(),420);
+ for(let i=0;i<3;i++){const ring=document.createElement('div');ring.className='impact-ring';ring.style.left=cx+'px';ring.style.top=cy+'px';ring.style.animationDelay=(i*.06)+'s';document.body.appendChild(ring);setTimeout(()=>ring.remove(),620+i*60)}
+ const burst=document.createElement('div');burst.className='impact-burst';burst.textContent='✨';burst.style.left=cx+'px';burst.style.top=cy+'px';document.body.appendChild(burst);setTimeout(()=>burst.remove(),620);
+ spawnParticles(el,color,28);
+ for(let i=0;i<10;i++){const a=Math.random()*Math.PI*2,d=50+Math.random()*90;const sh=document.createElement('div');sh.className='ice-shard';sh.style.left=cx+'px';sh.style.top=cy+'px';sh.style.setProperty('--rot',(Math.random()*360)+'deg');sh.style.setProperty('--dx',Math.cos(a)*d+'px');sh.style.setProperty('--dy',Math.sin(a)*d+'px');sh.style.animationDelay=(Math.random()*.08)+'s';document.body.appendChild(sh);setTimeout(()=>sh.remove(),760)}
+}
+function applySpellEffect(c,side,targetInfo){
+ const oppSide=side==='player'?'enemy':'player',opp=B[oppSide];
+ const fxColor=c.rarity==='legendary'?'#f59e0b':c.rarity==='epic'?'#8b5cf6':'#38b6ff';
+ if(c.dmg){
+  if(c.target==='enemy'){
+   if(targetInfo&&targetInfo.type==='hero'){const heroEl=oppSide==='player'?'playerHero':'enemyHero';damageHero(oppSide,c.dmg,null);spellImpactFX(heroEl,fxColor);logMsg(`💥 ${c.name}: ${c.dmg} урона герою`);if(side==='player')G.quests.dealDmg=(G.quests.dealDmg||0)+c.dmg}
+   else if(targetInfo&&targetInfo.minion){const t=targetInfo.minion;const res=damageMinion(t,c.dmg,null,false);const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el){spawnFloatEl(el,'-'+res.actual,'dmg');el.classList.add('anim-hit');spellImpactFX(el,fxColor)}shakeField();logMsg(`💥 ${c.name}: ${res.actual} урона ${CARDS[t.cardId].name}`);if(side==='player')G.quests.dealDmg=(G.quests.dealDmg||0)+res.actual}
+  }else if(c.target==='all_enemy_minions'){
+   const targets=allBoard(oppSide);targets.forEach(t=>{const res=damageMinion(t,c.dmg,null,false);const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el){spawnFloatEl(el,'-'+res.actual,'dmg');el.classList.add('anim-hit');spellImpactFX(el,fxColor)}});shakeField();logMsg(`💥 ${c.name}: ${c.dmg} урона всем врагам`);if(side==='player')G.quests.dealDmg=(G.quests.dealDmg||0)+c.dmg*targets.length;
+  }else if(c.target==='all_minions'){
+   allBoard('enemy').forEach(t=>damageMinion(t,c.dmg,null,false));allBoard('player').forEach(t=>damageMinion(t,c.dmg,null,false));shakeField();logMsg(`💥 ${c.name}: ${c.dmg} урона всем существам`);
+  }
+ }
+ if(targetInfo&&targetInfo.minion&&(c.buffAtk||c.buffHp||c.shieldGrant||c.taunt)){
+  const t=targetInfo.minion;if(c.buffAtk)t.atk+=c.buffAtk;if(c.buffHp){t.hp+=c.buffHp;t.maxHp+=c.buffHp}if(c.shieldGrant)t.shield=(t.shield||0)+c.shieldGrant;if(c.taunt)t.taunt=true;const el=document.querySelector(`[data-uid="${t.uid}"]`);if(el){spawnFloatEl(el,`+${c.buffAtk||0}/+${c.buffHp||0}`,'buff');spellImpactFX(el,fxColor)}
+ }
+ if(c.draw)drawCards(side,c.draw);
+ if(c.heal){healHero(side,c.heal);spellImpactFX(side==='player'?'playerHero':'enemyHero',fxColor);SFX.play('heal')}
+ if(side==='player')saveG();
+}
 /* PASSIVES */
-function applyEnemyPassive(){const e=B.enemy;if(!e.passive)return;const t=(e.turnCount||0);if(e.passive==='enrage_all'){if(t%2===0){allBoard('enemy').forEach(m=>{m.atk+=10;const el=document.querySelector(`[data-uid="${m.uid}"]`);if(el)spawnFloatEl(el,'+10','buff')});logMsg('👑 Король квартала: все его существа получают +10 к атаке!')}}else if(e.passive==='summon_shadow'){if(t%2===0&&(e.front.length<3||e.back.length<3)){const row=e.back.length<3?'back':'front';const m=createMinion('token_shadow',row);m.canAttack=false;e[row].push(m);logMsg('🕴️ Владелец клуба призывает ТЕНЬ 20/20!');SFX.play('summon')}}else if(e.passive==='dark_pulse'){if(t%2===0){damageHero('player',15,null);logMsg('🖤 Тёмный Принц: тёмный импульс на 15 урона!')}}}
+function applyEnemyPassive(){const e=B.enemy;if(!e.passive)return;const t=(e.turnCount||0);if(e.passive==='enrage_all'){if(t%2===0){allBoard('enemy').forEach(m=>{m.atk+=10;const el=document.querySelector(`[data-uid="${m.uid}"]`);if(el)spawnFloatEl(el,'+10','buff')});logMsg('👑 Король квартала: все его существа получают +10 к атаке!')}}else if(e.passive==='summon_shadow'){if(t%2===0&&(e.front.length<5||e.back.length<5)){const row=e.back.length<5?'back':'front';const m=createMinion('token_shadow',row);m.canAttack=false;e[row].push(m);logMsg('🕴️ Владелец клуба призывает ТЕНЬ 20/20!');SFX.play('summon')}}else if(e.passive==='dark_pulse'){if(t%2===0){damageHero('player',15,null);logMsg('🖤 Тёмный Принц: тёмный импульс на 15 урона!')}}}
 /* TURN */
 function clearTurnTimer(){if(B&&B.timerId){clearInterval(B.timerId);B.timerId=null}const el=document.getElementById('turnTimer');if(el)el.textContent='—'}
 function updateTimerUI(){const el=document.getElementById('turnTimer');if(el)el.textContent=(B&&B.turn==='player'&&!B.mulligan)?(B.timerLeft+'с'):'—'}
 function startTurnTimer(){clearTurnTimer();if(!B)return;B.timerLeft=45;updateTimerUI();B.timerId=setInterval(()=>{if(!B||B.turn!=='player'||B.busy||B.mulligan)return;B.timerLeft--;updateTimerUI();if(B.timerLeft<=0){clearTurnTimer();logMsg('⏰ Время вышло — ход передан');endTurn()}},1000)}
 async function startTurn(side){
  if(!B)return;B.turn=side;B.turnNum++;B.selectedAttacker=null;B.targeting=null;B.busy=false;const p=B[side];
+ if(B.mode==='survival'){
+  damageHero('player',15,null);damageHero('enemy',15,null);logMsg('☠️ Дуэль на выживание: оба героя теряют по 15 HP');
+  if(B.enemy.hp<=0){winBattle();return}if(B.player.hp<=0){loseBattle();return}
+  await sleep(220);
+ }
  let poisoned=false;[...p.front,...p.back].forEach(m=>{if(m.poison>0){const tick=m.poison;const res=damageMinion(m,tick,null,false);m.poison=0;const el=document.querySelector(`[data-uid="${m.uid}"]`);if(el)spawnFloatEl(el,'-'+res.actual,'dmg');logMsg(`☠️ Яд нанёс ${res.actual} урона ${CARDS[m.cardId].name}`);poisoned=true}});
- if(poisoned){SFX.play('hit');checkDeaths();await sleep(350)}
- p.maxMana=Math.min(10,p.maxMana+1);p.mana=p.maxMana;allBoard(side).forEach(m=>m.canAttack=true);drawCards(side,1);
+ if(poisoned){SFX.play('hit');checkDeaths();await sleep(320)}
+ if(B.mode==='manalottery'){p.maxMana=1+Math.floor(Math.random()*10);p.mana=p.maxMana;logMsg(`🎲 Мана-лотерея: ${p.maxMana} маны`)}else{p.maxMana=Math.min(10,p.maxMana+1);p.mana=p.maxMana}
+ allBoard(side).forEach(m=>m.canAttack=true);drawCards(side,1);
  if(p.hp<=0){if(side==='player')loseBattle();else winBattle();return}
  if(side==='enemy'){B.enemy.turnCount=(B.enemy.turnCount||0)+1;applyEnemyPassive();if(B.player.hp<=0){loseBattle();return}logMsg('— Ход врага —');showTurnBanner('ХОД ВРАГА');updateTimerUI();renderBattle();setTimeout(enemyTurn,1150)}
  else{logMsg('— Твой ход —');showTurnBanner('ТВОЙ ХОД');renderBattle();startTurnTimer()}
@@ -883,14 +1036,14 @@ async function executeAttack(side,attacker,targetInfo){
 }
 async function enemyTurn(){
  if(!B||B.turn!=='enemy')return;B.busy=true;const e=B.enemy;let guard=0;
- while(guard++<12){const playable=e.hand.filter(id=>{const c=CARDS[id];if(!c)return false;if(c.cost>e.mana)return false;if(c.type==='minion'){if(c.taunt&&e.front.length>=3)return false;if(!c.taunt&&e.front.length>=3&&e.back.length>=3)return false}if(c.type==='spell'&&c.target==='friendly'&&allBoard('enemy').length===0)return false;return true});if(!playable.length)break;playable.sort((a,b)=>CARDS[b].cost-CARDS[a].cost);await playEnemyCardAnimated(playable[0]);if(!B||B.player.hp<=0){loseBattle();return}await sleep(800)}
+ while(guard++<12){const playable=e.hand.filter(id=>{const c=CARDS[id];if(!c)return false;if(c.cost>e.mana)return false;if(c.type==='minion'){if(c.taunt&&e.front.length>=5)return false;if(!c.taunt&&e.front.length>=5&&e.back.length>=5)return false}if(c.type==='spell'&&c.target==='friendly'&&allBoard('enemy').length===0)return false;return true});if(!playable.length)break;playable.sort((a,b)=>CARDS[b].cost-CARDS[a].cost);await playEnemyCardAnimated(playable[0]);if(!B||B.player.hp<=0){loseBattle();return}await sleep(800)}
  const attackers=[...e.front,...e.back].filter(m=>m.canAttack&&m.atk>0);
  for(const m of attackers){if(!B||B.turn!=='enemy')return;if(!m.canAttack||m.hp<=0||m.atk<=0)continue;const target=chooseEnemyTarget(m);await executeAttack('enemy',m,target);if(!B)return;if(B.player.hp<=0){loseBattle();return}await sleep(340)}
  B.busy=false;if(B&&B.turn==='enemy'){B.turn='player';startTurn('player')}
 }
 async function playEnemyCardAnimated(cardId){
- if(!B)return;const c=CARDS[cardId],e=B.enemy;if(e.mana<c.cost)return;e.mana-=c.cost;const idx=e.hand.indexOf(cardId);if(idx>=0)e.hand.splice(idx,1);
- if(c.type==='minion'){let row='front';if(c.taunt)row='front';else{if(e.front.length>=3)row='back';else if(e.back.length>=3)row='front';else row=Math.random()<0.55?'front':'back'}if(e[row].length>=3){renderBattle();return}const m=createMinion(cardId,row);e[row].push(m);logMsg(`Враг разыграл ${c.name} (${row==='front'?'перед':'зад'})`);applyBattlecry(c,'enemy',m);renderBattle();SFX.play('summon');const newEl=document.querySelector(`#enemy${row==='front'?'Front':'Back'} [data-uid="${m.uid}"]`);if(newEl){newEl.classList.add('anim-summon');spawnParticles(newEl,archColor(c.arch),10)}vibrate('medium')}
+ if(!B)return;const c=CARDS[cardId],e=B.enemy;if(e.mana<c.cost)return;e.mana-=c.cost;const idx=e.hand.indexOf(cardId);if(idx>=0)e.hand.splice(idx,1);e.discard.push(cardId);
+ if(c.type==='minion'){let row='front';if(c.taunt)row='front';else{if(e.front.length>=5)row='back';else if(e.back.length>=5)row='front';else row=Math.random()<0.55?'front':'back'}if(e[row].length>=5){renderBattle();return}const m=createMinion(cardId,row);e[row].push(m);logMsg(`Враг разыграл ${c.name} (${row==='front'?'перед':'зад'})`);applyBattlecry(c,'enemy',m);renderBattle();SFX.play('summon');const newEl=document.querySelector(`#enemy${row==='front'?'Front':'Back'} [data-uid="${m.uid}"]`);if(newEl){newEl.classList.add('anim-summon');spawnParticles(newEl,archColor(c.arch),10)}vibrate('medium')}
  else{logMsg(`Враг разыграл ${c.name}`);await playSpellCast(cardId);let targetInfo=null;if(c.target==='enemy')targetInfo={type:'hero'};else if(c.target==='friendly'&&allBoard('enemy').length>0){const all=allBoard('enemy');targetInfo={type:'minion',minion:all[Math.floor(Math.random()*all.length)]}}applySpellEffect(c,'enemy',targetInfo);renderBattle();vibrate('medium')}
  await sleep(300);await animateDeathsAndRender();
 }
@@ -902,22 +1055,34 @@ function spawnImpactEl(el,s='💥'){spawnImpact(el,s)}
 function spawnSlash(el,color='#0a84ff'){if(!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const slash=document.createElement('div');slash.className='slash';slash.style.left=cx+'px';slash.style.top=cy+'px';slash.style.setProperty('--rot',(Math.random()*60-30)+'deg');slash.style.background=`linear-gradient(90deg,transparent,#fff 25%,${color} 55%,transparent)`;document.body.appendChild(slash);setTimeout(()=>slash.remove(),390)}
 function spawnParticles(elOrId,color='#0a84ff',count=14){const el=typeof elOrId==='string'?document.getElementById(elOrId):elOrId;if(!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<count;i++){const ang=Math.random()*Math.PI*2,dist=30+Math.random()*70;const sp=document.createElement('div');sp.className='spark2';sp.style.left=cx+'px';sp.style.top=cy+'px';sp.style.background=color;sp.style.setProperty('--dx',Math.cos(ang)*dist+'px');sp.style.setProperty('--dy',Math.sin(ang)*dist+'px');document.body.appendChild(sp);setTimeout(()=>sp.remove(),640)}}
 function shakeField(){const bf=document.getElementById('battleField');if(!bf)return;bf.classList.remove('screen-shake');void bf.offsetWidth;bf.classList.add('screen-shake');setTimeout(()=>bf.classList.remove('screen-shake'),360)}
-async function playSpellCast(cardId){const c=CARDS[cardId];if(!c)return;const layer=document.createElement('div');layer.className='spell-cast-layer';document.body.appendChild(layer);const flash=document.createElement('div');flash.className='spell-flash';layer.appendChild(flash);const cardEl=document.createElement('div');cardEl.className=cardClass(c)+' spell-cast-card';cardEl.innerHTML=cardInnerHTML(c);layer.appendChild(cardEl);void cardEl.offsetWidth;cardEl.classList.add('fly');SFX.play('spell');shakeField();await sleep(250);cardEl.classList.remove('fly');cardEl.classList.add('burst');flash.classList.add('go');for(let r=0;r<2;r++){const ring=document.createElement('div');ring.className='spell-ring';ring.style.animationDelay=(r*.08)+'s';layer.appendChild(ring);setTimeout(()=>ring.remove(),800+r*80)}const cx=window.innerWidth/2,cy=window.innerHeight*.44;for(let i=0;i<20;i++){const ang=Math.random()*Math.PI*2,dist=70+Math.random()*150;const sp=document.createElement('div');sp.className='spark2';sp.style.left=cx+'px';sp.style.top=cy+'px';sp.style.setProperty('--dx',Math.cos(ang)*dist+'px');sp.style.setProperty('--dy',Math.sin(ang)*dist+'px');sp.style.background=i%2===0?'#0a84ff':'#38b6ff';sp.style.width='7px';sp.style.height='7px';layer.appendChild(sp);setTimeout(()=>sp.remove(),720)}setTimeout(()=>layer.remove(),950);await sleep(400)}
+async function playSpellCast(cardId){
+ const c=CARDS[cardId];if(!c)return;const layer=document.createElement('div');layer.className='spell-cast-layer';document.body.appendChild(layer);
+ const flash=document.createElement('div');flash.className='spell-flash';layer.appendChild(flash);
+ const screenFlash=document.createElement('div');screenFlash.className='screen-spell-flash';document.body.appendChild(screenFlash);setTimeout(()=>screenFlash.remove(),520);
+ const cardEl=document.createElement('div');cardEl.className=cardClass(c)+' spell-cast-card';cardEl.innerHTML=cardInnerHTML(c);layer.appendChild(cardEl);
+ void cardEl.offsetWidth;cardEl.classList.add('fly');SFX.play('spell');shakeField();await sleep(250);
+ cardEl.classList.remove('fly');cardEl.classList.add('burst');flash.classList.add('go');
+ for(let r=0;r<3;r++){const ring=document.createElement('div');ring.className='spell-ring';ring.style.animationDelay=(r*.07)+'s';layer.appendChild(ring);setTimeout(()=>ring.remove(),820+r*70)}
+ const cx=window.innerWidth/2,cy=window.innerHeight*.44;const color=c.rarity==='legendary'?'#f59e0b':c.rarity==='epic'?'#8b5cf6':'#39b5ff';
+ for(let i=0;i<32;i++){const ang=Math.random()*Math.PI*2,dist=70+Math.random()*170;const sp=document.createElement('div');sp.className='spark2';sp.style.left=cx+'px';sp.style.top=cy+'px';sp.style.setProperty('--dx',Math.cos(ang)*dist+'px');sp.style.setProperty('--dy',Math.sin(ang)*dist+'px');sp.style.background=i%3===0?'#fff':i%3===1?color:'#38b6ff';sp.style.width='7px';sp.style.height='7px';layer.appendChild(sp);setTimeout(()=>sp.remove(),740)}
+ for(let i=0;i<12;i++){const ang=Math.random()*Math.PI*2,dist=60+Math.random()*130;const sh=document.createElement('div');sh.className='ice-shard';sh.style.left=cx+'px';sh.style.top=cy+'px';sh.style.setProperty('--rot',(Math.random()*360)+'deg');sh.style.setProperty('--dx',Math.cos(ang)*dist+'px');sh.style.setProperty('--dy',Math.sin(ang)*dist+'px');layer.appendChild(sh);setTimeout(()=>sh.remove(),760)}
+ setTimeout(()=>layer.remove(),980);await sleep(420);
+}
 function showAimLine(fromEl,x,y,color='#0a84ff'){const svg=document.getElementById('aimSvg'),path=document.getElementById('aimPath'),dot=document.getElementById('aimDot');if(!fromEl)return;const r=fromEl.getBoundingClientRect(),sx=r.left+r.width/2,sy=r.top+r.height/2;const dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy),nx=-dy/(dist||1),ny=dx/(dist||1);const midx=(sx+x)/2+nx*Math.min(70,dist*.18),midy=(sy+y)/2+ny*Math.min(70,dist*.18);path.setAttribute('d',`M ${sx} ${sy} Q ${midx} ${midy} ${x} ${y}`);path.style.stroke=color;if(dot){dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.style.fill=color}svg.classList.add('show')}
 function hideAimLine(){const svg=document.getElementById('aimSvg');if(svg)svg.classList.remove('show')}
 /* PLAYER ACTIONS */
 async function playHandCard(handIdx,forcedRow=null){
  if(!B||B.turn!=='player'||B.busy||B.mulligan)return;const cardId=B.player.hand[handIdx];const c=CARDS[cardId];if(!c)return;if(B.player.mana<c.cost){SFX.play('error');toast('Не хватает маны');return}
  if(c.type==='minion'){
-  let row=forcedRow;if(c.taunt)row='front';if(!row){if(B.player.front.length<3)row='front';else if(B.player.back.length<3)row='back'}
+  let row=forcedRow;if(c.taunt)row='front';if(!row){if(B.player.front.length<5)row='front';else if(B.player.back.length<5)row='back'}
   if(!row){SFX.play('error');toast('Оба ряда заполнены');return}
-  if(B.player[row].length>=3){if(row==='front'&&B.player.back.length<3&&!c.taunt)row='back';else{SFX.play('error');toast(row==='front'?'Передняя линия заполнена':'Задняя линия заполнена');return}}
-  B.busy=true;B.player.mana-=c.cost;B.player.hand.splice(handIdx,1);const m=createMinion(cardId,row);B.player[row].push(m);logMsg(`Ты разыграл ${c.name} (${row==='front'?'перед':'зад'})`);SFX.play('summon');applyBattlecry(c,'player',m);
+  if(B.player[row].length>=5){if(row==='front'&&B.player.back.length<5&&!c.taunt)row='back';else{SFX.play('error');toast(row==='front'?'Передняя линия заполнена':'Задняя линия заполнена');return}}
+  B.busy=true;B.player.mana-=c.cost;B.player.hand.splice(handIdx,1);B.player.discard.push(cardId);const m=createMinion(cardId,row);B.player[row].push(m);logMsg(`Ты разыграл ${c.name} (${row==='front'?'перед':'зад'})`);SFX.play('summon');applyBattlecry(c,'player',m);
   if(c.battlecry&&(c.battlecry.type==='dmgRandomEnemy'||c.battlecry.type==='aoeEnemy'))G.quests.dealDmg=(G.quests.dealDmg||0)+(c.battlecry.val||0);
   G.quests.playMinions=(G.quests.playMinions||0)+1;saveG();renderBattle();const newEl=document.querySelector(`#player${row==='front'?'Front':'Back'} [data-uid="${m.uid}"]`);if(newEl){newEl.classList.add('anim-summon');spawnParticles(newEl,archColor(c.arch),12)}vibrate('medium');await sleep(420);await animateDeathsAndRender();B.busy=false;if(B&&B.enemy.hp<=0){winBattle();return}if(B)renderBattle();return;
  }
  if(c.target==='self'||c.target==='all_enemy_minions'||c.target==='all_minions'){
-  B.busy=true;B.player.mana-=c.cost;B.player.hand.splice(handIdx,1);logMsg(`Ты разыграл ${c.name}`);renderBattle();await playSpellCast(cardId);applySpellEffect(c,'player',null);vibrate('medium');await sleep(280);await animateDeathsAndRender();B.busy=false;if(B&&B.enemy.hp<=0){winBattle();return}if(B)renderBattle();return;
+  B.busy=true;B.player.mana-=c.cost;B.player.hand.splice(handIdx,1);B.player.discard.push(cardId);logMsg(`Ты разыграл ${c.name}`);renderBattle();await playSpellCast(cardId);applySpellEffect(c,'player',null);vibrate('medium');await sleep(280);await animateDeathsAndRender();B.busy=false;if(B&&B.enemy.hp<=0){winBattle();return}if(B)renderBattle();return;
  }
  B.targeting={handIdx,cardId,targetType:c.target};B.selectedAttacker=null;SFX.play('click');renderBattle();
 }
@@ -929,7 +1094,7 @@ async function targetEnemyMinion(uidVal){
  if(B.targeting&&B.targeting.targetType==='enemy'){
   B.busy=true;const c=CARDS[B.targeting.cardId],t=allBoard('enemy').find(x=>x.uid===uidVal);if(!t||t.elusive){B.busy=false;if(t&&t.elusive)toast('Уклонение: нельзя выбрать целью заклинания');return}
   if(B.enemy.front.length>0&&t.row!=='front'){B.busy=false;toast('Передняя линия защищает');return}
-  B.player.mana-=c.cost;B.player.hand.splice(B.targeting.handIdx,1);logMsg(`Ты разыграл ${c.name}`);renderBattle();await playSpellCast(c.id);applySpellEffect(c,'player',{type:'minion',minion:t});B.targeting=null;vibrate('medium');await sleep(260);await animateDeathsAndRender();B.busy=false;if(B&&B.enemy.hp<=0){winBattle();return}if(B)renderBattle();
+  B.player.mana-=c.cost;B.player.hand.splice(B.targeting.handIdx,1);B.player.discard.push(c.id);logMsg(`Ты разыграл ${c.name}`);renderBattle();await playSpellCast(c.id);applySpellEffect(c,'player',{type:'minion',minion:t});B.targeting=null;vibrate('medium');await sleep(260);await animateDeathsAndRender();B.busy=false;if(B&&B.enemy.hp<=0){winBattle();return}if(B)renderBattle();
  }
 }
 async function targetEnemyHero(){
@@ -937,10 +1102,10 @@ async function targetEnemyHero(){
  if(!canHitEnemyHero()){if(B.selectedAttacker||B.targeting){SFX.play('error');toast('Передняя линия защищает героя')}return}
  if(B.selectedAttacker){if(!B.selectedAttacker.canAttack||B.selectedAttacker.atk<=0){B.selectedAttacker=null;return}await executeAttack('player',B.selectedAttacker,{type:'hero'});return}
  if(B.targeting&&B.targeting.targetType==='enemy'){
-  B.busy=true;const c=CARDS[B.targeting.cardId];B.player.mana-=c.cost;B.player.hand.splice(B.targeting.handIdx,1);logMsg(`Ты разыграл ${c.name}`);renderBattle();await playSpellCast(c.id);applySpellEffect(c,'player',{type:'hero'});B.targeting=null;vibrate('medium');await sleep(260);await animateDeathsAndRender();B.busy=false;if(B&&B.enemy.hp<=0){winBattle();return}if(B)renderBattle();
+  B.busy=true;const c=CARDS[B.targeting.cardId];B.player.mana-=c.cost;B.player.hand.splice(B.targeting.handIdx,1);B.player.discard.push(c.id);logMsg(`Ты разыграл ${c.name}`);renderBattle();await playSpellCast(c.id);applySpellEffect(c,'player',{type:'hero'});B.targeting=null;vibrate('medium');await sleep(260);await animateDeathsAndRender();B.busy=false;if(B&&B.enemy.hp<=0){winBattle();return}if(B)renderBattle();
  }
 }
-function targetFriendlyMinion(uidVal){if(!B||B.busy)return;if(B.targeting&&B.targeting.targetType==='friendly'){const c=CARDS[B.targeting.cardId],t=allBoard('player').find(x=>x.uid===uidVal);if(!t)return;B.player.mana-=c.cost;B.player.hand.splice(B.targeting.handIdx,1);logMsg(`Ты разыграл ${c.name}`);playSpellCast(c.id);applySpellEffect(c,'player',{type:'minion',minion:t});B.targeting=null;checkDeaths();renderBattle()}}
+function targetFriendlyMinion(uidVal){if(!B||B.busy)return;if(B.targeting&&B.targeting.targetType==='friendly'){const c=CARDS[B.targeting.cardId],t=allBoard('player').find(x=>x.uid===uidVal);if(!t)return;B.player.mana-=c.cost;B.player.hand.splice(B.targeting.handIdx,1);B.player.discard.push(c.id);logMsg(`Ты разыграл ${c.name}`);playSpellCast(c.id);applySpellEffect(c,'player',{type:'minion',minion:t});B.targeting=null;checkDeaths();renderBattle()}}
 function heroClick(){if(Date.now()<suppressClickUntil)return;targetEnemyHero()}
 function removeOwnMinion(uidVal){
  if(!B||B.turn!=='player'||B.busy||B.mulligan)return;let removed=null;
@@ -951,16 +1116,24 @@ function removeOwnMinion(uidVal){
 /* RENDER BATTLE */
 function renderBattle(){
  if(!B){showLobby();return}showField();const e=B.enemy,p=B.player;
- document.getElementById('enemyAvatar').textContent=e.avatar;document.getElementById('enemyName').textContent=e.name;document.getElementById('enemyHpText').textContent=`${Math.max(0,e.hp)}/${e.maxHp}`;document.getElementById('enemyHpBar').style.width=Math.max(0,e.hp/e.maxHp*100)+'%';document.getElementById('enemyMana').textContent=`${e.mana}/${e.maxMana}`;document.getElementById('enemyHandCount').textContent=e.hand.length;document.getElementById('enemyDeckCount').textContent=e.deck.length;
+ document.getElementById('enemyAvatar').textContent=e.avatar;document.getElementById('enemyName').textContent=e.name;document.getElementById('enemyHpText').textContent=`${Math.max(0,e.hp)}/${e.maxHp}`;document.getElementById('enemyHpBar').style.width=Math.max(0,e.hp/e.maxHp*100)+'%';document.getElementById('enemyMana').textContent=`${e.mana}/${e.maxMana}`;document.getElementById('enemyHandCount').textContent=e.hand.length;
+ document.getElementById('enemyDeckCount').textContent=e.deck.length;document.getElementById('enemyDiscardCount').textContent=e.discard.length;
+ document.getElementById('playerDeckCount').textContent=p.deck.length;document.getElementById('playerDiscardCount').textContent=p.discard.length;
+ const deckBtn=document.getElementById('playerDeckBtn');if(deckBtn)deckBtn.classList.toggle('recycle',p.deck.length===0&&p.discard.length>0);
  document.getElementById('enemyHero').classList.toggle('target-valid',canHitEnemyHero()&&(!!B.selectedAttacker||(B.targeting&&B.targeting.targetType==='enemy')));
  document.getElementById('playerBattleName').textContent=G.profile.nick||'Ты';document.getElementById('playerHpText').textContent=`${Math.max(0,p.hp)}/${p.maxHp}`;document.getElementById('playerHpBar').style.width=Math.max(0,p.hp/p.maxHp*100)+'%';document.getElementById('playerMana').textContent=`${p.mana}/${p.maxMana}`;
- ['Back','Front'].forEach(rowName=>{const rowKey=rowName.toLowerCase();const el=document.getElementById('enemy'+rowName);el.innerHTML='';for(let i=0;i<3;i++){const slot=document.createElement('div');slot.className='b-slot';const m=e[rowKey][i];if(m){const c=CARDS[m.cardId];const validTarget=canTargetEnemyMinion(m);const cardEl=document.createElement('div');cardEl.className=cardClass(c)+(validTarget?' target-valid':'')+(m.taunt?' taunt-active':'');if(m.canAttack&&m.atk>0)cardEl.classList.add('rdy');cardEl.dataset.uid=m.uid;cardEl.innerHTML=boardCardHTML(m);if(validTarget)cardEl.onclick=()=>{if(Date.now()<suppressClickUntil)return;targetEnemyMinion(m.uid)};slot.appendChild(cardEl)}el.appendChild(slot)}});
- ['Front','Back'].forEach(rowName=>{const rowKey=rowName.toLowerCase();const el=document.getElementById('player'+rowName);el.innerHTML='';for(let i=0;i<3;i++){const slot=document.createElement('div');slot.className='b-slot';const m=p[rowKey][i];if(m){const c=CARDS[m.cardId];const sel=B.selectedAttacker&&B.selectedAttacker.uid===m.uid;const rdy=m.canAttack&&m.atk>0;const friendlyTarget=B.targeting&&B.targeting.targetType==='friendly';const cardEl=document.createElement('div');cardEl.className=cardClass(c)+(sel?' selected':'')+(rdy&&!sel?' rdy':'')+(rdy?'':' spent')+(m.taunt?' taunt-active':'')+(friendlyTarget?' target-valid':'');cardEl.dataset.uid=m.uid;cardEl.innerHTML=boardCardHTML(m);if(B.turn==='player'&&!B.busy&&!B.mulligan){const rm=document.createElement('button');rm.className='remove-mini';rm.textContent='✕';rm.onpointerdown=ev=>ev.stopPropagation();rm.onclick=ev=>{ev.stopPropagation();removeOwnMinion(m.uid)};cardEl.appendChild(rm)}cardEl.onclick=friendlyTarget?()=>{if(Date.now()<suppressClickUntil)return;targetFriendlyMinion(m.uid)}:()=>{if(Date.now()<suppressClickUntil)return;selectAttacker(m.uid)};cardEl.onpointerdown=ev=>startBoardDrag(ev,m.uid);slot.appendChild(cardEl)}el.appendChild(slot)}});
+ ['Back','Front'].forEach(rowName=>{const rowKey=rowName.toLowerCase();const el=document.getElementById('enemy'+rowName);el.innerHTML='';for(let i=0;i<5;i++){const slot=document.createElement('div');slot.className='b-slot';const m=e[rowKey][i];if(m){const c=CARDS[m.cardId];const validTarget=canTargetEnemyMinion(m);const cardEl=document.createElement('div');cardEl.className=cardClass(c)+(validTarget?' target-valid':'')+(m.taunt?' taunt-active':'');if(m.canAttack&&m.atk>0)cardEl.classList.add('rdy');cardEl.dataset.uid=m.uid;cardEl.innerHTML=boardCardHTML(m);if(validTarget)cardEl.onclick=()=>{if(Date.now()<suppressClickUntil)return;targetEnemyMinion(m.uid)};slot.appendChild(cardEl)}el.appendChild(slot)}});
+ ['Front','Back'].forEach(rowName=>{const rowKey=rowName.toLowerCase();const el=document.getElementById('player'+rowName);el.innerHTML='';for(let i=0;i<5;i++){const slot=document.createElement('div');slot.className='b-slot';const m=p[rowKey][i];if(m){const c=CARDS[m.cardId];const sel=B.selectedAttacker&&B.selectedAttacker.uid===m.uid;const rdy=m.canAttack&&m.atk>0;const friendlyTarget=B.targeting&&B.targeting.targetType==='friendly';const cardEl=document.createElement('div');cardEl.className=cardClass(c)+(sel?' selected':'')+(rdy&&!sel?' rdy':'')+(rdy?'':' spent')+(m.taunt?' taunt-active':'')+(friendlyTarget?' target-valid':'');cardEl.dataset.uid=m.uid;cardEl.innerHTML=boardCardHTML(m);if(B.turn==='player'&&!B.busy&&!B.mulligan){const rm=document.createElement('button');rm.className='remove-mini';rm.textContent='✕';rm.onpointerdown=ev=>ev.stopPropagation();rm.onclick=ev=>{ev.stopPropagation();removeOwnMinion(m.uid)};cardEl.appendChild(rm)}cardEl.onclick=friendlyTarget?()=>{if(Date.now()<suppressClickUntil)return;targetFriendlyMinion(m.uid)}:()=>{if(Date.now()<suppressClickUntil)return;selectAttacker(m.uid)};cardEl.onpointerdown=ev=>startBoardDrag(ev,m.uid);slot.appendChild(cardEl)}el.appendChild(slot)}});
  document.getElementById('log').textContent=B.log.slice(-1)[0]||'';
  const handEl=document.getElementById('hand');handEl.innerHTML='';
- p.hand.forEach((cardId,idx)=>{const c=CARDS[cardId];if(!c)return;let canPlay=B.turn==='player'&&!B.busy&&!B.mulligan&&p.mana>=c.cost;if(canPlay&&c.type==='minion'){const canFront=p.front.length<3,canBack=p.back.length<3;if(c.taunt?!canFront:(!canFront&&!canBack))canPlay=false}const isSelected=B.targeting&&B.targeting.handIdx===idx;const el=document.createElement('div');el.className=cardClass(c)+(canPlay?' playable':' disabled')+(isSelected?' selected':'');el.innerHTML=cardInnerHTML(c);if(canPlay)el.onclick=()=>{if(Date.now()<suppressClickUntil)return;playHandCard(idx)};el.onpointerdown=ev=>startHandDrag(ev,idx);handEl.appendChild(el)});
- const info=document.getElementById('handInfo');if(info){const overflow=handEl.scrollWidth>handEl.clientWidth+4;info.textContent=`Карт в руке: ${p.hand.length}${overflow?' · листай ↔':''}`}
- const hint=document.getElementById('hint');if(B.mulligan)hint.textContent='Маллиган: выбери карты для замены';else if(B.turn!=='player')hint.textContent='Ход противника...';else if(B.targeting)hint.textContent=B.targeting.targetType==='friendly'?'Выбери своё существо':'Выбери цель заклинания';else if(B.selectedAttacker)hint.textContent=`Атака: ${CARDS[B.selectedAttacker.cardId].name} — тяни к цели`;else hint.textContent='Твой ход: перетащи карту в ряд или нажми';
+ p.hand.forEach((cardId,idx)=>{const c=CARDS[cardId];if(!c)return;let canPlay=B.turn==='player'&&!B.busy&&!B.mulligan&&p.mana>=c.cost;if(canPlay&&c.type==='minion'){const canFront=p.front.length<5,canBack=p.back.length<5;if(c.taunt?!canFront:(!canFront&&!canBack))canPlay=false}const isSelected=B.targeting&&B.targeting.handIdx===idx;const el=document.createElement('div');el.className=cardClass(c)+(canPlay?' playable':' disabled')+(isSelected?' selected':'');el.innerHTML=cardInnerHTML(c);if(canPlay)el.onclick=()=>{if(Date.now()<suppressClickUntil)return;playHandCard(idx)};el.onpointerdown=ev=>startHandDrag(ev,idx);handEl.appendChild(el)});
+ const info=document.getElementById('handInfo');if(info){const overflow=handEl.scrollWidth>handEl.clientWidth+4;info.textContent=`Рука: ${p.hand.length}/10${overflow?' ↔':''}${p.deck.length===0&&p.discard.length>0?' · 🔄':''}`}
+ const hint=document.getElementById('hint');
+ if(B.mulligan)hint.textContent='Маллиган: выбери карты для замены';
+ else if(B.turn!=='player')hint.textContent='Ход противника...';
+ else if(B.targeting)hint.textContent=B.targeting.targetType==='friendly'?'Выбери своё существо':'Выбери цель заклинания';
+ else if(B.selectedAttacker)hint.textContent=`Атака: ${CARDS[B.selectedAttacker.cardId].name} — тяни к цели`;
+ else hint.textContent='Твой ход: перетащи карту в ряд или нажми';
  const btn=document.getElementById('endTurnBtn');btn.disabled=B.turn!=='player'||B.busy||B.mulligan;btn.textContent=B.turn==='player'?'Ход':'Ждём';updateTimerUI();
 }
 /* DRAG & AIM */
@@ -1013,7 +1186,7 @@ function loseBattle(){clearTurnTimer();G.losses++;G.streak=0;G.coins+=10;G.xp+=1
 function fleeBattle(){if(!B)return;const wasStory=!!B.customStory,branchId=B?.customStory?.branchId;G.streak=0;saveG();B=null;clearTurnTimer();document.body.classList.remove('in-battle');SFX.play('lose');toast('Ты сдался');go(wasStory?'story':'battle');if(wasStory&&branchId)setTimeout(()=>openStoryBranch(branchId),60)}
 function checkLevelUp(){let leveled=false;while(G.xp>=G.level*100){G.xp-=G.level*100;G.level++;G.coins+=30;G.gems+=1;leveled=true}if(leveled)saveG();return leveled}
 /* PROFILE */
-function switchProfileTab(t){currentProfileTab=t;['profile','friends','clans'].forEach(k=>{const tb=document.getElementById('tab'+k[0].toUpperCase()+k.slice(1)+'Btn');if(tb)tb.classList.toggle('active',k===t);const v=document.getElementById(k+'TabView');if(v)v.style.display=k===t?'block':'none'});if(t==='profile')renderProfileTab();if(t==='friends')renderFriendsTab();if(t==='clans')renderClansTab()}
+function switchProfileTab(t){currentProfileTab=t;['profile','friends','clans','chat'].forEach(k=>{const tb=document.getElementById('tab'+k[0].toUpperCase()+k.slice(1)+'Btn');if(tb)tb.classList.toggle('active',k===t);const v=document.getElementById(k+'TabView');if(v)v.style.display=k===t?'block':'none'});if(t==='profile')renderProfileTab();if(t==='friends')renderFriendsTab();if(t==='clans')renderClansTab();if(t==='chat'){renderChatTab();startGlobalChatTimer()}}
 function renderProfileTab(){
  const p=G.profile,decor=p.activeDecor||{};const wrapClasses='avatar-wrap'+(decor.frame_gold?' frame_gold':'');const avatarHTML=p.avatar&&p.avatar.startsWith('data:')?`<img src="${p.avatar}">`:`<span>${p.avatar||'🎤'}</span>`;const crown=decor.crown?'<div class="crown-ico">👑</div>':'';const verified=decor.verified?'<div class="verified-ico">✓</div>':'';const title=decor.title_legend?'<div class="title-legend">ЛЕГЕНДА</div>':'';const bgClass=decor.bg_crimson?' profile-bg-crimson':'';
  document.getElementById('profileTabView').innerHTML=`<div class="panel${bgClass}" style="margin-top:6px"><div class="row" style="gap:14px"><div class="${wrapClasses}" onclick="openAvatarPicker()"><div class="avatar-lg">${avatarHTML}</div>${crown}${verified}</div><div style="flex:1;min-width:0"><div style="font-weight:900;font-size:18px;color:var(--navy)">${p.nick||'Игрок'}</div>${title}<div style="font-size:11.5px;color:var(--dim);margin-top:4px;line-height:1.35">${p.bio||'Нет описания'}</div></div></div><div style="display:flex;gap:6px;margin-top:11px"><button class="btn small outline" style="flex:1" onclick="openEditProfile()">✏️ Редактировать</button><button class="btn small outline" style="flex:1" onclick="openAvatarPicker()">🖼️ Аватар</button><button class="btn small outline" onclick="openTutorial()">🎓</button></div></div>
@@ -1039,6 +1212,19 @@ function openChat(idx){const f=G.friends[idx];if(!f)return;renderChatModal(idx);
 function renderChatModal(idx){const f=G.friends[idx];const msgs=(f.messages||[]).map(m=>`<div class="msg ${m.from==='me'?'me':'them'}">${m.text}</div>`).join('');document.getElementById('modalBox').innerHTML=`<h3>💬 ${f.nick}</h3><div class="chat-box" id="chatBox">${msgs||'<div style="font-size:12px;color:var(--dim)">Начни диалог...</div>'}</div><div class="chat-input"><input id="chatInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendChat(${idx})"><button class="btn small gold" onclick="sendChat(${idx})">➤</button></div><div style="display:flex;gap:6px;margin-top:8px"><button class="btn small gold" style="flex:1" onclick="closeModal(); duelFriend(${idx})">⚔️ Вызвать на дуэль</button><button class="btn small outline" onclick="closeModal()">Закрыть</button></div>`;const box=document.getElementById('chatBox');if(box)box.scrollTop=box.scrollHeight}
 function sendChat(idx){const inp=document.getElementById('chatInput');const text=inp.value.trim();if(!text)return;const f=G.friends[idx];f.messages.push({from:'me',text,time:Date.now()});inp.value='';SFX.play('click');saveG();renderChatModal(idx);setTimeout(()=>{const replies=['Согласен, жёстко!','Ха, давай в бой!','Слышал новый бит?','Ты в форме сегодня.','Го дуэль!','Норм тема.'];f.messages.push({from:'them',text:replies[Math.floor(Math.random()*replies.length)],time:Date.now()});saveG();if(document.getElementById('modal').classList.contains('show')&&document.getElementById('chatBox'))renderChatModal(idx)},1000)}
 function duelFriend(idx){const f=G.friends[idx];if(!f)return;closeModal();startBattle('medium',{name:f.nick,avatar:f.avatar&&f.avatar.startsWith('data:')?'🎤':f.avatar,hp:450,rewardCoins:80,rewardRecords:0});toast('Дуэль с '+f.nick+'!')}
+/* GLOBAL CHAT */
+function startGlobalChatTimer(){if(globalChatTimer)return;globalChatTimer=setInterval(()=>{if(currentProfileTab!=='chat'||!document.getElementById('globalChatBox')||!document.getElementById('screen-profile').classList.contains('active'))return;const u=CHAT_USERS[Math.floor(Math.random()*CHAT_USERS.length)];const texts=['Кто в мана-лотерею?','Новые артисты огонь 🔥','Тёмный Принц тащит','Ищу соперника на дуэль','Кто открыл легендарку?','Го сюжет проходить'];G.globalChat.push({nick:u.nick,avatar:u.avatar,text:texts[Math.floor(Math.random()*texts.length)],time:Date.now()});if(G.globalChat.length>40)G.globalChat.shift();saveG();renderChatTab()},12000)}
+function renderChatTab(){
+ const msgs=(G.globalChat||[]).map(m=>{const mine=m.from==='me';return `<div class="msg ${mine?'me':'them'}"><b style="font-size:9px;opacity:.7">${mine?'Ты':m.nick||'Игрок'}</b><br>${m.text}</div>`}).join('');
+ document.getElementById('chatTabView').innerHTML=`<div class="section-title">🌐 Общий чат</div><div class="global-chat-box" id="globalChatBox">${msgs||'<div style="font-size:12px;color:var(--dim)">Пока пусто. Напиши первым!</div>'}</div><div class="chat-input"><input id="globalChatInput" maxlength="140" placeholder="Написать в общий чат..." onkeydown="if(event.key==='Enter')sendGlobalChat()"><button class="btn small gold" onclick="sendGlobalChat()">➤</button></div>`;
+ const box=document.getElementById('globalChatBox');if(box)box.scrollTop=box.scrollHeight;
+}
+function sendGlobalChat(){
+ const inp=document.getElementById('globalChatInput');if(!inp)return;const text=inp.value.trim();if(!text)return;
+ G.globalChat.push({from:'me',nick:G.profile.nick,avatar:G.profile.avatar,text,time:Date.now()});if(G.globalChat.length>40)G.globalChat.shift();
+ inp.value='';SFX.play('click');saveG();renderChatTab();
+ setTimeout(()=>{if(currentProfileTab!=='chat'||!document.getElementById('screen-profile').classList.contains('active'))return;const u=CHAT_USERS[Math.floor(Math.random()*CHAT_USERS.length)];const replies=['Согласен!','Го в бой!','Норм тема.','Кто ещё в чате?','Ледяная тема ❄️','+1'];G.globalChat.push({nick:u.nick,avatar:u.avatar,text:replies[Math.floor(Math.random()*replies.length)],time:Date.now()});if(G.globalChat.length>40)G.globalChat.shift();saveG();renderChatTab()},1100);
+}
 /* CLANS */
 function getClans(){if(!Array.isArray(G.clans))G.clans=[];return G.clans}
 function renderClansTab(){
@@ -1138,6 +1324,7 @@ function normalizeState(){
  if(!G.story)G.story={street:0,club:0,stream:0};
  if(G.clan&&!getClans().some(c=>c.id===G.clan)){G.clan=null;G.clanQuest=null}
  if(!Array.isArray(G.marketOffers))G.marketOffers=[];
+ if(!Array.isArray(G.globalChat)||!G.globalChat.length){G.globalChat=[{nick:'SOOOUSHA',avatar:'🌊',text:'Всем привет! Кто в мана-лотерею?',time:Date.now()-30000},{nick:'DOZA86',avatar:'💉',text:'Ищу соперника на дуэль выживания.',time:Date.now()-20000},{nick:'CODE80',avatar:'💻',text:'Новые способности — топ, читайте глоссарий 📖',time:Date.now()-10000}]}
  saveG();
 }
 normalizeState();
